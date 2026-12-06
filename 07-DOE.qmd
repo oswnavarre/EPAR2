@@ -1184,22 +1184,17 @@ donde $b$ es el número de bloques y $k$ el número de tratamientos.
 
 ### Eficiencia relativa del DBCA respecto al DCA
 
-Cuando se aplica un DBCA, es útil calcular la **eficiencia relativa** (ER) para cuantificar cuánto más preciso es el DBCA respecto al DCA. Si la ER > 1, el bloqueo fue beneficioso.
+La **eficiencia relativa** (ER) estima cuánto cambia la precisión al usar un DBCA en lugar de un DCA bajo condiciones comparables. La fórmula compara el cuadrado medio del error estimado para un DCA con el cuadrado medio del error observado en el DBCA.
 
 $$
-ER = \frac{(b-1) \cdot MCB + b(k-1) \cdot MCE}{(bk-1) \cdot MCE_{DCA}}
+\widehat{ER} = \frac{\widehat{MCE}_{DCA}}{MCE_{DBCA}}, \qquad
+\widehat{MCE}_{DCA} = \frac{(b-1)\,MCB+b(k-1)\,MCE_{DBCA}}{bk-1}.
 $$
 
-donde $MCE_{DCA}$ es la media cuadrática del error estimada como si el experimento hubiera sido un DCA:
-
-$$
-MCE_{DCA} = \frac{(b-1) \cdot MCB + b(k-1) \cdot MCE}{bk - 1}
-$$
-
-La función `summary()` del paquete `agricolae` al aplicar diseños con bloques reporta esta eficiencia.
+Los términos $b$ y $k$ son el número de bloques y de tratamientos. Tanto $MCB$ (cuadrado medio de bloques) como $MCE_{DBCA}$ (cuadrado medio del error) se toman de la tabla ANOVA del DBCA.
 
 ::: {.callout-tip}
-Un $ER = 1.40$ significa que se necesitarían un 40% más de repeticiones en el DCA para lograr la misma precisión que con el DBCA. Esto justifica el uso del bloqueo cuando existe heterogeneidad conocida en el material experimental.
+Una $ER$ estimada de $1.40$ indica que el DCA requeriría aproximadamente un 40 % más de repeticiones para alcanzar la misma precisión. Esta estimación se presenta sin ajuste por grados de libertad.
 :::
 
 ### Generación del diseño y análisis en R
@@ -1874,37 +1869,23 @@ ggplot(medias_dpd,
 
 ## Supuestos del ANOVA: verificación y alternativas {#sec-verificacion}
 
-Antes de interpretar los resultados del ANOVA, es necesario verificar que los supuestos se cumplen. Este flujo de trabajo resume el proceso recomendado:
-
-```
-1. Ajustar el modelo con aov()
-2. Verificar normalidad de residuos: shapiro.test(residuals(mod))
-3. Verificar homocedasticidad: bartlett.test() o leveneTest()
-4. Si los supuestos se cumplen → interpretar ANOVA normalmente
-5. Si los supuestos NO se cumplen:
-   a. Intentar transformar los datos (log, sqrt, arcsen)
-   b. Si la transformación no resuelve → usar pruebas no paramétricas
-```
+1. Identifique la unidad experimental, la forma de aleatorización y las fuentes de dependencia del diseño. Las submuestras o las mediciones repetidas en la misma unidad requieren un análisis que represente esa estructura.
+2. Ajuste el modelo que corresponde al diseño. Examine los residuos frente a los valores ajustados para identificar patrones o cambios en la dispersión. Use el gráfico Q–Q para evaluar la forma de la distribución de los residuos.
+3. Considere la magnitud de los problemas, el tamaño de muestra y el equilibrio del diseño. Shapiro–Wilk y las pruebas de homogeneidad de varianzas pueden complementar la revisión gráfica.
+4. Si el modelo es adecuado, interprete la prueba global y los contrastes que responden a la pregunta del ensayo. Si detecta un problema importante, revise el modelo y elija una alternativa que respete el diseño y la cantidad que desea comparar.
 
 ```{r}
 #| eval: false
 
-# Flujo de verificación de supuestos
+# Ejemplo de un diseño completamente al azar con un factor
 mod <- aov(Rendimiento ~ Tratamiento, data = datos)
 
-# 1. Normalidad de residuos
-shapiro.test(residuals(mod))
-
-# 2. Homocedasticidad
-bartlett.test(Rendimiento ~ Tratamiento, data = datos)
-
-# 3. Gráficos de diagnóstico
-par(mfrow = c(2, 2))
-plot(mod)
+par_anterior <- par(mfrow = c(1, 2))
+plot(mod, which = c(1, 2))
+par(par_anterior)
 ```
 
 ```{webr}
-# Simula datos y verifica los supuestos
 set.seed(7)
 datos_ex <- data.frame(
   Tratamiento = rep(paste0("T", 1:4), each = 5),
@@ -1913,38 +1894,32 @@ datos_ex <- data.frame(
 )
 
 mod_ex <- aov(Respuesta ~ Tratamiento, data = datos_ex)
-shapiro.test(residuals(mod_ex))
-bartlett.test(Respuesta ~ Tratamiento, data = datos_ex)
+par(mfrow = c(1, 2))
+plot(mod_ex, which = c(1, 2))
 ```
 
 ---
 
-## Pruebas no paramétricas equivalentes al ANOVA {#sec-nonpar}
+## Pruebas no paramétricas para diseños de un factor {#sec-nonpar}
 
-Cuando los supuestos del ANOVA (normalidad y homocedasticidad) no se cumplen y las transformaciones no resultan suficientes, se utilizan pruebas no paramétricas. Estas pruebas se basan en rangos y no requieren supuestos distribucionales estrictos.
+Los métodos basados en rangos pueden ser útiles cuando existen problemas importantes de distribución y la pregunta de investigación admite una comparación basada en rangos. La elección depende de cómo se asignaron los tratamientos y de la estructura de los datos.
 
 ### ¿Cuándo usar pruebas no paramétricas?
 
 ::: {.callout-tip}
-Se recomienda optar por pruebas no paramétricas cuando:
-
-- $n$ es pequeño (menos de 5-6 observaciones por grupo) y los datos presentan asimetría marcada.
-- La prueba de Shapiro-Wilk rechaza la normalidad y la transformación de datos no resuelve el problema.
-- Existen valores atípicos influyentes que no pueden eliminarse.
-
-**Importante**: las pruebas no paramétricas son menos potentes que las paramétricas cuando los supuestos del ANOVA sí se cumplen.
+Si el problema principal es la desigualdad de varianzas y desea comparar medias en un DCA de un factor con grupos independientes, considere el ANOVA de Welch. En un DBCA, mantenga los bloques en el análisis y considere un modelo que permita varianzas diferentes.
 :::
 
-### Equivalencias paramétricas y no paramétricas
+### Alternativas según el diseño
 
-| Diseño | Prueba paramétrica | Alternativa no paramétrica | Función en R |
-|--------|-------------------|---------------------------|-------------|
-| DCA (1 factor) | ANOVA | Kruskal-Wallis | `kruskal.test()` |
-| DBCA (bloques) | ANOVA con bloques | Friedman | `friedman.test()` |
+| Diseño | Prueba paramétrica | Alternativa basada en rangos | Función en R |
+|--------|-------------------|-------------------------------|-------------|
+| DCA de un factor con grupos independientes | ANOVA | Kruskal–Wallis | `kruskal.test()` |
+| DBCA con una observación por tratamiento en cada bloque | ANOVA con bloques | Friedman | `friedman.test()` |
 
 ### Prueba de Kruskal-Wallis
 
-La prueba de Kruskal-Wallis es el equivalente no paramétrico del ANOVA de una vía. Se aplica cuando existen $k$ muestras independientes y el supuesto de normalidad no se cumple. La prueba se basa en la asignación de rangos a todos los datos conjuntamente y se calcula el estadístico:
+La prueba de Kruskal–Wallis contrasta los rangos de $k$ grupos independientes. Si las distribuciones tienen formas y dispersiones similares, un resultado significativo puede interpretarse como evidencia de diferencias de localización. Para calcular el estadístico, se asignan rangos a todos los datos en conjunto.
 
 $$
 H = \frac{12}{n(n+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(n+1)
@@ -2093,202 +2068,124 @@ El flujo de decisión para el análisis estadístico se resume en:
 
 ### Demo interactiva: árbol de decisión estadística {.unnumbered}
 
-Responde las preguntas para obtener la recomendación según tu diseño. Las preguntas
-aparecen de forma progresiva conforme se necesitan.
+Seleccione primero el diseño y el resultado de los diagnósticos. Interprete la prueba global y elija las comparaciones según la pregunta del ensayo.
 
 ```{ojs}
 //| echo: false
-// ── Pregunta 1: siempre visible ─────────────────────────────────────────────
-viewof p1 = Inputs.radio(
-  ["Sí — ANOVA es significativo (p < α)",
-   "No — ANOVA no es significativo"],
-  {label: "① ¿El ANOVA es significativo?",
-   value: "Sí — ANOVA es significativo (p < α)"}
-)
+viewof disenoAnova = Inputs.select(new Map([
+  ["Seleccione el diseño", "pendiente"],
+  ["DCA de un factor con grupos independientes", "dca"],
+  ["DBCA con una observación por tratamiento y bloque", "dbca"],
+  ["Otro diseño o estructura de datos", "otro"]
+]), {label: "1. Diseño", value: "pendiente"})
+
+viewof diagnosticoAnova = Inputs.select(new Map([
+  ["Pendiente de revisión", "pendiente"],
+  ["Los diagnósticos son compatibles con el modelo", "compatible"],
+  ["Dependencia que el modelo debe representar", "dependencia"],
+  ["Dispersión claramente distinta entre tratamientos", "varianzas"],
+  ["Asimetría marcada o valores atípicos influyentes", "distribucion"]
+]), {label: "2. Diagnóstico", value: "pendiente"})
+
+viewof resultadoAnova = Inputs.select(new Map([
+  ["Pendiente de interpretación", "pendiente"],
+  ["p < α", "menor"],
+  ["p ≥ α", "mayor"]
+]), {label: "3. Prueba F global", value: "pendiente"})
+
+viewof objetivoAnova = Inputs.select(new Map([
+  ["Evaluar la hipótesis global", "global"],
+  ["Comparar todos los pares", "pares"],
+  ["Comparar tratamientos con un control", "control"],
+  ["Evaluar contrastes planificados", "plan"]
+]), {label: "4. Objetivo", value: "global"})
 ```
 
 ```{ojs}
 //| echo: false
-// ── Pregunta 2: solo si ANOVA fue significativo ──────────────────────────────
-viewof p2 = {
-  const anovaSig = p1.startsWith("Sí");
-  const widget = Inputs.radio(
-    ["Sí — pasan Shapiro-Wilk y Levene/Bartlett",
-     "No — algún supuesto no se cumple"],
-    {label: "② ¿Se cumplen los supuestos del ANOVA?",
-     value: "Sí — pasan Shapiro-Wilk y Levene/Bartlett"}
-  );
-  const div = document.createElement("div");
-  div.style.cssText = `
-    overflow: hidden;
-    max-height: ${anovaSig ? "200px" : "0px"};
-    opacity:    ${anovaSig ? "1"     : "0"};
-    transition: max-height 0.4s ease, opacity 0.35s ease;
-    margin-top: ${anovaSig ? "0.5rem" : "0"};
-  `;
-  div.appendChild(widget);
-  // Exponer el valor del widget al grafo reactivo de OJS
-  div.value = widget.value;
-  widget.addEventListener("input", () => { div.value = widget.value; div.dispatchEvent(new Event("input")); });
-  return div;
-}
-```
-
-```{ojs}
-//| echo: false
-// ── Pregunta 3: solo si supuestos NO se cumplen ──────────────────────────────
-viewof p3 = {
-  const anovaSig = p1.startsWith("Sí");
-  const supFail  = anovaSig && p2.startsWith("No");
-  const widget = Inputs.radio(
-    ["Sí — la transformación resuelve el problema",
-     "No — los supuestos persisten"],
-    {label: "③ ¿La transformación de datos corrige el incumplimiento?",
-     value: "No — los supuestos persisten"}
-  );
-  const div = document.createElement("div");
-  div.style.cssText = `
-    overflow: hidden;
-    max-height: ${supFail ? "200px" : "0px"};
-    opacity:    ${supFail ? "1"     : "0"};
-    transition: max-height 0.4s ease, opacity 0.35s ease;
-    margin-top: ${supFail ? "0.5rem" : "0"};
-  `;
-  div.appendChild(widget);
-  div.value = widget.value;
-  widget.addEventListener("input", () => { div.value = widget.value; div.dispatchEvent(new Event("input")); });
-  return div;
-}
-```
-
-```{ojs}
-//| echo: false
-// ── Pregunta 4: solo si supuestos persisten tras transformación ───────────────
-viewof p4 = {
-  const anovaSig  = p1.startsWith("Sí");
-  const supFail   = anovaSig && p2.startsWith("No");
-  const noTransf  = supFail  && p3.startsWith("No");
-  const widget = Inputs.radio(
-    ["DCA — un factor sin bloques",
-     "DBCA — un factor con bloques"],
-    {label: "④ ¿Cuál es el diseño del experimento?",
-     value: "DCA — un factor sin bloques"}
-  );
-  const div = document.createElement("div");
-  div.style.cssText = `
-    overflow: hidden;
-    max-height: ${noTransf ? "200px" : "0px"};
-    opacity:    ${noTransf ? "1"     : "0"};
-    transition: max-height 0.4s ease, opacity 0.35s ease;
-    margin-top: ${noTransf ? "0.5rem" : "0"};
-  `;
-  div.appendChild(widget);
-  div.value = widget.value;
-  widget.addEventListener("input", () => { div.value = widget.value; div.dispatchEvent(new Event("input")); });
-  return div;
-}
-```
-
-```{ojs}
-//| echo: false
-// ── Panel de resultado ───────────────────────────────────────────────────────
-{
-  const anovaSig  = p1.startsWith("Sí");
-  const supOk     = anovaSig  && p2.startsWith("Sí");
-  const supFail   = anovaSig  && p2.startsWith("No");
-  const transfOk  = supFail   && p3.startsWith("Sí");
-  const noTransf  = supFail   && p3.startsWith("No");
-  const esDCA     = noTransf  && p4.startsWith("DCA");
-  const esDBCA    = noTransf  && p4.startsWith("DBCA");
-
-  // Determinar rama activa
-  let recs = [], color = "#7a7974", icon = "📊";
-
-  if (!anovaSig) {
-    icon  = "📊"; color = "#7a7974";
-    recs  = [
-      "El ANOVA no es significativo (p ≥ α).",
-      "→ No hay evidencia de diferencias entre tratamientos.",
-      "→ No se aplican pruebas de comparación múltiple.",
-      "→ Concluye que los tratamientos no difieren significativamente."
+function recomendacionAnova(diseno, diagnostico, resultado, objetivo) {
+  if (diseno === "pendiente") {
+    return [
+      "Identifique el diseño",
+      "Determine qué unidad recibió cada tratamiento y cómo se aleatorizó. Identifique los bloques, las submuestras y las mediciones repetidas."
     ];
-  } else if (supOk) {
-    icon  = "✅"; color = "#01696f";
-    recs  = [
-      "Supuestos verificados — aplica comparaciones múltiples paramétricas.",
-      "→ Tukey HSD       — comparaciones por pares (uso general recomendado).",
-      "→ Fisher LSD      — máxima potencia (requiere ANOVA significativo).",
-      "→ Bonferroni/Holm — control estricto del error tipo I.",
-      "→ Dunnett         — comparaciones contra un control.",
-      "→ Scheffé         — contrastes complejos a posteriori."
-    ];
-  } else if (transfOk) {
-    icon  = "🔄"; color = "#964219";
-    recs  = [
-      "Transformación exitosa — repite el flujo completo de análisis.",
-      "→ Ajusta el modelo ANOVA con los datos transformados.",
-      "→ Verifica supuestos nuevamente (Shapiro-Wilk + Levene).",
-      "→ Si se cumplen, aplica pruebas post hoc paramétricas.",
-      "→ Reporta la transformación usada: log(y), √y, arcsin(√y), 1/y…"
-    ];
-  } else if (esDCA) {
-    icon  = "🔁"; color = "#006494";
-    recs  = [
-      "Supuestos no se cumplen — DCA → Kruskal-Wallis.",
-      "→ kruskal.test(y ~ trt, data = datos)",
-      "→ Post hoc (si KW es significativo):",
-      "   • Dunn + Bonferroni:  dunnTest()       [paquete FSA]",
-      "   • Conover-Iman:       conover.test()   [paquete conover.test]",
-      "   • Wilcoxon por pares: wilcox.test() + p.adjust(method = 'holm')",
-      "→ Las pruebas operan sobre rangos, no sobre valores originales."
-    ];
-  } else if (esDBCA) {
-    icon  = "🔁"; color = "#006494";
-    recs  = [
-      "Supuestos no se cumplen — DBCA → Friedman.",
-      "→ friedman.test(rendimiento ~ trt | bloque, data = datos)",
-      "→ Post hoc (si Friedman es significativo):",
-      "   • Dunn + Bonferroni:  dunnTest()              [paquete FSA]",
-      "   • Nemenyi:            frdAllPairsNemenyi()    [paquete PMCMRplus]",
-      "→ El bloque se mantiene como factor de agrupación en Friedman."
-    ];
-  } else {
-    // Estado intermedio: aún faltan respuestas
-    return html`<div style="
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      border: 1.5px dashed #dcd9d5;
-      color: #7a7974;
-      font-size: 0.875rem;
-      font-style: italic;
-    ">Responde las preguntas anteriores para ver la recomendación.</div>`;
   }
 
-  // Construir el panel de resultado
-  const panel = html`<div style="
-    padding: 1rem 1.2rem;
-    border-radius: 8px;
-    border: 1.5px solid ${color};
-    background: ${color}11;
-    font-family: sans-serif;
-    margin-top: 0.75rem;
-    animation: fadeIn 0.35s ease;
-  ">
-    <style>@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}</style>
-    <p style="margin:0 0 0.5rem; font-weight:700; font-size:0.9rem; color:${color}">
-      ${icon} ${recs[0]}
-    </p>
-    ${recs.slice(1).map(r => html`<p style="margin:0.2rem 0; font-size:0.85rem;
-      color:#28251d; font-family:monospace">${r}</p>`)}
-  </div>`;
+  if (diseno === "otro") {
+    return [
+      "Especifique un modelo para el diseño",
+      "Represente los factores, las interacciones, los niveles de aleatorización o las mediciones repetidas que correspondan. Evalúe los residuos de ese modelo antes de elegir los contrastes."
+    ];
+  }
 
-  return panel;
+  const esDca = diseno === "dca";
+  const modelo = esDca
+    ? "Para el DCA de un factor, ajuste Rendimiento ~ Tratamiento."
+    : "Para el DBCA con una observación por tratamiento y bloque, ajuste Rendimiento ~ Bloque + Tratamiento.";
+
+  if (diagnostico === "pendiente") {
+    return [
+      "Revise los diagnósticos",
+      modelo,
+      "Compruebe la independencia a partir del diseño. Examine los residuos frente a los valores ajustados y el gráfico Q–Q."
+    ];
+  }
+
+  if (diagnostico === "dependencia") {
+    return [
+      "Revise la unidad experimental y la dependencia",
+      "Identifique qué observaciones provienen de una misma unidad. Ajuste el análisis a la estructura del ensayo antes de interpretar un valor p."
+    ];
+  }
+
+  if (diagnostico === "varianzas") {
+    return [
+      "Considere un modelo con varianzas diferentes",
+      esDca
+        ? "Para comparar medias entre grupos independientes, considere oneway.test(Rendimiento ~ Tratamiento, data = datos, var.equal = FALSE)."
+        : "Conserve los bloques y considere un modelo que permita una dispersión distinta por tratamiento."
+    ];
+  }
+
+  if (diagnostico === "distribucion") {
+    return [
+      "Elija una alternativa que responda a la pregunta del ensayo",
+      "Revise la calidad de los datos y valore si una transformación tiene sentido en el contexto. Si elige un método por rangos, explique qué compara.",
+      esDca
+        ? "Considere Kruskal–Wallis para grupos independientes, teniendo en cuenta que diferencias de forma o dispersión pueden influir en el resultado."
+        : "Considere Friedman para bloques completos con una observación por tratamiento en cada bloque. Cualquier comparación posterior debe conservar el emparejamiento por bloque."
+    ];
+  }
+
+  const resultados = {
+    pendiente: "Consulte la prueba F global si su pregunta es si las medias difieren entre tratamientos.",
+    menor: "Con p < α, hay evidencia de que al menos una media de tratamiento difiere.",
+    mayor: "Con p ≥ α, la evidencia es insuficiente para concluir que las medias difieren. Use los intervalos para describir la precisión."
+  };
+  const comparaciones = {
+    global: "Reporte la prueba global y acompañe el resultado con estimaciones e intervalos de confianza.",
+    pares: "Para comparar todos los pares de medias, considere Tukey e interprete las diferencias en las unidades de la respuesta.",
+    control: "Para comparar cada tratamiento con un control común, considere Dunnett.",
+    plan: "Evalúe los contrastes planificados según sus hipótesis y el ajuste por multiplicidad que corresponda. La prueba F global responde a otra pregunta."
+  };
+
+  return ["Interprete los resultados del modelo", resultados[resultado], comparaciones[objetivo]];
+}
+
+{
+  const [titulo, ...pasos] = recomendacionAnova(
+    disenoAnova, diagnosticoAnova, resultadoAnova, objetivoAnova
+  );
+  return html`<div class="card" style="margin-top: 1rem">
+    <div class="card-body" aria-live="polite">
+      <p><strong>${titulo}</strong></p>
+      <ul style="margin-bottom: 0">
+        ${pasos.map(paso => html`<li>${paso}</li>`)}
+      </ul>
+    </div>
+  </div>`;
 }
 ```
-
-::: {.callout-note}
-El árbol sigue la lógica: ANOVA significativo → supuestos → transformación → prueba no paramétrica según diseño.
-:::
 
 ---   
 
