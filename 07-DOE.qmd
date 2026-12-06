@@ -1,3 +1,8 @@
+---
+resources:
+  - datos/arroz_dbca.csv
+---
+
 ```{r paquetes, echo=FALSE, message=FALSE, warning=FALSE}
 library(knitr)
 library(tidyverse)
@@ -1245,34 +1250,82 @@ En general, **el DBCA es más eficiente que el DCA en condiciones de campo**, ya
 
 ### Ejemplo: análisis de rendimiento con bloques
 
-Supongamos un experimento con 4 variedades de arroz evaluadas en 3 bloques definidos por la disponibilidad de agua en el lote:
+#### Práctica guiada. Comparar variedades de arroz {#practica-arroz}
 
-```{r}
-#| eval: false
-datos_arroz <- read_excel("datos/arroz_dbca.xlsx")
+Se quiere determinar si el rendimiento promedio difiere entre cuatro variedades de arroz. El lote se divide en tres bloques según la disponibilidad de agua. Cada bloque tiene cuatro parcelas y las variedades se asignan al azar dentro de cada bloque, una vez por variedad.
 
-mod_arroz <- aov(Rendimiento ~ Variedad + Bloque, data = datos_arroz)
-summary(mod_arroz)
+[Descargar los datos de arroz (CSV)](datos/arroz_dbca.csv). Son datos simulados de 12 parcelas. Las columnas `Bloque` y `Variedad` identifican el bloque y la variedad de cada parcela. `Rendimiento` se expresa en toneladas por hectárea (t/ha). Si trabaja en RStudio, guarde el archivo en la carpeta `datos` de su proyecto.
 
-# Comparaciones múltiples (Tukey)
-comp_arroz <- HSD.test(mod_arroz, "Variedad", group = TRUE)
-comp_arroz$groups
-```
+**Diseño y exploración**
+
+1. Identifique la unidad experimental, el tratamiento y el criterio de bloqueo. ¿Cuántas repeticiones hay por variedad?
+2. Construya una tabla con `xtabs()` para verificar cuántas parcelas hay por combinación de bloque y variedad. Grafique el rendimiento por variedad dentro de cada bloque. ¿Qué patrón observa?
+
+**Análisis e interpretación**
+
+3. Ajuste el modelo con `aov()` e incluya la variedad y el bloque. Examine el gráfico de residuos frente a valores ajustados y el gráfico Q–Q. Describa qué puede evaluar con cada gráfico y cómo justifica la independencia a partir del diseño.
+4. Con `TukeyHSD()` compare los rendimientos de las variedades. Reporte la diferencia estimada entre V2 y V3, su intervalo de confianza simultáneo del 95 % y una conclusión de dos o tres oraciones. Indique qué limita la aplicación de este resultado a otras fincas.
 
 ```{webr}
-# Simula un DBCA con datos de ejemplo
-set.seed(42)
-datos_sim <- data.frame(
-  Variedad = rep(paste0("V", 1:4), times = 3),
-  Bloque   = rep(paste0("B", 1:3), each = 4),
-  Rend     = c(4.2, 5.1, 3.8, 4.9,
-               4.5, 5.3, 4.0, 5.1,
-               4.1, 4.8, 3.6, 4.7)
-)
+arroz <- read.csv("datos/arroz_dbca.csv")
+arroz$Variedad <- factor(arroz$Variedad)
+arroz$Bloque <- factor(arroz$Bloque)
 
-mod_sim <- aov(Rend ~ Variedad + Bloque, data = datos_sim)
-summary(mod_sim)
+xtabs(~ Bloque + Variedad, data = arroz)
+
+# Explore los rendimientos por bloque.
+# Ajuste el modelo y revise los residuos.
+# Compare las variedades.
 ```
+
+::: {.callout-tip collapse="true"}
+### Pista
+
+La fórmula aditiva es `Rendimiento ~ Variedad + Bloque`. En la tabla de Tukey, la fila `V3-V2` expresa la diferencia en el sentido contrario al solicitado. Para expresarla como V2 − V3, cambie el signo de la estimación y de ambos límites, e invierta el orden de los límites.
+:::
+
+::: {.callout-note collapse="true"}
+### Solución comentada
+
+La parcela es la unidad experimental. Las cuatro variedades son los tratamientos y los bloques agrupan parcelas con disponibilidad de agua similar. Hay una parcela de cada variedad en cada bloque y tres repeticiones por variedad.
+
+```{r}
+arroz <- read.csv("datos/arroz_dbca.csv")
+arroz$Variedad <- factor(arroz$Variedad)
+arroz$Bloque <- factor(arroz$Bloque)
+
+xtabs(~ Bloque + Variedad, data = arroz)
+interaction.plot(
+  x.factor = arroz$Variedad,
+  trace.factor = arroz$Bloque,
+  response = arroz$Rendimiento,
+  type = "b",
+  xlab = "Variedad",
+  ylab = "Rendimiento (t/ha)",
+  trace.label = "Bloque"
+)
+```
+
+En estos datos, V2 presenta el mayor rendimiento en los tres bloques y B2 presenta el mayor rendimiento para cada variedad.
+
+```{r}
+mod_arroz <- aov(Rendimiento ~ Variedad + Bloque, data = arroz)
+pares_arroz <- TukeyHSD(mod_arroz, "Variedad", conf.level = 0.95)$Variedad
+v2_menos_v3 <- -pares_arroz["V3-V2", c("diff", "upr", "lwr")]
+names(v2_menos_v3) <- c("Diferencia", "Límite inferior", "Límite superior")
+
+op_arroz <- par(mfrow = c(1, 2))
+plot(mod_arroz, which = c(1, 2))
+par(op_arroz)
+
+summary(mod_arroz)
+round(v2_menos_v3, 2)
+```
+
+Use el primer gráfico para buscar patrones en los residuos y cambios en su dispersión. El gráfico Q–Q ayuda a valorar si los residuos son compatibles con una distribución normal, con poca información en un ensayo tan pequeño. Para evaluar la independencia, revise la asignación al azar, la posible influencia entre parcelas y la forma en que se midió el rendimiento.
+
+En este ejemplo, V2 rindió en promedio 1,27 t/ha más que V3. El intervalo simultáneo excluye cero. El ejercicio usa datos simulados de un solo lote y sirve para practicar la interpretación de un ensayo en bloques.
+:::
 
 ---
 
@@ -2240,7 +2293,9 @@ El árbol sigue la lógica: ANOVA significativo → supuestos → transformació
 ---   
 
 
-## Ejercicios {.unnumbered} 
+## Ejercicios {.unnumbered}
+
+Para practicar el análisis de un diseño en bloques con datos descargables, resuelva el [caso de las variedades de arroz](#practica-arroz).
 
 ::: {#exr-doe1}
 Con los datos y el proyecto del @exr-seis. Resuelva las siguientes cuestiones. 

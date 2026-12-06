@@ -1,3 +1,8 @@
+---
+resources:
+  - datos/arroz_dbca.csv
+---
+
 ```{r paquetes, echo=FALSE, message=FALSE}
 library(knitr)
 library(tidyverse)
@@ -1037,6 +1042,43 @@ cat(
    a. Calcule la media ignorando los `NA`.
    b. Cuente cuántos `NA` hay.
    c. Reemplace los `NA` con la media del vector usando `is.na()`.
-9. Importe un archivo CSV con `read_csv()` e inspecciónelo con `glimpse()`.
+9. Importe e inspeccione los datos del [ejercicio de rendimiento de arroz](#practica-importacion-arroz).
 10. Cree un *tibble* con datos de tres cultivos (nombre, rendimiento, área) y use el pipe `|>` para filtrar solo los cultivos con rendimiento mayor a 3000 kg/ha.
 11. Cree un vector de rendimientos de 10 parcelas y calcule: media, mediana, desviación estándar, valor mínimo y máximo usando las funciones apropiadas de R.
+
+### Práctica guiada. Importar datos de rendimiento de arroz {#practica-importacion-arroz .unnumbered}
+
+Cuatro variedades de arroz se cultivaron en tres bloques de un lote. El archivo contiene **datos simulados**. Cada fila representa una parcela y registra el bloque (`Bloque`), la variedad (`Variedad`) y el rendimiento en toneladas por hectárea (`Rendimiento`).
+
+[Descargar los datos de arroz (CSV)](datos/arroz_dbca.csv). Si trabaja en RStudio, guarde el archivo en la carpeta `datos` de su proyecto. En el editor del navegador puede ejecutar el código directamente.
+
+1. Lea el archivo y use `str()` para comprobar si `Rendimiento` quedó como una columna numérica. ¿Cuántas parcelas y variables hay?
+2. Use `table()` para contar las parcelas de cada variedad. ¿Hay el mismo número de parcelas para todas?
+3. Calcule el rendimiento promedio con `mean()`. Escriba una oración que indique a qué parcelas corresponde ese promedio y en qué unidades se expresa.
+
+```{webr}
+arroz <- read.csv("datos/arroz_dbca.csv")
+str(arroz)
+
+# Cuente las parcelas por variedad.
+# Calcule el rendimiento promedio de las parcelas.
+```
+
+::: {.callout-tip collapse="true"}
+### Pista
+
+Para acceder a una columna, escriba el nombre del conjunto de datos, el operador `$` y el nombre exacto de la columna. Use `dim(arroz)` para verificar las filas y columnas.
+:::
+
+::: {.callout-note collapse="true"}
+### Solución comentada
+
+```{r}
+arroz <- read.csv("datos/arroz_dbca.csv")
+dim(arroz)
+table(arroz$Variedad)
+mean(arroz$Rendimiento)
+```
+
+El archivo contiene 12 parcelas y 3 variables. Hay 3 parcelas por variedad. Las 12 parcelas del ejemplo tuvieron un rendimiento promedio de 4,51 t/ha.
+:::
