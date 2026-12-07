@@ -35,6 +35,7 @@ book:
     - 05-icph.qmd
     - 06-regresion.qmd
     - 07-DOE.qmd
+    - 08-medidas-repetidas.qmd
     - references.qmd
 
 

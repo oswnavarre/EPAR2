@@ -1,0 +1,159 @@
+# Medidas repetidas y modelos lineales mixtos {#sec-medidas-repetidas}
+
+En el @exr-doe1 se compararon los híbridos de maíz en fechas específicas. En este capítulo retomamos el mismo ensayo para preguntar **si los híbridos difieren en su evolución de altura**. Para responder, debemos reconocer que las tres mediciones de una parcela están relacionadas.
+
+Al terminar, podrá identificar la unidad que se sigue en el tiempo, ajustar un modelo mixto con intercepto aleatorio y comparar cambios entre tratamientos con intervalos de confianza.
+
+## Qué se repite y qué se compara
+
+La **parcela** es la unidad experimental a la que se asignó el híbrido. Cada parcela se evaluó en tres momentos. Las plantas medidas en una parcela son submuestras y se resumen en una media por parcela y momento. Hay 16 parcelas, cuatro por híbrido, y 48 medias de parcela. Las 48 medias incluyen mediciones sucesivas de las mismas 16 unidades.
+
+La @sec-t-pareada resolvió una comparación entre dos momentos mediante una diferencia por unidad. Con tres momentos y cuatro híbridos interesa tanto el cambio entre fechas como la posibilidad de que el cambio difiera entre híbridos. Un modelo mixto permite estimar esas diferencias y representar la dependencia entre mediciones de la misma parcela.
+
+Los modelos mixtos también se usan con otros tipos de agrupación. Por ejemplo, un ensayo puede incluir parcelas en bloques o terneros en fincas. Los efectos fijos representan comparaciones de interés y los efectos aleatorios describen variación entre unidades agrupadas. La estructura se elige a partir de la asignación de tratamientos y el muestreo. [Introducción a las medidas repetidas](https://online.stat.psu.edu/stat502/Lesson11).
+
+## Preparar los datos del maíz
+
+Descargue [BIOMETRICOSMAIZ.csv](DATOS_EPAR/BIOMETRICOSMAIZ.csv){download="BIOMETRICOSMAIZ.csv"} y use las mediciones previas a la cosecha del @exr-seis. Las etiquetas previstas son 15, 30 y 45 días después de la siembra (DDS). El modelo tratará los DDS como un factor. La base de cosecha usa otra codificación de parcelas y requeriría una correspondencia verificada para vincularla con estas mediciones.
+
+Antes de promediar, revise la combinación de parcela, medición y planta. Hay dos claves con alturas diferentes para una misma planta y momento. En este ejercicio se apartan esos registros mientras se verifica qué altura corresponde. En la primera estimación se conservan los ceros registrados y más adelante se examina la sensibilidad a esa decisión.
+
+Los ejemplos se pueden ejecutar en RStudio desde la carpeta del proyecto. Usan los paquetes `dplyr`, `ggplot2`, `nlme` y `emmeans`.
+
+```{r mixtos-preparar}
+library(dplyr)
+library(ggplot2)
+library(nlme)
+library(emmeans)
+
+maiz <- read.csv("DATOS_EPAR/BIOMETRICOSMAIZ.csv", colClasses = c(Parcela = "character")) |>
+  add_count(Parcela, Medicion, Planta, name = "Registros_clave")
+
+maiz |>
+  filter(Registros_clave > 1) |>
+  select(Parcela, Variedad, Medicion, Planta, Altura)
+
+maiz_validado <- maiz |>
+  filter(Registros_clave == 1, !is.na(Altura)) |>
+  mutate(DDS = factor(Medicion, levels = 1:3, labels = c("15", "30", "45")))
+
+resumir_parcelas <- function(plantas) {
+  plantas |>
+    group_by(Parcela, Variedad, DDS) |>
+    summarise(
+      Plantas = n(),
+      Altura_cm = mean(Altura),
+      .groups = "drop"
+    ) |>
+    mutate(Etapa = factor(if_else(DDS == "45", "Tardía", "Temprana")))
+}
+
+parcelas <- resumir_parcelas(maiz_validado)
+xtabs(~ Variedad + DDS, data = parcelas)
+```
+
+En el gráfico, cada línea fina une las medias de una misma parcela. La línea gruesa muestra la media de las cuatro parcelas del híbrido en cada momento.
+
+```{r}
+#| label: fig-mixtos-trayectorias
+#| fig-cap: "Trayectorias de altura por parcela e híbrido"
+#| fig-alt: "Cuatro paneles, uno por híbrido. Las líneas finas muestran las parcelas y la gruesa la trayectoria media. Todas las medias aumentan, con menor aumento para HR-ORO."
+#| fig-width: 8
+#| fig-height: 4.8
+
+ggplot(parcelas, aes(x = DDS, y = Altura_cm)) +
+  geom_line(aes(group = Parcela), colour = "#666666", alpha = 0.55) +
+  geom_point(colour = "#666666", alpha = 0.55) +
+  stat_summary(aes(group = 1), fun = mean, geom = "line",
+               colour = "#01696f", linewidth = 1.1) +
+  stat_summary(fun = mean, geom = "point", colour = "#01696f", size = 2) +
+  facet_wrap(~ Variedad) +
+  labs(x = "Días después de la siembra", y = "Altura media de la parcela (cm)") +
+  theme_minimal()
+```
+
+## Ajustar un modelo con intercepto aleatorio
+
+Los **efectos fijos** del ejemplo son el híbrido (`Variedad`), el momento (`DDS`) y su interacción. La interacción pregunta si las diferencias entre híbridos cambian de un momento a otro. El **intercepto aleatorio por parcela** permite que cada parcela tenga un nivel de altura propio. Las mediciones de una misma parcela comparten ese efecto.
+
+$$
+Y_{pt} = \mu + \alpha_{h(p)} + \beta_t + (\alpha\beta)_{h(p)t} + b_p + \varepsilon_{pt},
+$$
+
+donde $Y_{pt}$ es la altura media de la parcela $p$ en el momento $t$, $h(p)$ es su híbrido, $b_p$ es el efecto aleatorio de la parcela y $\varepsilon_{pt}$ es el error residual. El intercepto aleatorio genera la correlación entre las mediciones de una misma parcela. Este modelo supone que los efectos de parcela son independientes y aproximadamente normales. También supone que los errores residuales son independientes y aproximadamente normales una vez considerados los efectos de parcela. Si el plano de campo documenta un bloqueo u otra estructura de asignación, hay que incorporarla antes de generalizar.
+
+```{r mixtos-ajuste}
+modelo_base <- lme(
+  fixed = Altura_cm ~ Variedad * DDS,
+  random = ~ 1 | Parcela,
+  data = parcelas,
+  method = "REML"
+)
+```
+
+### Revisar la dispersión antes de interpretar
+
+El primer modelo usa la misma varianza residual para todos los momentos. Al revisar sus residuos vemos que su dispersión es mayor a los 45 DDS. Probamos un modelo que permite una varianza para las dos primeras mediciones y otra para la última. Conservamos la misma estructura de medias y el mismo intercepto aleatorio. [Documentación de `varIdent()`](https://search.r-project.org/CRAN/refmans/nlme/html/varIdent.html).
+
+```{r mixtos-varianza}
+tapply(residuals(modelo_base, type = "response"), parcelas$DDS, sd)
+
+modelo_etapa <- update(modelo_base, weights = varIdent(form = ~ 1 | Etapa))
+
+anova(modelo_base, modelo_etapa)
+anova(modelo_etapa, type = "marginal")
+```
+
+Como ambos modelos usan las mismas observaciones y efectos fijos, se pueden comparar sus ajustes REML. En este ejemplo, el AIC favorece al modelo con dos varianzas. Conviene revisar también los residuos normalizados frente a los ajustados y el gráfico Q–Q. El diagnóstico ayuda a elegir un modelo. La independencia entre parcelas se evalúa a partir del diseño.
+
+## Comparar los cambios e interpretar su magnitud
+
+En la tabla del modelo, la interacción `Variedad:DDS` resume la evidencia de trayectorias diferentes. Para entender de dónde provienen las diferencias estimamos el cambio de 15 a 45 DDS dentro de cada híbrido y luego comparamos esos cuatro cambios por pares. Los intervalos de las comparaciones usan el ajuste de Tukey. [Contrastes de interacción con `emmeans`](https://rvlenth.github.io/emmeans/articles/interactions.html).
+
+```{r mixtos-cambios}
+alturas_estimadas <- emmeans(modelo_etapa, ~ DDS | Variedad)
+cambios <- contrast(alturas_estimadas, list("45 - 15 DDS" = c(-1, 0, 1)))
+
+confint(cambios)
+confint(pairs(cambios, by = NULL), adjust = "tukey")
+```
+
+Con los ceros conservados, el aumento de DK-7500 entre las dos mediciones supera al de HR-ORO en aproximadamente **40 cm**. El intervalo ajustado es de aproximadamente **19 a 61 cm**. La comparación se refiere al cambio entre los dos momentos. La interacción global también considera el momento intermedio.
+
+### Sensibilidad a los ceros registrados
+
+En datos de campo, un cero podría indicar ausencia de una planta o formar parte del registro de crecimiento. Confirme su significado con el protocolo. Comparar todas las alturas registradas y analizar solo las alturas positivas responden a preguntas distintas. La comparación de sensibilidad muestra cuánto depende el resultado de esa elección.
+
+```{r mixtos-sensibilidad}
+parcelas_positivas <- maiz_validado |>
+  filter(Altura > 0) |>
+  resumir_parcelas()
+
+modelo_positivo <- update(modelo_etapa, data = parcelas_positivas)
+
+data.frame(
+  Analisis = c("Con ceros registrados", "Solo alturas positivas"),
+  p_interaccion = c(
+    anova(modelo_etapa, type = "marginal")["Variedad:DDS", "p-value"],
+    anova(modelo_positivo, type = "marginal")["Variedad:DDS", "p-value"]
+  )
+)
+```
+
+El valor $p$ de la interacción pasa de cerca de **0,001** a **0,075** al trabajar solo con alturas positivas. Reporte ambas decisiones y compare también la magnitud y los intervalos de los cambios. En este caso, conocer cómo se registraron los ceros es importante para interpretar el crecimiento de los híbridos.
+
+## Ejercicios {.unnumbered}
+
+::: {#exr-mixtos-maiz}
+**Cómo cambia la conclusión al revisar los datos**
+
+a. Cuente los ceros por híbrido y momento. Compare esa tabla con el número de plantas registradas por parcela.
+b. Con `modelo_positivo`, repita la comparación de cambios entre DK-7500 y HR-ORO. Presente la estimación y su intervalo ajustado junto a los del análisis con ceros.
+c. Redacte una conclusión que indique qué significa un cero en cada escenario, qué unidades se comparan y qué información del protocolo pediría antes de emitir una recomendación agronómica.
+:::
+
+::: {#exr-mixtos-peceras}
+**Trasladar el modelo a otro ensayo**
+
+Retome el @exr-inf1. Identifique qué unidad recibió la dieta de los langostinos y qué variable identifica el tiempo. Escriba la fórmula para comparar trayectorias de peso con un intercepto aleatorio y explique cómo prepararía una fila por unidad y medición.
+:::

@@ -238,6 +238,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./08-medidas-repetidas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referencias</span></a>
   </div>
@@ -277,7 +283,7 @@ window.Quarto = {
   <li><a href="#mínimos-cuadrados-ordinarios-mco" id="toc-mínimos-cuadrados-ordinarios-mco" class="nav-link" data-scroll-target="#mínimos-cuadrados-ordinarios-mco"><span class="header-section-number">7.5.1.2</span> Mínimos Cuadrados Ordinarios (MCO)</a></li>
   <li><a href="#ajuste-del-modelo-en-r" id="toc-ajuste-del-modelo-en-r" class="nav-link" data-scroll-target="#ajuste-del-modelo-en-r"><span class="header-section-number">7.5.1.3</span> Ajuste del modelo en R</a></li>
   <li><a href="#interpretación-de-los-coeficientes" id="toc-interpretación-de-los-coeficientes" class="nav-link" data-scroll-target="#interpretación-de-los-coeficientes"><span class="header-section-number">7.5.1.4</span> Interpretación de los coeficientes</a></li>
-  <li><a href="#predicción" id="toc-predicción" class="nav-link" data-scroll-target="#predicción"><span class="header-section-number">7.5.1.5</span> Predicción</a></li>
+  <li><a href="#intervalos-para-la-respuesta-media-y-para-una-observación-nueva" id="toc-intervalos-para-la-respuesta-media-y-para-una-observación-nueva" class="nav-link" data-scroll-target="#intervalos-para-la-respuesta-media-y-para-una-observación-nueva"><span class="header-section-number">7.5.1.5</span> Intervalos para la respuesta media y para una observación nueva</a></li>
   <li><a href="#bondad-de-ajuste-r2" id="toc-bondad-de-ajuste-r2" class="nav-link" data-scroll-target="#bondad-de-ajuste-r2"><span class="header-section-number">7.5.1.6</span> Bondad de ajuste: <span class="math inline">\(R^2\)</span></a></li>
   <li><a href="#pruebas-de-hipótesis-sobre-los-coeficientes" id="toc-pruebas-de-hipótesis-sobre-los-coeficientes" class="nav-link" data-scroll-target="#pruebas-de-hipótesis-sobre-los-coeficientes"><span class="header-section-number">7.5.1.7</span> Pruebas de hipótesis sobre los coeficientes</a></li>
   <li><a href="#diagnósticos-del-modelo" id="toc-diagnósticos-del-modelo" class="nav-link" data-scroll-target="#diagnósticos-del-modelo"><span class="header-section-number">7.5.1.8</span> Diagnósticos del modelo</a></li>
@@ -976,7 +982,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNYXRyaXogZGUgY29ycmVs
 <h4 data-number="7.5.1.2" class="anchored" data-anchor-id="mínimos-cuadrados-ordinarios-mco"><span class="header-section-number">7.5.1.2</span> Mínimos Cuadrados Ordinarios (MCO)</h4>
 <p>La recta de mejor ajuste se determina encontrando los valores <span class="math inline">\(\beta_0\)</span> y <span class="math inline">\(\beta_1\)</span> que <strong>minimizan la suma de los cuadrados de los residuos</strong>:</p>
 <p><span class="math display">\[\min_{\beta_0,\, \beta_1} \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n}(Y_i - \beta_0 - \beta_1 X_i)^2\]</span></p>
-<p>La razón de elevar al cuadrado (en lugar de sumar los errores directamente) es que <span class="math inline">\(\sum_{i=1}^n e_i = 0\)</span> siempre, por lo que la suma simple no distingue entre modelos buenos y malos. Las soluciones analíticas del método MCO son:</p>
+<p>Al elevar los residuos al cuadrado, los valores positivos y negativos contribuyen al criterio de ajuste. En el modelo ajustado por mínimos cuadrados <strong>con intercepto</strong>, los residuos con signo suman cero. Las soluciones analíticas del método MCO son:</p>
 <p><span class="math display">\[\hat{\beta}_1 = \dfrac{n\displaystyle\sum_{i=1}^{n} X_i Y_i - \displaystyle\sum_{i=1}^{n} X_i \displaystyle\sum_{i=1}^{n} Y_i}{n\displaystyle\sum_{i=1}^{n} X_i^2 - \left(\displaystyle\sum_{i=1}^{n} X_i\right)^2} = \dfrac{S_{xy}}{S_x^2}\]</span></p>
 <p><span class="math display">\[\hat{\beta}_0 = \bar{Y} - \hat{\beta}_1 \bar{X}\]</span></p>
 <div class="cell" data-layout-align="center">
@@ -1044,17 +1050,27 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBBanVzdGEgZWwgbW9kZWxv
 <li><strong><span class="math inline">\(\hat{\beta}_0\)</span></strong> se interpreta como: <em>el rendimiento esperado cuando la fertilización es cero</em>. Este valor solo tiene interpretación práctica si <span class="math inline">\(X = 0\)</span> es un valor plausible en el contexto del estudio.</li>
 </ul>
 </section>
-<section id="predicción" class="level4" data-number="7.5.1.5">
-<h4 data-number="7.5.1.5" class="anchored" data-anchor-id="predicción"><span class="header-section-number">7.5.1.5</span> Predicción</h4>
-<p>La función <code>predict()</code> permite obtener predicciones para nuevos valores de <span class="math inline">\(X\)</span>:</p>
+<section id="intervalos-para-la-respuesta-media-y-para-una-observación-nueva" class="level4" data-number="7.5.1.5">
+<h4 data-number="7.5.1.5" class="anchored" data-anchor-id="intervalos-para-la-respuesta-media-y-para-una-observación-nueva"><span class="header-section-number">7.5.1.5</span> Intervalos para la respuesta media y para una observación nueva</h4>
+<p>Con una dosis dada de fertilización, podemos estimar el <strong>rendimiento medio</strong> de parcelas comparables o anticipar el rendimiento de <strong>una parcela nueva</strong>. Los dos intervalos tienen la misma estimación central. El intervalo de predicción suele ser más amplio porque incorpora la variación de una observación individual alrededor de la recta.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>nuevos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">fertilizacion =</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">120</span>, <span class="dv">160</span>))</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(modelo1, <span class="at">newdata =</span> nuevos, <span class="at">interval =</span> <span class="st">"confidence"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># IC del 95 % para el rendimiento medio</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(modelo1, <span class="at">newdata =</span> nuevos, <span class="at">interval =</span> <span class="st">"confidence"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       fit      lwr      upr
 1 524.2913 510.8550 537.7275
 2 600.4360 591.0342 609.8378
 3 676.5807 665.8946 687.2668</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Intervalo de predicción del 95 % para una parcela nueva</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(modelo1, <span class="at">newdata =</span> nuevos, <span class="at">interval =</span> <span class="st">"prediction"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       fit      lwr      upr
+1 524.2913 452.1504 596.4321
+2 600.4360 528.9366 671.9354
+3 676.5807 604.9011 748.2602</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -1063,10 +1079,11 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBBanVzdGEgZWwgbW9kZWxv
 
 </div>
 <script type="webr-6-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBQcmVkaWNjacOzbiBwYXJhIG51ZXZhcyBkb3NpcyBkZSBmZXJ0aWxpemFjacOzblxubnVldm9zIDwtIGRhdGEuZnJhbWUoZmVydGlsaXphY2lvbiA9IGMoODAsIDEyMCwgMTYwKSlcbnByZWRpY3QobW9kZWxvMSwgbmV3ZGF0YSA9IG51ZXZvcywgaW50ZXJ2YWwgPSBcImNvbmZpZGVuY2VcIikifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFamVjdXRhIHByaW1lcm8gZWwgZWplbXBsbyBxdWUgYWp1c3RhIG1vZGVsbzEuXG5udWV2b3MgPC0gZGF0YS5mcmFtZShmZXJ0aWxpemFjaW9uID0gYyg4MCwgMTIwLCAxNjApKVxuaWNfbWVkaWEgPC0gcHJlZGljdChtb2RlbG8xLCBuZXdkYXRhID0gbnVldm9zLCBpbnRlcnZhbCA9IFwiY29uZmlkZW5jZVwiKVxuaXBfcGFyY2VsYSA8LSBwcmVkaWN0KG1vZGVsbzEsIG5ld2RhdGEgPSBudWV2b3MsIGludGVydmFsID0gXCJwcmVkaWN0aW9uXCIpXG5cbmRhdGEuZnJhbWUoXG4gIGZlcnRpbGl6YWNpb24gPSBudWV2b3MkZmVydGlsaXphY2lvbixcbiAgYW1wbGl0dWRfbWVkaWEgPSBpY19tZWRpYVssIFwidXByXCJdIC0gaWNfbWVkaWFbLCBcImx3clwiXSxcbiAgYW1wbGl0dWRfcGFyY2VsYSA9IGlwX3BhcmNlbGFbLCBcInVwclwiXSAtIGlwX3BhcmNlbGFbLCBcImx3clwiXVxuKSJ9
 </script>
 </div>
 </div>
+<p>Si quieres estimar el rendimiento promedio de parcelas con 120 kg N/ha, interpreta el intervalo para la media. Si te interesa una parcela futura con esa dosis, interpreta el intervalo de predicción. Usa dosis dentro del rango observado y parcelas comparables con las del ajuste.</p>
 </section>
 <section id="bondad-de-ajuste-r2" class="level4" data-number="7.5.1.6">
 <h4 data-number="7.5.1.6" class="anchored" data-anchor-id="bondad-de-ajuste-r2"><span class="header-section-number">7.5.1.6</span> Bondad de ajuste: <span class="math inline">\(R^2\)</span></h4>
@@ -1106,9 +1123,9 @@ Tip
 <h4 data-number="7.5.1.8" class="anchored" data-anchor-id="diagnósticos-del-modelo"><span class="header-section-number">7.5.1.8</span> Diagnósticos del modelo</h4>
 <p>Los supuestos del modelo de regresión lineal son: <strong>linealidad, normalidad de los residuos, homocedasticidad</strong> (varianza constante) e <strong>independencia</strong> de los errores. En R estos se evalúan visualmente con <code>plot(modelo)</code>:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo1)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo1)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-diagnosticos" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1183,8 +1200,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBEaWFnbsOzc3RpY29zIGRl
 <section id="ajuste-en-r" class="level4" data-number="7.5.2.1">
 <h4 data-number="7.5.2.1" class="anchored" data-anchor-id="ajuste-en-r"><span class="header-section-number">7.5.2.1</span> Ajuste en R</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>modelo2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(rendimiento <span class="sc">~</span> fertilizacion <span class="sc">+</span> precipitacion, <span class="at">data =</span> cacao)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo2)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>modelo2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(rendimiento <span class="sc">~</span> fertilizacion <span class="sc">+</span> precipitacion, <span class="at">data =</span> cacao)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo2)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -1300,10 +1317,10 @@ Importante
 <section id="ajuste-en-r-con-glm" class="level4" data-number="7.5.3.3">
 <h4 data-number="7.5.3.3" class="anchored" data-anchor-id="ajuste-en-r-con-glm"><span class="header-section-number">7.5.3.3</span> Ajuste en R con <code>glm()</code></h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>modelo_log <span class="ot">&lt;-</span> <span class="fu">glm</span>(monilia <span class="sc">~</span> humedad_rel,</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data   =</span> cacao,</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>))</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_log)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>modelo_log <span class="ot">&lt;-</span> <span class="fu">glm</span>(monilia <span class="sc">~</span> humedad_rel,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data   =</span> cacao,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>))</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_log)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -1341,12 +1358,12 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSZWdyZXNpw7NuIGxvZ8Ot
 <h4 data-number="7.5.3.4" class="anchored" data-anchor-id="interpretación-odds-ratio"><span class="header-section-number">7.5.3.4</span> Interpretación: odds ratio</h4>
 <p>Los coeficientes de regresión logística se interpretan más fácilmente en términos del <strong>odds ratio (OR)</strong>. Para obtenerlo, se exponencia el coeficiente:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(modelo_log))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(modelo_log))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)  humedad_rel 
 8.989646e-05 1.109729e+00 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">confint</span>(modelo_log))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">confint</span>(modelo_log))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Waiting for profiling to be done...</code></pre>
 </div>
@@ -1366,14 +1383,14 @@ humedad_rel 1.003511e+00 1.2421755</code></pre>
 <section id="visualización-de-la-curva-logística" class="level4" data-number="7.5.3.5">
 <h4 data-number="7.5.3.5" class="anchored" data-anchor-id="visualización-de-la-curva-logística"><span class="header-section-number">7.5.3.5</span> Visualización de la curva logística</h4>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>cacao <span class="sc">|&gt;</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prob_est =</span> <span class="fu">fitted</span>(modelo_log)) <span class="sc">|&gt;</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> humedad_rel)) <span class="sc">+</span></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> monilia), <span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">color =</span> <span class="st">"#964219"</span>) <span class="sc">+</span></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> prob_est), <span class="at">color =</span> <span class="st">"#01696f"</span>, <span class="at">linewidth =</span> <span class="fl">1.3</span>) <span class="sc">+</span></span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Humedad relativa (%)"</span>,</span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"P(Presencia de monilia)"</span>) <span class="sc">+</span></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_light</span>(<span class="at">base_size =</span> <span class="dv">13</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>cacao <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prob_est =</span> <span class="fu">fitted</span>(modelo_log)) <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> humedad_rel)) <span class="sc">+</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> monilia), <span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">color =</span> <span class="st">"#964219"</span>) <span class="sc">+</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> prob_est), <span class="at">color =</span> <span class="st">"#01696f"</span>, <span class="at">linewidth =</span> <span class="fl">1.3</span>) <span class="sc">+</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Humedad relativa (%)"</span>,</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"P(Presencia de monilia)"</span>) <span class="sc">+</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_light</span>(<span class="at">base_size =</span> <span class="dv">13</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-logistica" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1513,7 +1530,7 @@ Un modelo de regresión simple tiene R² = 0.72. ¿Cuál es la interpretación c
 </div>
 ¿Por qué se prefiere el R² ajustado sobre el R² ordinario al comparar modelos con diferente número de variables?
 <div id="radio_SWQTKWIWFD" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_SWQTKWIWFD" value=""> <span>Porque el R² ajustado siempre es mayor</span></label><label><input type="radio" autocomplete="off" name="radio_SWQTKWIWFD" value=""> <span>Porque el R² ordinario no puede calcularse en regresión múltiple</span></label><label><input type="radio" autocomplete="off" name="radio_SWQTKWIWFD" value="answer"> <span>Porque el R² ordinario siempre aumenta al añadir variables, incluso si no son útiles</span></label><label><input type="radio" autocomplete="off" name="radio_SWQTKWIWFD" value=""> <span>Porque el R² ajustado es más fácil de calcular</span></label>
+<label><input type="radio" autocomplete="off" name="radio_SWQTKWIWFD" value=""> <span>Porque el R² ajustado siempre es mayor</span></label><label><input type="radio" autocomplete="off" name="radio_SWQTKWIWFD" value=""> <span>Porque el R² ordinario no puede calcularse en regresión múltiple</span></label><label><input type="radio" autocomplete="off" name="radio_SWQTKWIWFD" value="answer"> <span>Porque, con las mismas observaciones, añadir predictores conserva o aumenta el R² ordinario aunque aporten poco</span></label><label><input type="radio" autocomplete="off" name="radio_SWQTKWIWFD" value=""> <span>Porque el R² ajustado es más fácil de calcular</span></label>
 </div>
 </div>
 </div>
