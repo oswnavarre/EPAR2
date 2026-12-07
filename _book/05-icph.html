@@ -2002,33 +2002,16 @@ Tabla&nbsp;6.3: Variables archivo PGESMCOSECHA.xlsx
 <li>Guarde las tablas <em>descalt</em>, <em>desccirc</em>, <em>valorespalt</em> y <em>valorespcirc</em> en la carpeta resultados con el nombre <em>estadbiome.xlsx</em>. Las estadísticas descriptivas de la altura deben ir en una hoja llamada <em>altura</em>, las estadisticas descriptivas de la circunferencia deben ir en una hoja llamada <em>circunferencia</em>, los valores <span class="math inline">\(p\)</span> de la altura en una hoja llamada <em>talt</em> y los valores <span class="math inline">\(p\)</span> de la circunferencia en una hoja llamada <em>tcirc</em>.</li>
 </ol>
 <div id="exr-inf4" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 6.4</strong></span> El trabajo de Steven Salazar tuvo como objetivo evaluar el efecto de un implante con <span class="math inline">\(12.5\)</span> mg de Zeranol en hembras pre púberes en pastoreo entre 17 y 22 meses de edad y su efecto sobre la ganancia de peso (GDP) y la preñez de las novillas en el trópico húmedo. Los animales se dividieron en dos grupos, <span class="math inline">\(T_1=\text{Grupo con implante}\)</span> <span class="math inline">\((n=14)\)</span> y <span class="math inline">\(T_0=\text{Grupo control sin Implante}\)</span> <span class="math inline">\((n =13)\)</span>. La evaluación se extendió por 130 días, tomando como día 0 el momento de inserción del implante, se realizaron pesajes cada 28 días y al finalizar el periodo esperado de liberación del Zeranol se realizó una IATF a todos los animales y se evaluó la preñez de las mismas.</p>
+<p><span class="theorem-title"><strong>Ejercicio 6.4</strong></span> <strong>Preñez en novillas con y sin implante</strong></p>
+<p>En este caso simulado se registró la preñez al final de un seguimiento de 130 días. El grupo control (T0) incluye 13 novillas y el grupo con implante (T1), 14. Descargue <a href="DATOS_EPAR/PesosActualizados.xlsx" download="PesosActualizados.xlsx">PesosActualizados.xlsx</a> e importe la hoja <code>Datos</code>. Cada fila representa una novilla. La columna <code>Preñez</code> toma el valor 1 si la novilla quedó preñada y 0 en caso contrario. La hoja <code>Diccionario</code> describe las demás variables.</p>
 </div>
-<p>En la hoja 2 del archivo <em>PesosActualizados.xlsx</em> se encuentran los datos del proyecto, las variables del análisis son:</p>
-<ul>
-<li><strong>Número</strong>: Número del animal</li>
-<li><strong>Edad</strong>: Edad en meses del animal</li>
-<li><strong>Tratamiento</strong>: Tratamiento recibido</li>
-<li><strong>PesadaInicial</strong>: Peso en kilogramos en el momento que se seleccionaron los animales</li>
-<li><strong>Pesada0</strong>: Peso en kilogramos en el momento que se realizó el implante</li>
-<li><strong>GDP102</strong>: Cálculo de la ganancia de peso a los 102 días</li>
-<li><strong>Pesada1</strong>: Peso en kilogramos a los 28 días de realizado el implante</li>
-<li><strong>GDP130</strong>: Cálculo de la ganancia de peso a los 130 días</li>
-<li><strong>Pesada2</strong>: Peso en kilogramos a los 56 días de realizado el implante</li>
-<li><strong>GDP158</strong>: Cálculo de la ganancia de peso a los 158 días</li>
-<li><strong>Pesada3</strong>: Peso en kilogramos a los 84 días de realizado el implante</li>
-<li><strong>GDP186</strong>: Cálculo de la ganancia de peso a los 186 días</li>
-<li><strong>Palpación</strong>: Método de palpación</li>
-<li><strong>Sincronizada</strong>: Se registra si el animal fue sincronizado</li>
-<li><strong>Preñez</strong>: Se registra si al final del proceso hubo preñez</li>
-</ul>
 <ol type="a">
-<li>Crear un proyecto llamado <em>PGRSSO</em>. En la carpeta datos guardar el archivo <em>PesosActualizados.xlsx</em> y el script <em>07PGRSSO.R</em> en la carpeta <em>scripts</em>.</li>
-<li>Crear una variable llamada <em>resultados</em> y cargar los datos del archivo <em>PesosActualizados.xlsx</em></li>
-<li>¿La proporción de vacas que no recibieron el implante y no quedaron preñadas es mayor a <span class="math inline">\(0.40\)</span>?</li>
-<li>¿La proporción de vacas que recibieron implante y quedaron preñadas es menor a <span class="math inline">\(0.50\)</span>?</li>
-<li>¿Existe una diferencia significativa entre la proporción de vacas que recibieron implante y quedaron preñadas con la proporción de vacas que no recibieron implante y quedaron preñadas?</li>
-<li>¿Existe una diferencia significativa entre la proporción de vacas que recibieron implante y no quedaron preñadas con la proporción de vacas que no recibieron implante y no quedaron preñadas?</li>
+<li>Guarde el archivo en la carpeta <code>datos</code> de un proyecto de RStudio. Importe la hoja <code>Datos</code> en un objeto llamado <code>resultados</code>. Construya una tabla de tratamiento por estado de preñez y verifique el tamaño de cada grupo.</li>
+<li>Dentro del grupo sin implante, ¿la proporción de novillas que <strong>no quedaron preñadas</strong> es mayor que 0,40? Use <code>binom.test()</code> y justifique la alternativa.</li>
+<li>Dentro del grupo con implante, ¿la proporción de novillas que <strong>quedaron preñadas</strong> es menor que 0,50? Use <code>binom.test()</code> y justifique la alternativa.</li>
+<li>¿Difiere la proporción de preñez entre tratamientos? Aplique la prueba exacta bilateral de Fisher con <code>fisher.test()</code> a la tabla de la primera parte. Calcule las proporciones por grupo y su diferencia en puntos porcentuales (T1 menos T0).</li>
+<li>Repita la comparación bilateral tomando la ausencia de preñez como evento. ¿Qué cambia en las proporciones y en su diferencia? ¿Qué ocurre con el valor <em>p</em> y por qué?</li>
+<li>Entregue la tabla, un gráfico de proporciones por tratamiento y una conclusión que responda las preguntas a un nivel de significancia del 5 %.</li>
 </ol>
 
 

@@ -527,7 +527,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tratamientos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(tratamientos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "B" "C" "A"</code></pre>
+<pre><code>[1] "A" "B" "C"</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -4154,10 +4154,11 @@ Tabla&nbsp;8.11: Resumen por semana, variable y tratamiento. DE significa desvia
 </figure>
 </div>
 <div id="exr-doe6" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 8.6</strong></span> La investigación de Adnise Samanta Christophe y Meriche Nayeder Toussaint, evaluó el valor nutricional de la fruta pan (Artocarpus altilis) y sus componentes (exocarpio, mesocarpio y endocarpio) en dos etapas de maduración para su uso en la alimentación de rumiantes. Se analizaron 45 frutas, destacando que el exocarpio. Los parámetros nutricionales fueron analizados mediante un diseño factorial <span class="math inline">\(4 \times 2\)</span>, El primer factor fue la parte o componente de la planta, cuyos niveles fueron exocarpio, mesocarpio, endocarpio y fruta entera. El segundo factor fue el grado de madurez de la planta, cuyos niveles fueron inmadura y madura. En la hoja <em>nutriconal</em> del archivo <a href="DATOS_EPAR/nutricional_24017.xlsx" download="nutricional_24017.xlsx"><em>nutricional_24017.xlsx</em></a> se encuentran los datos analizados por Meriche y Adnise. Las variables presentes en el conjunto de datos son:</p>
+<p><span class="theorem-title"><strong>Ejercicio 8.6</strong></span> Adnise Samanta Christophe y Meriche Nayeder Toussaint evaluaron el valor nutricional del fruto del árbol de pan (<em>Artocarpus altilis</em>) para su uso en la alimentación de rumiantes. El ejercicio considera dos factores. El componente del fruto tiene cuatro niveles (exocarpio, mesocarpio, endocarpio y fruto entero) y la madurez tiene dos (inmaduro y maduro).</p>
+<p>En la hoja <code>nutricional</code> del archivo <a href="DATOS_EPAR/nutricional_24017.xlsx" download="nutricional_24017.xlsx">nutricional_24017.xlsx</a> hay cinco registros por combinación de componente y madurez. Las variables son:</p>
 <ul>
-<li>Madurez: grado de madurez de la planta.</li>
-<li>Componente: parte de la planta.</li>
+<li><strong>Madurez</strong>. Grado de madurez del fruto.</li>
+<li><strong>Componente</strong>. Parte del fruto o fruto entero.</li>
 <li>Repetición: número de repetición.</li>
 <li>MS: porcentaje de materia seca.</li>
 <li>PC: porcentaje de proteína cruda.</li>
@@ -4170,15 +4171,15 @@ Tabla&nbsp;8.11: Resumen por semana, variable y tratamiento. DE significa desvia
 </div>
 <p>Se pide, analizar el efecto del grado de madurez y del componente junto con la interacción entre la madurez y el componente sobre las variables respuesta.</p>
 <div id="exr-doe7" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 8.7</strong></span> <strong>Diseño en parcelas divididas.</strong> En un experimento de cacao (<em>Theobroma cacao</em> L.) se evaluó el efecto de la densidad de siembra (Factor A: 3 niveles, asignada a parcelas principales) y la variedad (Factor B: 4 variedades, asignadas a subparcelas), en un DBCA con 3 bloques. La variable respuesta fue el rendimiento de cacao seco (kg/ha).</p>
+<p><span class="theorem-title"><strong>Ejercicio 8.7</strong></span> <strong>Diseño en parcelas divididas en cacao</strong></p>
+<p>Este ejercicio usa datos simulados de rendimiento de cacao seco. En cada uno de tres bloques se asignaron al azar tres densidades de siembra (800, 1 100 y 1 400 plantas/ha) a las parcelas principales. Dentro de cada parcela principal se asignaron al azar cuatro variedades (V1 a V4) a las subparcelas. El archivo <a href="DATOS_EPAR/cacao_dpd.xlsx" download="cacao_dpd.xlsx">cacao_dpd.xlsx</a> contiene una fila por subparcela en la hoja <code>Datos</code>. El rendimiento está en kg/ha.</p>
 </div>
 <ol type="a">
-<li>Genere el diseño con <code>design.split()</code> de <code>agricolae</code>.</li>
-<li>Con los datos del archivo <em>cacao_dpd.xlsx</em>, realice el análisis del DPD con <code>sp.plot()</code>.</li>
-<li>Interprete la tabla ANOVA: ¿es significativa la interacción Densidad × Variedad?</li>
-<li>Si la interacción es significativa, compare las variedades dentro de cada nivel de densidad usando Tukey.</li>
-<li>Elabore un gráfico de barras con barras de error que muestre la interacción Densidad × Variedad.</li>
-<li>Escriba las conclusiones del experimento.</li>
+<li>Genere un plano posible con <code>agricolae::design.split()</code>, usando tres bloques y los niveles indicados. Identifique en qué unidad se asigna cada factor.</li>
+<li>Importe la hoja <code>Datos</code>. Compruebe que cada bloque tenga tres parcelas principales y que cada una contenga las cuatro variedades. Convierta <code>Bloque</code>, <code>Densidad</code> y <code>Variedad</code> en factores.</li>
+<li>Analice el rendimiento con <code>agricolae::sp.plot()</code>. En la tabla ANOVA identifique el término de error para densidad y el término de error para variedad y para la interacción. ¿Hay evidencia de interacción Densidad × Variedad al 5 %?</li>
+<li>Si detecta una interacción, compare las variedades dentro de cada densidad con ajuste de Tukey. Use el error de subparcela. Una forma de hacerlo es ajustar <code>lm(Rendimiento ~ Bloque + Bloque:Densidad + Densidad * Variedad)</code> y aplicar <code>emmeans()</code> con <code>~ Variedad | Densidad</code> antes de comparar los pares.</li>
+<li>Entregue la tabla ANOVA, un gráfico de interacción y una conclusión. En el gráfico muestre el rendimiento promedio por combinación, con la densidad en el eje horizontal y una línea por variedad. Si incluye barras de error, indique qué representan.</li>
 </ol>
 <div id="exr-doe9" class="theorem exercise">
 <p><span class="theorem-title"><strong>Ejercicio 8.8</strong></span> El crecimiento de cultivos durante todo el año es posible gracias a la producción hidropónica de plantas, una técnica de cultivo sostenible sin suelo que se distingue por el uso eficaz del agua y los nutrientes. La investigación de Achieng Akuak y Melissa Moyo utiliza la hidroponía Deep Water Culture (DWC) para comparar los efectos de varias soluciones nutritivas en la producción de lechuga (Lactuca sativa). Se probaron cuatro tratamientos: dos mezclas suplementadas con efluente de biodigestor, una formulación institucional de la Universidad EARTH y un fertilizante comercial (Ever Green). Durante 21 días, se midieron parámetros de crecimiento de las plantas como altura, número de hojas, biomasa de raíces y brotes, absorción de nutrientes, pH y fluctuaciones de conductividad eléctrica (CE). Este estudio proporciona información sobre opciones de fertilización a largo plazo y de bajo costo para la agricultura hidropónica, lo cual es especialmente importante en zonas con tierras agrícolas limitadas. En la hoja <strong>data</strong> del archivo <a href="DATOS_EPAR/data25002.xlsx" download="data25002.xlsx"><strong>data25002.xlsx</strong></a>, se encuentran los datos recolectados por Melissa y Achieng para 3 de los 4 tratamientos. En la hoja <strong>labels</strong> se encuentran las etiquetas. El documento completo del proyecto de graduación se encuentra en este <a href="https://bsi.earth.ac.cr/ProyectosDeGraduacion/pdf/2025/25002.pdf">enlace</a> Se pide analizar las variables:</p>
