@@ -514,11 +514,11 @@ viewof nr = Inputs.range([3, 10], {step: 1, value: 4, label: "Repeticiones por t
 
 Para que las conclusiones del ANOVA sean válidas, deben cumplirse los siguientes supuestos sobre los errores $\epsilon_{ij}$:
 
-1. **Independencia**: las observaciones son independientes entre sí.
+1. **Independencia**. Los errores correspondientes a unidades experimentales independientes deben ser independientes. Las submuestras y las mediciones repetidas requieren identificar la unidad a la que pertenecen.
 2. **Normalidad**: los errores siguen una distribución normal.
 3. **Homocedasticidad**: las varianzas son iguales en todos los grupos.
 
-En R, estos supuestos pueden verificarse con los gráficos de diagnóstico del modelo:
+Los gráficos de diagnóstico ayudan a evaluar la forma y la dispersión de los residuos. La independencia se justifica principalmente a partir del diseño, la asignación y la forma de medir.
 
 ```{r}
 #| eval: false
@@ -660,46 +660,35 @@ En todos los casos donde se usan constantes $C$, se agregan cuando los datos con
 
 ## Ejemplo de DCA desarrollado en R
 
-A modo de ejemplo vamos a analizar los datos correspondientes a la última medición del proyecto de Alfredo Aguilar y José C. Flores para verificar la existencia de diferencias significativas en la altura entre los tratamientos.
+Este ejemplo usa el proyecto de Alfredo Aguilar y José C. Flores. Primero describimos la altura a los 56 días después de la siembra. Después analizamos el rendimiento, que está registrado por parcela.
 
-```{r}
+### Altura a los 56 días
+
+La hoja de altura contiene el identificador de planta, pero carece de un código que permita agrupar plantas de la misma parcela. La tabla resume las **plantas medidas**. Para comparar tratamientos mediante ANOVA sería necesario confirmar cómo se asignaron e identificar las unidades experimentales.
+
+```{r dca-altura-descriptiva}
 library(tidyverse)
 library(readxl)
 
 datos24004 <- read_excel("datos/datos24004.xlsx", sheet = "datos")
-
-datos24004 <- datos24004 |>
-  mutate(
-    DDS = as.numeric(Fecha - Siembra)
-  )
-
 dds56 <- datos24004 |>
+  mutate(DDS = as.integer(as.Date(Fecha) - as.Date(Siembra))) |>
   filter(DDS == 56)
+
+dds56 |>
+  group_by(Tratamiento) |>
+  summarise(
+    Plantas = sum(!is.na(Altura)),
+    Altura_media = mean(Altura, na.rm = TRUE),
+    Desviacion = sd(Altura, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  knitr::kable(digits = 2)
 ```
 
-```{r}
-mod1 <- aov(Altura ~ Tratamiento, data = dds56)
-summary(mod1)
-```
+### ANOVA del rendimiento por parcela
 
-```{r}
-#| echo: false
-#| warning: false
-#| message: false
-
-tbl_anova1 <- anova(mod1)
-valp_anova1 <- tbl_anova1[1, 5]
-```
-
-Se observa que $SCTr < SCE$, lo que sugiere que **la mayor parte de la variabilidad en la altura no se explica por los tratamientos**. El valor $p$ de la prueba ANOVA es `r round(valp_anova1, 4)`, mayor a $\alpha = 0.05$.
-
-::: {.callout-important}
-Comparamos el valor $p$ contra $\alpha = 0.05$ por convención y porque funciona muy bien como equilibrio entre los errores tipo I y tipo II. Como dato histórico, Ronald Fisher propuso este umbral práctico. Siempre es recomendable preguntarse:
-
-**¿Qué es más grave en este contexto: rechazar una hipótesis verdadera o no detectar una diferencia real?**
-:::
-
-Ahora trabajamos con los datos del rendimiento en toneladas por hectárea:
+La variable respuesta es el rendimiento en toneladas por hectárea. Para el análisis, cada parcela aporta un valor y cada tratamiento tiene seis registros. El ANOVA de un factor supone que las parcelas recibieron los tratamientos de forma independiente. Antes de interpretar el resultado, revise los gráficos de residuos y contraste la independencia con la asignación de campo.
 
 ```{r}
 rend24004 <- read_excel("datos/rend_24004.xlsx", sheet = "rendimiento_ha")
@@ -740,13 +729,21 @@ mod2 <- aov(Rendimiento_ha ~ Tratamiento, data = rend24004)
 summary(mod2)
 ```
 
-El valor $p$ es muy bajo, inclusive menor que $0.001$. Hay suficiente evidencia estadística para rechazar $H_0$. Se concluye que los tratamientos tienen un efecto significativo sobre el rendimiento: al menos uno de los tratamientos presenta una media significativamente distinta respecto a los demás.
+```{r dca-rendimiento-diagnostico}
+par_original <- par(mfrow = c(1, 2))
+plot(mod2, which = c(1, 2))
+par(par_original)
+```
+
+En el gráfico de residuos frente a ajustados, examine si la dispersión cambia entre tratamientos. El gráfico Q–Q permite valorar si la forma de los residuos es compatible con la normalidad. Con seis parcelas por tratamiento, interprete ambos gráficos junto con el diseño.
+
+Para este análisis, $p$ es menor que 0.001. Si el modelo es adecuado para la forma en que se asignaron los tratamientos, hay evidencia de que al menos dos medias de rendimiento difieren. Las estimaciones y los contrastes permiten examinar qué diferencias son relevantes en t/ha.
 
 ---
 
 ## Pruebas de comparaciones múltiples de medias {#sec-pcm}
 
-Cuando la prueba ANOVA es estadísticamente significativa, el paso posterior consiste en buscar entre qué grupos existen diferencias. En algunos casos el investigador podría tener comparaciones planificadas (**contrastes _a priori_**); en otros podría no tener hipótesis predefinidas (**contrastes _a posteriori_**).
+Elija las comparaciones que respondan a la pregunta del estudio. Los **contrastes planificados** se definen antes de revisar los resultados y se analizan según el plan del estudio. Para explorar pares después de la prueba global, use un procedimiento con control de multiplicidad que corresponda al objetivo, como Tukey para todos los pares o Dunnett para comparar con un control.
 
 ### Contrastes _a priori_
 
@@ -1874,17 +1871,12 @@ ggplot(medias_dpd,
 
 ## Supuestos del ANOVA: verificación y alternativas {#sec-verificacion}
 
-Antes de interpretar los resultados del ANOVA, es necesario verificar que los supuestos se cumplen. Este flujo de trabajo resume el proceso recomendado:
+Antes de interpretar el ANOVA, siga este orden:
 
-```
-1. Ajustar el modelo con aov()
-2. Verificar normalidad de residuos: shapiro.test(residuals(mod))
-3. Verificar homocedasticidad: bartlett.test() o leveneTest()
-4. Si los supuestos se cumplen → interpretar ANOVA normalmente
-5. Si los supuestos NO se cumplen:
-   a. Intentar transformar los datos (log, sqrt, arcsen)
-   b. Si la transformación no resuelve → usar pruebas no paramétricas
-```
+1. Identifique la unidad experimental y cómo se asignaron los tratamientos. Reconozca los bloques, las submuestras y las mediciones repetidas.
+2. Ajuste un modelo que represente el diseño. Examine el gráfico Q–Q, los residuos frente a los valores ajustados y las observaciones influyentes. Las pruebas como Shapiro–Wilk y Levene aportan información adicional.
+3. Si aparecen problemas, identifique su origen. Una estructura de dependencia requiere adaptar el modelo. Una varianza desigual en un DCA de un factor con grupos independientes puede abordarse con el ANOVA de Welch. Una transformación o una prueba por rangos puede ser razonable según la variable y la pregunta.
+4. Interprete el estadístico y el valor $p$ del modelo elegido junto con las estimaciones, sus intervalos y la magnitud de las diferencias.
 
 ```{r}
 #| eval: false
@@ -1921,7 +1913,7 @@ bartlett.test(Respuesta ~ Tratamiento, data = datos_ex)
 
 ## Pruebas no paramétricas equivalentes al ANOVA {#sec-nonpar}
 
-Cuando los supuestos del ANOVA (normalidad y homocedasticidad) no se cumplen y las transformaciones no resultan suficientes, se utilizan pruebas no paramétricas. Estas pruebas se basan en rangos y no requieren supuestos distribucionales estrictos.
+Las pruebas por rangos son una opción cuando el orden de las observaciones responde a la pregunta. Kruskal–Wallis requiere grupos independientes y Friedman conserva el emparejamiento dentro de bloques completos. Un cambio de método también puede cambiar la hipótesis que se está evaluando.
 
 ### ¿Cuándo usar pruebas no paramétricas?
 
@@ -2091,207 +2083,66 @@ La @tbl-resumen-doe resume las características principales de los diseños vist
 
 El flujo de decisión para el análisis estadístico se resume en:
 
-### Demo interactiva: árbol de decisión estadística {.unnumbered}
+### Demo interactiva. Del diseño a la conclusión {.unnumbered}
 
-Responde las preguntas para obtener la recomendación según tu diseño. Las preguntas
-aparecen de forma progresiva conforme se necesitan.
+Identifique primero el diseño y la unidad experimental. El panel usa el valor $p$ solo después de considerar la estructura de los datos y el diagnóstico del modelo.
 
 ```{ojs}
 //| echo: false
-// ── Pregunta 1: siempre visible ─────────────────────────────────────────────
-viewof p1 = Inputs.radio(
-  ["Sí — ANOVA es significativo (p < α)",
-   "No — ANOVA no es significativo"],
-  {label: "① ¿El ANOVA es significativo?",
-   value: "Sí — ANOVA es significativo (p < α)"}
+viewof diseno_decision = Inputs.radio(
+  ["DCA de un factor", "DBCA de un factor", "Factorial, parcelas divididas u otro"],
+  {label: "1. ¿Cuál es el diseño?", value: "DCA de un factor"}
+)
+viewof unidad_decision = Inputs.radio(
+  ["Pendiente", "Sí"],
+  {label: "2. ¿Identificaste la unidad experimental y cómo se asignó el tratamiento?", value: "Pendiente"}
+)
+viewof diagnostico_decision = Inputs.radio(
+  ["Pendiente", "Compatible", "Varianzas desiguales", "Otros patrones"],
+  {label: "3. ¿Qué muestran los diagnósticos del modelo ajustado al diseño?", value: "Pendiente"}
+)
+viewof resultado_decision = Inputs.radio(
+  ["Pendiente", "p < α", "p ≥ α"],
+  {label: "4. ¿Cuál es el resultado de la prueba global?", value: "Pendiente"}
 )
 ```
 
 ```{ojs}
 //| echo: false
-// ── Pregunta 2: solo si ANOVA fue significativo ──────────────────────────────
-viewof p2 = {
-  const anovaSig = p1.startsWith("Sí");
-  const widget = Inputs.radio(
-    ["Sí — pasan Shapiro-Wilk y Levene/Bartlett",
-     "No — algún supuesto no se cumple"],
-    {label: "② ¿Se cumplen los supuestos del ANOVA?",
-     value: "Sí — pasan Shapiro-Wilk y Levene/Bartlett"}
-  );
-  const div = document.createElement("div");
-  div.style.cssText = `
-    overflow: hidden;
-    max-height: ${anovaSig ? "200px" : "0px"};
-    opacity:    ${anovaSig ? "1"     : "0"};
-    transition: max-height 0.4s ease, opacity 0.35s ease;
-    margin-top: ${anovaSig ? "0.5rem" : "0"};
-  `;
-  div.appendChild(widget);
-  // Exponer el valor del widget al grafo reactivo de OJS
-  div.value = widget.value;
-  widget.addEventListener("input", () => { div.value = widget.value; div.dispatchEvent(new Event("input")); });
-  return div;
-}
-```
-
-```{ojs}
-//| echo: false
-// ── Pregunta 3: solo si supuestos NO se cumplen ──────────────────────────────
-viewof p3 = {
-  const anovaSig = p1.startsWith("Sí");
-  const supFail  = anovaSig && p2.startsWith("No");
-  const widget = Inputs.radio(
-    ["Sí — la transformación resuelve el problema",
-     "No — los supuestos persisten"],
-    {label: "③ ¿La transformación de datos corrige el incumplimiento?",
-     value: "No — los supuestos persisten"}
-  );
-  const div = document.createElement("div");
-  div.style.cssText = `
-    overflow: hidden;
-    max-height: ${supFail ? "200px" : "0px"};
-    opacity:    ${supFail ? "1"     : "0"};
-    transition: max-height 0.4s ease, opacity 0.35s ease;
-    margin-top: ${supFail ? "0.5rem" : "0"};
-  `;
-  div.appendChild(widget);
-  div.value = widget.value;
-  widget.addEventListener("input", () => { div.value = widget.value; div.dispatchEvent(new Event("input")); });
-  return div;
-}
-```
-
-```{ojs}
-//| echo: false
-// ── Pregunta 4: solo si supuestos persisten tras transformación ───────────────
-viewof p4 = {
-  const anovaSig  = p1.startsWith("Sí");
-  const supFail   = anovaSig && p2.startsWith("No");
-  const noTransf  = supFail  && p3.startsWith("No");
-  const widget = Inputs.radio(
-    ["DCA — un factor sin bloques",
-     "DBCA — un factor con bloques"],
-    {label: "④ ¿Cuál es el diseño del experimento?",
-     value: "DCA — un factor sin bloques"}
-  );
-  const div = document.createElement("div");
-  div.style.cssText = `
-    overflow: hidden;
-    max-height: ${noTransf ? "200px" : "0px"};
-    opacity:    ${noTransf ? "1"     : "0"};
-    transition: max-height 0.4s ease, opacity 0.35s ease;
-    margin-top: ${noTransf ? "0.5rem" : "0"};
-  `;
-  div.appendChild(widget);
-  div.value = widget.value;
-  widget.addEventListener("input", () => { div.value = widget.value; div.dispatchEvent(new Event("input")); });
-  return div;
-}
-```
-
-```{ojs}
-//| echo: false
-// ── Panel de resultado ───────────────────────────────────────────────────────
-{
-  const anovaSig  = p1.startsWith("Sí");
-  const supOk     = anovaSig  && p2.startsWith("Sí");
-  const supFail   = anovaSig  && p2.startsWith("No");
-  const transfOk  = supFail   && p3.startsWith("Sí");
-  const noTransf  = supFail   && p3.startsWith("No");
-  const esDCA     = noTransf  && p4.startsWith("DCA");
-  const esDBCA    = noTransf  && p4.startsWith("DBCA");
-
-  // Determinar rama activa
-  let recs = [], color = "#7a7974", icon = "📊";
-
-  if (!anovaSig) {
-    icon  = "📊"; color = "#7a7974";
-    recs  = [
-      "El ANOVA no es significativo (p ≥ α).",
-      "→ No hay evidencia de diferencias entre tratamientos.",
-      "→ No se aplican pruebas de comparación múltiple.",
-      "→ Concluye que los tratamientos no difieren significativamente."
-    ];
-  } else if (supOk) {
-    icon  = "✅"; color = "#01696f";
-    recs  = [
-      "Supuestos verificados — aplica comparaciones múltiples paramétricas.",
-      "→ Tukey HSD       — comparaciones por pares (uso general recomendado).",
-      "→ Fisher LSD      — máxima potencia (requiere ANOVA significativo).",
-      "→ Bonferroni/Holm — control estricto del error tipo I.",
-      "→ Dunnett         — comparaciones contra un control.",
-      "→ Scheffé         — contrastes complejos a posteriori."
-    ];
-  } else if (transfOk) {
-    icon  = "🔄"; color = "#964219";
-    recs  = [
-      "Transformación exitosa — repite el flujo completo de análisis.",
-      "→ Ajusta el modelo ANOVA con los datos transformados.",
-      "→ Verifica supuestos nuevamente (Shapiro-Wilk + Levene).",
-      "→ Si se cumplen, aplica pruebas post hoc paramétricas.",
-      "→ Reporta la transformación usada: log(y), √y, arcsin(√y), 1/y…"
-    ];
-  } else if (esDCA) {
-    icon  = "🔁"; color = "#006494";
-    recs  = [
-      "Supuestos no se cumplen — DCA → Kruskal-Wallis.",
-      "→ kruskal.test(y ~ trt, data = datos)",
-      "→ Post hoc (si KW es significativo):",
-      "   • Dunn + Bonferroni:  dunnTest()       [paquete FSA]",
-      "   • Conover-Iman:       conover.test()   [paquete conover.test]",
-      "   • Wilcoxon por pares: wilcox.test() + p.adjust(method = 'holm')",
-      "→ Las pruebas operan sobre rangos, no sobre valores originales."
-    ];
-  } else if (esDBCA) {
-    icon  = "🔁"; color = "#006494";
-    recs  = [
-      "Supuestos no se cumplen — DBCA → Friedman.",
-      "→ friedman.test(rendimiento ~ trt | bloque, data = datos)",
-      "→ Post hoc (si Friedman es significativo):",
-      "   • Dunn + Bonferroni:  dunnTest()              [paquete FSA]",
-      "   • Nemenyi:            frdAllPairsNemenyi()    [paquete PMCMRplus]",
-      "→ El bloque se mantiene como factor de agrupación en Friedman."
-    ];
-  } else {
-    // Estado intermedio: aún faltan respuestas
-    return html`<div style="
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      border: 1.5px dashed #dcd9d5;
-      color: #7a7974;
-      font-size: 0.875rem;
-      font-style: italic;
-    ">Responde las preguntas anteriores para ver la recomendación.</div>`;
+orientar_decision = (diseno, unidad, diagnostico, resultado) => {
+  if (unidad === "Pendiente") {
+    return "Identifica la unidad a la que se asignó el tratamiento. Revisa los bloques y distingue las submuestras y las mediciones repetidas.";
   }
-
-  // Construir el panel de resultado
-  const panel = html`<div style="
-    padding: 1rem 1.2rem;
-    border-radius: 8px;
-    border: 1.5px solid ${color};
-    background: ${color}11;
-    font-family: sans-serif;
-    margin-top: 0.75rem;
-    animation: fadeIn 0.35s ease;
-  ">
-    <style>@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}</style>
-    <p style="margin:0 0 0.5rem; font-weight:700; font-size:0.9rem; color:${color}">
-      ${icon} ${recs[0]}
-    </p>
-    ${recs.slice(1).map(r => html`<p style="margin:0.2rem 0; font-size:0.85rem;
-      color:#28251d; font-family:monospace">${r}</p>`)}
-  </div>`;
-
-  return panel;
+  if (diagnostico === "Pendiente") {
+    return "Ajusta el modelo del diseño y examina residuos y observaciones influyentes. Justifica la independencia a partir de la asignación.";
+  }
+  if (diagnostico === "Varianzas desiguales") {
+    if (diseno === "DCA de un factor") {
+      return "Con grupos independientes y una pregunta sobre medias, considera el ANOVA de Welch mediante oneway.test(). Revisa la dispersión y el tamaño de cada grupo.";
+    }
+    return "Considera un modelo con varianzas distintas que conserve el bloqueo o la estructura del diseño.";
+  }
+  if (diagnostico === "Otros patrones") {
+    return "Revisa la forma del modelo, las observaciones influyentes y la variable respuesta. Si consideras una transformación o una prueba por rangos, justifica qué hipótesis responde y respeta el diseño.";
+  }
+  if (resultado === "Pendiente") {
+    return "Evalúa la prueba global del término pertinente. En un factorial, examina la interacción. En parcelas divididas, identifica el estrato de error de cada efecto.";
+  }
+  if (resultado === "p < α") {
+    return "Hay evidencia contra la hipótesis global del efecto evaluado. Usa las comparaciones que respondan a la pregunta y ajusta por multiplicidad cuando corresponda.";
+  }
+  return "La prueba global aporta evidencia insuficiente para rechazar la hipótesis evaluada. Examina la magnitud y la precisión de las estimaciones. Los contrastes planificados siguen su propio plan de análisis.";
 }
 ```
 
-::: {.callout-note}
-El árbol sigue la lógica: ANOVA significativo → supuestos → transformación → prueba no paramétrica según diseño.
-:::
+```{ojs}
+//| echo: false
+html`<aside aria-live="polite"><p>${orientar_decision(
+  diseno_decision, unidad_decision, diagnostico_decision, resultado_decision
+)}</p></aside>`
+```
 
----   
-
+---
 
 ## Ejercicios {.unnumbered}
 
@@ -2447,7 +2298,9 @@ En la hoja `nutricional` del archivo [nutricional_24017.xlsx](DATOS_EPAR/nutrici
 - CHOs: carbohidratos totales (%)
 :::
 
-Se pide, analizar el efecto del grado de madurez y del componente junto con la interacción entre la madurez y el componente sobre las variables respuesta. 
+a. Consulte el protocolo del estudio e indique qué muestra aportó cada medición. La hoja contiene un número de repetición por combinación, pero no identifica el fruto de origen. Documente si ese número distingue muestras independientes o enlaza componentes obtenidos de un mismo fruto o muestra. [Metodología del estudio](https://doi.org/10.53588/alpa.340106).
+b. Elija una variable de respuesta, como materia seca o proteína cruda. Prepare una tabla con media y desviación estándar, y grafique la interacción entre madurez y componente.
+c. Si se confirma que las observaciones son independientes, ajuste el ANOVA factorial e interprete la interacción antes de comparar las medias. Si hay mediciones vinculadas, identifique qué agrupación debe representar el modelo. Cuando falte la clave necesaria para comprobar la agrupación, presente los resultados descriptivos y explique qué información permitiría completar el análisis inferencial.
 
 ::: {#exr-doe7}
 **Diseño en parcelas divididas en cacao**

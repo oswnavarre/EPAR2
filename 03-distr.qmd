@@ -23,6 +23,7 @@ Al finalizar este capítulo, el lector será capaz de:
 - Aplicar las operaciones de conjuntos (unión, intersección, complemento) a eventos
 - Distinguir entre variables aleatorias discretas y continuas
 - Comprender el concepto de función de densidad de probabilidad
+- Usar la distribución binomial para calcular probabilidades de conteos en ensayos independientes
 - Describir las propiedades de la distribución Normal y calcular probabilidades con R
 - Describir las propiedades de la distribución $t$ de Student y reconocer su relación con la distribución Normal
 - Calcular probabilidades usando las funciones `pnorm()`, `qnorm()`, `pt()` y `qt()` en R
@@ -326,6 +327,34 @@ viewof n_densidad = Inputs.range([30, 2000], {
 ```
 
 ---
+
+## Distribución binomial {#sec-binomial}
+
+La binomial modela el **número de éxitos** en un número fijo de ensayos. Se necesita un resultado binario por ensayo, independencia entre ensayos y una probabilidad de éxito $p$ común. Si $X$ cuenta los éxitos en $n$ ensayos, escribimos $X\sim\operatorname{Binomial}(n,p)$.
+
+$$
+P(X=x)=\binom{n}{x}p^x(1-p)^{n-x}, \qquad x=0,1,\ldots,n.
+$$ {#eq-prob-binomial}
+
+El conteo esperado es $E(X)=np$. La proporción observada es $\hat p=X/n$. Al conocer o suponer $p$, calculamos probabilidades del conteo. Al observar un conteo y querer saber qué valores de $p$ son compatibles con él, pasamos a la inferencia.
+
+### Ejemplo agrícola
+
+Para planificar una siembra, suponga que se evalúan 20 semillas bajo condiciones comparables, que germinan de forma independiente y que cada una tiene probabilidad $p=0.80$ de germinar. ¿Cuál es la probabilidad de que germinen exactamente 16 y de que germinen al menos 16?
+
+```{webr}
+n <- 20
+p <- 0.80
+
+dbinom(16, size = n, prob = p)
+pbinom(15, size = n, prob = p, lower.tail = FALSE)
+
+set.seed(201)
+conteos <- rbinom(1000, size = n, prob = p)
+mean(conteos >= 16)
+```
+
+Agrupar las semillas en bandejas con humedad compartida podría hacer que sus resultados se parezcan más dentro de cada bandeja. Antes de aplicar el modelo, conviene revisar qué condiciones respaldan la independencia. En @sec-pruebas-prop usarás el mismo modelo para evaluar una proporción a partir de un conteo observado.
 
 ## Distribución Normal {#sec-normal}
 
@@ -756,9 +785,9 @@ ggplot(data, aes(x = x, y = y, color = Distribución, size = Distribución, line
    b. Calcule $P(230 < X < 270)$ y verifique que coincide con la regla empírica.
    c. Estandarice el valor $x = 280$ cm usando la @eq-normalest y calcule $P(Z > z)$.
 
-4. En un ensayo con $n = 10$ tratamientos de fertilización se quiere evaluar si el rendimiento promedio difiere de un valor de referencia ($\alpha = 0.05$, bilateral).
+4. En un ensayo se mide el rendimiento en 10 parcelas independientes que recibieron la misma dosis de fertilizante. Suponga que el rendimiento es normal y que su desviación estándar poblacional es desconocida. Use una prueba $t$ de una muestra para evaluar si el rendimiento medio difiere de un valor de referencia ($\alpha = 0.05$, bilateral).
    a. ¿Cuántos grados de libertad tiene la prueba?
-   b. Calcule el valor crítico $t_{\alpha/2, \nu}$ con `qt()`.
+   b. Calcule el valor crítico positivo $t_{1-\alpha/2,\nu}$ con `qt()`.
    c. Compare el valor crítico con $z = 1.96$ y explique la diferencia.
 
 5. Genere 500 valores de $X \sim \mathcal{N}(150, 25)$ usando `rnorm()`. Construya un histograma con `ggplot2` y superponga la curva de densidad teórica. Comente si los datos generados se ajustan bien a la distribución teórica.

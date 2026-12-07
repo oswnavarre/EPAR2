@@ -21,7 +21,8 @@ Al finalizar este capítulo, el lector será capaz de:
 - Formular hipótesis nula y alternativa en contextos de investigación agrícola
 - Identificar los errores Tipo I y Tipo II en pruebas de hipótesis y sus consecuencias
 - Calcular e interpretar el valor $p$, el tamaño del efecto y la potencia de una prueba
-- Ejecutar pruebas $t$ y pruebas $z$ en R con datos reales
+- Seleccionar y ejecutar en R pruebas para medias de una muestra, de grupos independientes y de datos pareados
+- Aplicar la prueba binomial exacta y la prueba exacta de Fisher para responder preguntas sobre proporciones
 
 ---
 
@@ -203,33 +204,39 @@ cat("Media:", round(mean(rendimiento_cacao), 2), "kg/ha\n")
 cat("IC 95%:", round(resultado$conf.int, 2), "kg/ha\n")
 ```
 
-### Intervalo de Confianza para la proporción
+### Intervalo de confianza para una proporción
 
-Para variables categóricas se puede estimar la proporción de elementos de una población que poseen cierta propiedad. El parámetro es $\pi$; el estimador puntual es $p = X/n$.
+Si $X$ unidades de las $n$ observadas presentan una característica, $\hat p=X/n$ estima la proporción poblacional $\pi$. Para observaciones independientes y una probabilidad común, el conteo se modela con la @sec-binomial.
+
+El **intervalo de Wald** usa una aproximación normal y un error estándar calculado con $\hat p$:
 
 $$
-\left(p - Z_{\frac{\alpha}{2}}\sqrt{\dfrac{p(1-p)}{n}},\; p + Z_{\frac{\alpha}{2}}\sqrt{\dfrac{p(1-p)}{n}}\right)
+\hat p \pm z_{1-\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}.
 $$ {#eq-icprop}
 
-::: {.callout-tip title="Condición de aplicabilidad"}
-El IC para proporciones basado en la Normal requiere que $np \geq 5$ y $n(1-p) \geq 5$.
-:::
+Esta aproximación puede tener baja cobertura cuando hay pocos éxitos o fracasos. Para una proporción, `prop.test(..., correct = FALSE)` obtiene el **intervalo de Wilson** al invertir la prueba de puntuación sin corrección de continuidad. Reporte el método junto con el resultado.
 
-```{r echo=TRUE}
-# De 80 plantas de tomate, 18 presentaron síntomas de tizón tardío
-n <- 80; x <- 18
-prop.test(x, n, conf.level = 0.95, correct = FALSE)
+```{r ic-proporcion-metodos}
+exitos <- 18
+total <- 80
+p_observada <- exitos / total
+error_estandar <- sqrt(p_observada * (1 - p_observada) / total)
+wald <- p_observada + c(-1, 1) * qnorm(0.975) * error_estandar
+wilson <- prop.test(exitos, total, conf.level = 0.95, correct = FALSE)$conf.int
+
+round(100 * rbind(Wald = wald, Wilson = wilson), 2)
 ```
 
+Con 18 de 80 plantas de tomate con síntomas, la proporción observada es 22,5 %. Al 95 %, el intervalo de Wald abarca de 13,35 % a 31,65 % y el de Wilson, de 14,73 % a 32,79 %.
+
 ```{webr}
-# ¿Qué proporción de fincas de la región adopta buenas prácticas agrícolas?
-# De 120 fincas visitadas, 54 las implementan
-prop.test(54, 120, conf.level = 0.95, correct = FALSE)
+# IC de Wilson para 54 fincas que adoptan buenas prácticas, de 120 observadas
+prop.test(54, 120, conf.level = 0.95, correct = FALSE)$conf.int
 ```
 
 ### Intervalo de Confianza para la diferencia de medias
 
-Si tenemos dos poblaciones con medias $\mu_1$ y $\mu_2$, el estimador puntual de $\mu_1-\mu_2$ es $\bar{X}_1-\bar{X}_2$. De acuerdo al Teorema Central del Límite, $\bar{X}_1-\bar{X}_2$ se distribuye normalmente con media $\mu_1-\mu_2$ y desviación $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$.
+Si tenemos dos poblaciones con medias $\mu_1$ y $\mu_2$, el estimador puntual de $\mu_1-\mu_2$ es $\bar{X}_1-\bar{X}_2$. Para dos muestras independientes, la distribución de $\bar{X}_1-\bar{X}_2$ tiene media $\mu_1-\mu_2$ y desviación $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$. Es normal si ambas poblaciones son normales y puede aproximarse a la normal cuando los tamaños muestrales son adecuados para sus distribuciones.
 
 #### Desviaciones conocidas
 
@@ -715,11 +722,11 @@ t.test(racimos, mu = 15, alternative = "two.sided", conf.level = 0.95)
 
 ```{r echo=TRUE}
 set.seed(33)
-# Prueba t de dos muestras: ¿difieren los rendimientos de dos parcelas?
-parcela_A <- c(52.1, 48.3, 55.6, 49.8, 53.2, 50.1, 54.7, 48.9)
-parcela_B <- c(46.3, 50.2, 44.8, 48.1, 47.5, 49.6, 45.2, 48.9)
+# Prueba t de Welch: cada valor es el rendimiento de una parcela independiente.
+rend_A <- c(52.1, 48.3, 55.6, 49.8, 53.2, 50.1, 54.7, 48.9)
+rend_B <- c(46.3, 50.2, 44.8, 48.1, 47.5, 49.6, 45.2, 48.9)
 
-t.test(parcela_A, parcela_B,
+t.test(rend_A, rend_B,
        alternative = "two.sided",
        var.equal = FALSE,
        conf.level = 0.95)
@@ -740,6 +747,46 @@ t.test(fertilizado, control,
 
 ---
 
+
+### Comparación pareada de dos medias {#sec-t-pareada}
+
+Se midió la humedad del suelo en las mismas ocho parcelas antes y después del riego. Cada parcela aporta un par. La prueba $t$ pareada evalúa si la **media de las diferencias por parcela** es cero. Requiere que las diferencias sean independientes entre parcelas y, con pocos pares, que su distribución sea razonablemente compatible con la normal.
+
+```{r t-pareada-suelo}
+humedad <- data.frame(
+  parcela = sprintf("P%02d", 1:8),
+  antes = c(19, 22, 20, 23, 21, 20, 18, 24),
+  despues = c(23, 23, 22, 22, 25, 23, 20, 25)
+)
+
+cambio <- humedad$despues - humedad$antes
+mean(cambio)
+t.test(humedad$despues, humedad$antes, paired = TRUE)
+```
+
+La estimación y el intervalo se expresan en **puntos porcentuales de humedad**. A partir del intervalo, indique qué aumentos medios son compatibles con los datos. Para atribuir el cambio al riego habría que considerar qué otros factores pudieron variar entre mediciones y cómo los controla el diseño.
+
+### Pruebas para proporciones en R {#sec-pruebas-prop}
+
+En el ejemplo de la @sec-binomial se supuso que la probabilidad de germinación era 0,80 y se calcularon probabilidades de distintos conteos. Ahora suponga que **se observó** que germinaron 12 de 20 semillas. ¿Aporta la muestra evidencia de que la proporción de germinación es inferior a 0,80?
+
+```{r prueba-binomial-semillas}
+binom.test(12, 20, p = 0.80, alternative = "less")
+pbinom(12, size = 20, prob = 0.80)
+```
+
+El conteo observado es 12. Bajo la hipótesis nula, el valor $p$ corresponde a la probabilidad de que germinen 12 o menos semillas. La alternativa unilateral se fija a partir de la pregunta del estudio.
+
+Para comparar dos tratamientos con pocos registros, construya una tabla de **tratamiento por resultado**. Por ejemplo, si germinan 12 de 20 semillas con el manejo A y 17 de 20 con B, la prueba exacta de Fisher evalúa la asociación en la tabla (2	imes2).
+
+```{r fisher-germinacion}
+germinacion <- rbind(A = c(Germino = 12, No_germino = 8),
+                     B = c(Germino = 17, No_germino = 3))
+prop.table(germinacion, margin = 1)
+fisher.test(germinacion)
+```
+
+Reporte la proporción estimada en cada grupo y la diferencia en puntos porcentuales junto con el valor $p$. La misma lógica se aplica al @exr-inf4.
 
 ## Ejercicios {.unnumbered}
 

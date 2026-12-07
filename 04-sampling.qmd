@@ -136,8 +136,12 @@ viewof semilla_mas = Inputs.button("🔀 Nueva muestra aleatoria")
   const N = 100, cols = 10, rows = 10;
   const celdas = d3.range(N);
 
-  // Selección aleatoria simple
-  const shuffled = [...celdas].sort(() => Math.random() - 0.5);
+  // Barajado de Fisher–Yates para obtener una muestra sin reemplazo.
+  const shuffled = [...celdas];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
   const seleccionadas = new Set(shuffled.slice(0, n_mas));
 
   const w = 400, h = 420, margin = 30;
@@ -357,27 +361,29 @@ Cuando se extrae una muestra de tamaño $n$ de una población y se calcula $\bar
 La **distribución muestral de $\bar{x}$** es la distribución de probabilidad del estadístico $\bar{x}$ obtenido de todas las posibles muestras de tamaño $n$ extraídas de una población.
 :::
 
-Sus propiedades son:
+Para observaciones independientes de una población con media finita $\mu$ y desviación estándar finita $\sigma$, la media muestral tiene estas propiedades:
 
-- **Media de la distribución muestral**: $\mu_{\bar{x}} = \mu$
-- **Error estándar**: $\sigma_{\bar{x}} = \dfrac{\sigma}{\sqrt{n}}$
+- **Media de la distribución muestral**. $\mu_{\bar{x}} = \mu$.
+- **Error estándar**. $\sigma_{\bar{x}} = \dfrac{\sigma}{\sqrt{n}}$.
+
+Si el muestreo es sin reemplazo y se observa una fracción importante de la población finita, corresponde ajustar el error estándar por esa fracción.
 
 ### Teorema Central del Límite (TCL)
 
-::: {.callout-important title="Teorema Central del Límite"}
-Si se extraen muestras aleatorias de tamaño $n$ de una población con media $\mu$ y desviación estándar $\sigma$, entonces para $n$ suficientemente grande ($n \geq 30$ como regla general):
+:::: {.callout-important title="Teorema Central del Límite"}
+Para observaciones independientes e idénticamente distribuidas con media $\mu$ y varianza finita $\sigma^2>0$, la distribución de la media muestral estandarizada se aproxima a la Normal estándar conforme aumenta $n$:
 
-$$\bar{X} \sim \mathcal{N}\!\left(\mu,\; \dfrac{\sigma}{\sqrt{n}}\right)$$
+$$\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}\mathcal{N}(0,1).$$
 
-**independientemente de la forma de la distribución de la población original**.
-:::
+Por ello, para un tamaño de muestra adecuado, $\bar X$ tiene una distribución aproximadamente normal con media $\mu$ y desviación estándar $\sigma/\sqrt{n}$.
+::::
 
-Este teorema es uno de los resultados más importantes de la estadística porque justifica el uso de la distribución Normal en la inferencia estadística aun cuando la población no es normal [@agresti2023].
+Un tamaño de 30 observaciones sirve como orientación. Una población casi simétrica puede dar una buena aproximación con muestras menores. Con asimetría fuerte o colas pesadas puede requerirse una muestra mayor [@agresti2023].
 
 ::: {.callout-note icon=false}
 #### Demo interactiva: Teorema Central del Límite
 
-Elige la **forma de la población** (uniforme, exponencial, sesgada o normal) y el **tamaño de muestra** $n$. Observa cómo la distribución de las medias muestrales $\bar{x}$ se aproxima a la Normal a medida que $n$ aumenta, *sin importar la forma original*.
+Compare las distribuciones uniforme, exponencial, bimodal y normal con el mismo tamaño de muestra. Aumente $n$ y observe cómo cambia la forma de la distribución de las medias y qué tan rápido se aproxima a la Normal.
 :::
 
 ```{ojs}
@@ -754,15 +760,15 @@ tamanio_muestra(sigma = 150, E = 30, confianza = 0.95)
 
 ### Tamaño de muestra con población finita
 
-La fórmula anterior para el tamaño de muestra supone una población muy grande. Sin embargo, cuando la población total \(N\) es conocida y la muestra representa una fracción importante de ella, conviene aplicar la **corrección por población finita**.
+La fórmula anterior para el tamaño de muestra supone una población muy grande. Sin embargo, cuando la población total $N$ es conocida y la muestra representa una fracción importante de ella, conviene aplicar la **corrección por población finita**.
 
-Si \(n_0\) es el tamaño de muestra calculado sin corrección,
+Si $n_0$ es el tamaño de muestra calculado sin corrección,
 
 \[
 n_0 = \left(\dfrac{z_{\alpha/2}\sigma}{E}\right)^2
 \]
 
-entonces el tamaño ajustado para una población finita de tamaño \(N\) es:
+entonces el tamaño ajustado para una población finita de tamaño $N$ es:
 
 \[
 n = \frac{N n_0}{N + n_0 - 1}
@@ -773,7 +779,7 @@ Este ajuste reduce el tamaño de muestra requerido cuando la población no es mu
 ::: {.callout-note icon=false}
 #### Demo interactiva: Tamaño de muestra con población finita
 
-Ajusta el tamaño de la población total \(N\), la desviación estándar, el margen de error y el nivel de confianza. Compara el tamaño de muestra sin corrección y con corrección por población finita.
+Ajusta el tamaño de la población total $N$, la desviación estándar, el margen de error y el nivel de confianza. Compara el tamaño de muestra sin corrección y con corrección por población finita.
 :::
 
 ```{ojs}
@@ -975,7 +981,7 @@ tamano_finita(N = 300, sigma = 80, E = 10, confianza = 0.95)
    a. Genere una población de 50 000 valores con distribución uniforme entre 10 y 50 (`runif()`).
    b. Simule 2 000 muestras de tamaño $n = 35$ y calcule $\bar{x}$ para cada una (`replicate()`).
    c. Grafique la distribución de los $\bar{x}$ con `ggplot2` y superponga la curva Normal teórica.
-   d. Verifique que la media y el error estándar de las $\bar{x}$ coincidan con los predichos por el TCL.
+   d. Compare la media y la desviación estándar de las $\bar{x}$ simuladas con la media poblacional y el error estándar teórico. Explique por qué los resultados de la simulación pueden diferir ligeramente de los valores teóricos.
 
 5. Para estimar el peso promedio de frutos de aguacate en una plantación, estudios previos indican $\sigma = 85$ g.
    a. ¿Cuántos frutos deben medirse para un margen de error de $\pm 20$ g con 95% de confianza?

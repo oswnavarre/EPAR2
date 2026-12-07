@@ -862,6 +862,46 @@ Si el archivo de Excel tiene encabezados en la primera fila (lo más común), `r
 
 ---
 
+## Práctica guiada. Preparar datos de parcelas {#sec-preparar-datos}
+
+Se registró la altura de plantas de maíz en cuatro parcelas. La tabla de mediciones contiene una fila repetida y una altura faltante. La tabla de asignación tiene un tratamiento por parcela registrada. El objetivo es obtener una base que conserve las mediciones y permita identificar qué información falta.
+
+1. Mantenga `parcela` como texto para conservar códigos como `"01"`. Identifique la fila duplicada y la parcela con altura faltante.
+2. Elimine el duplicado exacto y convierta la fecha a clase `Date`. Verifique que la tabla de asignación tenga un solo registro por parcela.
+3. Una las tablas por `parcela`. Compare el número de filas antes y después. ¿Qué parcela quedó sin tratamiento registrado y cuál quedó sin altura?
+
+```{r practica-preparar-parcelas}
+library(dplyr)
+
+mediciones <- tibble::tibble(
+  parcela = c("01", "02", "02", "03", "04"),
+  fecha = c("2026-05-18", "2026-05-18", "2026-05-18", "2026-05-19", "2026-05-19"),
+  altura_cm = c(24, 28, 28, NA_real_, 31)
+)
+
+asignacion <- tibble::tibble(
+  parcela = c("01", "02", "03"),
+  tratamiento = c("Control", "Fertilizado", "Control")
+)
+
+mediciones[duplicated(mediciones), ]
+mediciones |> filter(is.na(altura_cm))
+
+mediciones_limpias <- mediciones |>
+  distinct() |>
+  mutate(fecha = as.Date(fecha, format = "%Y-%m-%d"))
+
+stopifnot(!anyDuplicated(asignacion$parcela))
+base_parcelas <- left_join(mediciones_limpias, asignacion, by = "parcela")
+stopifnot(nrow(base_parcelas) == nrow(mediciones_limpias))
+
+base_parcelas |> filter(is.na(altura_cm) | is.na(tratamiento))
+```
+
+La tabla pasa de cinco filas a cuatro al retirar el duplicado exacto. La unión conserva esas cuatro filas. La parcela `"03"` carece de altura registrada y la `"04"`, de tratamiento. Antes de analizar los datos, investigue el origen de cada faltante. Si una parcela se mide varias veces, use la fecha junto al identificador para distinguir las observaciones.
+
+---
+
 ## Preparación para modelos estadísticos
 
 En capítulos posteriores ajustaremos modelos (por ejemplo, regresión y ANOVA). En R, los resultados de un modelo suelen almacenarse como un **objeto** con mucha información interna (coeficientes, residuos, valores ajustados, etc.). Muy frecuentemente, estos objetos se comportan como **listas** (o contienen componentes tipo lista).

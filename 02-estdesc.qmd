@@ -694,21 +694,24 @@ Cuando los datos se encuentran en una escala nominal, se prefiere la moda.
 
 La forma de una distribución unimodal puede ser simétrica o sesgada. Una distribución es **simétrica** si hacia la derecha y la izquierda de un valor central tiene la misma forma. Una distribución es **sesgada a la derecha** si la cola derecha es más larga que la izquierda. Cuando la cola izquierda es más larga que la derecha la distribución es **sesgada a la izquierda**.
 
-Entre el sesgo y las medidas de tendencia central existen las siguientes relaciones:
+En muchas distribuciones unimodales se observan estos patrones:
 
-1.  Cuando la distribución es sesgada a la derecha se cumple $Mo < \tilde{x} < \bar{x}$.
-2.  Cuando la distribución es sesgada a la izquierda se cumple que $\bar{x} < \tilde{x} < Mo$.
-3.  Cuando la distribución es simétrica se cumple que $\bar{x} = \tilde{x} = Mo$.
+1. Con una cola derecha larga suele observarse $Mo < \tilde{x} < \bar{x}$.
+2. Con una cola izquierda larga suele observarse $\bar{x} < \tilde{x} < Mo$.
+3. Con simetría, moda única y media definida, las tres medidas coinciden en el centro.
+
+Use el gráfico de la distribución para valorar la asimetría. El orden de las medidas por sí solo puede ser insuficiente.
 
 ![Distribución sesgada a la derecha](imagenes/derecha.png){#fig-derecha}
 
 ![Distribución sesgada a la izquierda](imagenes/izquierda.png){#fig-izquierda}
 
-![Distribución Simétrica](imagenes/simetrico.png){#fig-simetria}
+![Distribución simétrica](imagenes/simetrico.png){#fig-simetria}
+
 ::: {.callout-note icon=false}
 #### Demo interactiva: Sesgo y medidas de tendencia central
 
-Mueve el slider para cambiar el tipo de distribución. Observa cómo se desplazan la **moda** (🔵), la **mediana** (🔴) y la **media** (🟠) y cómo se cumple la relación \(Mo < \tilde{x} < \bar{x}\) (derecha), \(\bar{x} = \tilde{x} = Mo\) (simétrica) o \(\bar{x} < \tilde{x} < Mo\) (izquierda).
+Mueve el control para cambiar la forma de la distribución. Observa cómo se desplazan la **moda** (🔵), la **mediana** (🔴) y la **media** (🟠) en las distribuciones de esta demostración.
 :::
 
 ```{ojs}
@@ -1881,7 +1884,7 @@ h. El coeficiente de asimetría e interpretación.
 i. Construir un histograma y un diagrama de caja en R. Comentar si existen valores atípicos.
 
 ::: {#exr-cuarto}
-Para este ejercicio se trabajará con el conjunto de datos *girasoles.csv*. Se recomienda crear un proyecto llamado **Practica01**. Puede revisar la @sec-projectR para revisar los pasos para crear un proyecto. Recuerde que el archivo *girasoles.csv* debe ser guardado en la carpeta *datos* del proyecto.
+Para este ejercicio se trabajará con el conjunto de datos [*girasoles.csv*](DATOS_EPAR/girasoles.csv){download="girasoles.csv"}. Se recomienda crear un proyecto llamado **Practica01**. Puede revisar la @sec-projectR para revisar los pasos para crear un proyecto. Recuerde que el archivo *girasoles.csv* debe ser guardado en la carpeta *datos* del proyecto.
 :::
 
 a.  Crear un script y guardarlo en la carpeta correspondiente con el nombre *01girasoles.R*
@@ -1902,11 +1905,11 @@ o.  Utilizando diagramas de caja compare el número de hojas por semana.
 p.  Utilizando diagramas de caja compare el número de hojas por semana y por fila.
 
 ::: {#exr-quin}
-En el conjunto de datos *fenologia_camote.xlsx* se presentan datos de un experimento realizado en una plantación de camote en la que se aplicaron 4 tratamientos, dentro de la plantación se escogieron puntos de evaluación y en cada punto se aplicó cada tratamiento a determinado número de tubérculos. Al final a cada tubérculo se le midió el peso en gramos, el grosor en milímetros y la longitud de la guía en centímetros. Utilizando Rstudio realice el análisis estadístico descriptivo de los datos, con medidas de resumen, gráficos y tablas adecuados. **Sugerencias:** puede resolver este ejercicio en el mismo proyecto creado en el @exr-cuarto, además es conveniente crear un nuevo script.
+En el conjunto de datos [*fenologia_camote.xlsx*](DATOS_EPAR/fenologia_camote.xlsx){download="fenologia_camote.xlsx"} se presentan datos de un experimento realizado en una plantación de camote en la que se aplicaron 4 tratamientos, dentro de la plantación se escogieron puntos de evaluación y en cada punto se aplicó cada tratamiento a determinado número de tubérculos. Al final a cada tubérculo se le midió el peso en gramos, el grosor en milímetros y la longitud de la guía en centímetros. Utilizando Rstudio realice el análisis estadístico descriptivo de los datos, con medidas de resumen, gráficos y tablas adecuados. **Sugerencias:** puede resolver este ejercicio en el mismo proyecto creado en el @exr-cuarto, además es conveniente crear un nuevo script.
 :::
 
 ::: {#exr-quin2}
-El cacao *(Theobroma cacao L.)* es una fruta de origen tropical utilizada como materia prima en la industria del chocolate. El proyecto desarrolado por Paula Reyes y Osvin Aldana tuvo como objetivo caracterizar fenotípica y genotípicamente 19 accesiones de cacao *(Theobroma cacao L.)*, ubicadas en el Banco de Germoplasma de la Universidad EARTH, además evaluar la susceptibilidad, tolerancia o resistencia a las enfermedades moniliasis *(Moniliophthora roreri Cif y Par)* y mazorca negra *(Phytophthora palmivora Bult)*, y comprobar la efectividad del protocolo de extracción de ADN genómico utilizando buffer CTAB en muestras foliares de cacao. Los resultados de la caracterización fenotípica dieron a conocer una alta variabilidad entre las accesiones formando agrupaciones en cada descriptor evaluado. En el archivo *baseEX2G1.xlsx* se almacenan los datos de 4 de las 19 accesiones. En la tabla @tbl-ejer6 se muestran los descriptores de la variable, junto con el nombre de la variable y su respectiva descripción.
+El cacao *(Theobroma cacao L.)* es una fruta de origen tropical utilizada como materia prima en la industria del chocolate. El proyecto desarrolado por Paula Reyes y Osvin Aldana tuvo como objetivo caracterizar fenotípica y genotípicamente 19 accesiones de cacao *(Theobroma cacao L.)*, ubicadas en el Banco de Germoplasma de la Universidad EARTH, además evaluar la susceptibilidad, tolerancia o resistencia a las enfermedades moniliasis *(Moniliophthora roreri Cif y Par)* y mazorca negra *(Phytophthora palmivora Bult)*, y comprobar la efectividad del protocolo de extracción de ADN genómico utilizando buffer CTAB en muestras foliares de cacao. Los resultados de la caracterización fenotípica dieron a conocer una alta variabilidad entre las accesiones formando agrupaciones en cada descriptor evaluado. En el archivo [*baseEX2G1.xlsx*](DATOS_EPAR/baseEX2G1.xlsx){download="baseEX2G1.xlsx"} se almacenan los datos de 4 de las 19 accesiones. En la tabla @tbl-ejer6 se muestran los descriptores de la variable, junto con el nombre de la variable y su respectiva descripción.
 :::
 
 | Descriptores generales y botánicos              | Nombre Variable | Descripción                                                                                                                                                                                                                                                                                                              |
@@ -1933,25 +1936,25 @@ h. Crear una variable llamada *descLBA* que almacene la media, la mediana, la de
 i. Crear una variable llamada *descRLA* que almacene la media, la mediana, la desviación, el primer cuartil y el tercer cuartil de la RLA por accesión. Guarde la tabla *descRLA* en una ubicación adecuada de su proyecto con el nombre *rlahojas.xlsx*. Con ayuda de la tabla creada, interprete el tercer cuartil de la accesión que tiene el primer cuartil más alto de la relación largo-ancho.
 j. Graficar histogramas para la longitud, el ancho, la LBA y la RLA por accesión. Almacénelos en la carpeta adecuada con los nombres *histlong.png*, *histanch.png*, *histLBA.png* y *histRLA.png*.
 k. Graficar diagramas de caja para la longitud, el ancho, la LBA y la RLA por accesión. Almacénelos en la carpeta adecuada con los nombres *boxlong.png*, *boxanch.png*, *boxLBA.png* y *boxRLA.png*.
-l. Con los gráficos y tablas creados, ¿cree usted que existen diferencias significativas en la longitud de las hojas por accesión? Justifique su respuesta. En los próximos capítulos aprenderemos a responder esta pregunta de manera formal, por lo pronto su respuesta se debe basar en las tablas y gráficos.
+l. ¿Qué diferencias observa en la longitud de las hojas entre accesiones? Describa su magnitud y la dispersión dentro de cada accesión. Sustente su interpretación con una tabla y un gráfico.
 
 ::: {#exr-quin3}
 Cuando se generan cambios en la calidad o en la intensidad de la radiación receptada por la planta ocurren cambios que afectan su anatomía y fisiología, así como su crecimiento y desarrollo. En el proyecto de graduación de Gabriela Granda, se evaluó la modificación de la radiación solar para observar los efectos sobre la reflectancia foliar y el desarrollo vegetativo del cultivo de plátano, de la variedad curraré enano en 16 plantas por cada tratamiento durante 11 semanas. El primer tratamiento corresponde al tratamiento de control o $T_1$ en el cual no se aplicó ningún producto con el propósito de comparar los resultados con los demás tratamientos. En el tratamiento dos o $T_2$ se analizó el efecto de la adición de luz mediante nueve lámparas de espectro completo con el fin de utilizar la espectrometría como herramienta que facilite la determinación de algunas características espectrales en las plantas. El tratamiento tres o $T_3$ se realizó la aplicación foliar semanal de un filtro solar (compuesto por $TiO_2$ y $ZnO$) para comparar su efecto en la diferencia de reflectancia, asimilación de pigmentos, y absorción de nutrientes y agua.
 :::
 
-En la hoja *datos* del archivo *Datos23035.xlsx* se almacenan los datos del proyecto de  graduación de Gabriela Granda. Las variables presentes en el conjunto de datos son:
+En la hoja *datos* del archivo [*Datos23035.xlsx*](DATOS_EPAR/Datos23035.xlsx){download="Datos23035.xlsx"} se almacenan los datos del proyecto de  graduación de Gabriela Granda. Las variables presentes en el conjunto de datos son:
 
 - **Semana**: semana en la que se realizó la medición.
 - **Tratamiento**: tratamiento observado.
 - **Planta**: número de planta dentro del tratamiento. 
 - **Altura**: altura de la planta en centímetros.
-- **DiametroH**: diámetro horizontal del pseudotallo en centímetros. 
+- **DiámetroH**. Diámetro horizontal del pseudotallo en centímetros.
 - **DiámetroV**: diámetro vertical del pseudotallo en centímetros. 
 - **NúmeroH**: número de hojas.
 
 a. Crear un proyecto llamado **PG\_GAGS**, dentro de la carpeta adecuada guardar un script llamado *analisis.R*. Guardar el archivo *Datos23035.xlsx* en la carpeta apropiada dentro del proyecto. 
 b. Cargar los paquetes *tidyverse*, *agricolae*, *readxl*, *writexl* y *jtools*.
-c. Cargar y almacenar los datos en una variable llamada *data23035.xlsx* 
+c. Cargue la hoja `datos` en un objeto llamado `data23035`.
 d. El diámetro del pseudotallo se calcula como el promedio del diámetro vertical y horizontal. Utilizando la función *mutate*, crear una variable llamada *Diámetro*.
 e. Gabriela recogió información de 11 semanas, sin embargo a partir de la semana 9 las plantas sufrieron caídas por acción del viento. Utilice la función **filter** para seleccionar los datos desde la semana 1 a la semana 8. Los datos filtrados se deben mantener en la variable  *data23035*.
 f. En el script, crear una sección llamada **Altura y diámetro**. Para crear secciones puede usar la ruta `Code + Insert Section`, o desde el teclado la combinación de teclas `Ctrl + Shift + R` en Windows o `Cmd + Shift + R` en Mac.
@@ -1966,36 +1969,25 @@ g. En una variable llamada **stats\_alt** almacene la media, la mediana, la desv
 h. En una variable llamada *stats\_diam* almacene la media, la mediana, la desviación, el primer cuartil y el tercer cuartil del diámetro del pseudotallo de las plantas **por semana y tratamiento**. Estos valores se deben almacenar en las variables *Media*, *Mediana*, *Desv*, *Q1* y *Q3*. 
 i. Graficar diagramas de caja para la altura de la planta y el diámetro del pseudotallo, recuerde que estos diagramas de caja deben ayudar a comparar por semana y por tratamiento. Almacénelos en la carpeta *graficos* con los nombres *box\_altura.png* y  *box\_diam.png* con un tamaño de 8 pulgadas de ancho por 4 de altura. 
 j. Realizar un gráfico de líneas para la altura mostrando la evolución a lo largo de las semanas por tratamiento. Almacénelo en la carpeta *graficos* con el nombre *evol\_altura.png* con un tamaño de 6 pulgadas de ancho por 3 de altura.
-k. Utilizando las tablas y gráficos creados, ¿cree usted que existen diferencias significativas en la altura de las plantas por tratamiento a lo largo de las semanas?. Justifique su respuesta. Incluya su respuesta en el reporte **descriptiva.qmd**
+k. Describa cómo cambia la altura a lo largo de las semanas en cada tratamiento. Indique cuándo se observan las mayores diferencias y cómo varían las alturas dentro de cada grupo. Sustente su interpretación con la tabla y el gráfico de evolución en `descriptiva.qmd`.
 l. En una carpeta apropiada, guardar la tabla *stats\_alt* en una hoja llamada altura y la tabla *stats\_diam* en una hoja llamada diametro, en un archivo *estadisticas.xlsx*. 
 
 ::: {#exr-quin4}
-El archivo  *datos\_ng\_mg.xlsx* pertenece al proyecto de graduación de Marianela Gamboa y Michael García en el que se evaluó la aplicación de la enmienda agrícola Biosmart Terratop con ácidos húmicos, en el desarrollo y producción del cultivo de maíz para silo, híbrido (HR-960) en el trópico húmedo de Costa Rica. Se estudió el efecto de la aplicación de ácidos húmicos sobre las características químicas del suelo, concentración de nutrientes en el tejido foliar, biometría y rendimiento del cultivo. Se buscó mejorar la capacidad de producción de forraje para ser utilizado en el proceso de ensilaje mediante el uso de ácidos húmicos. Se aplicaron tres dosis de la enmienda orgánica más un testigo:  T1 (Testigo 0 kg de enmienda por ha), T2 (20 kg de enmienda por ha), T3 (60 kg de enmienda por ha) y T4 (120 kg de enmienda por ha). El área en estudio contó con cuatro repeticiones por tratamiento, en una distribución aleatoria, bajo un manejo agronómico igual. El estudio se realizó en la Unidad Académica de Producción Animal (UAPA) del campus Guácimo de la Universidad EARTH, ubicada a una altitud de 36 msnm, con una precipitación acumulada durante el ciclo del cultivo de 653.15 mm. En el archivo se encuentran las hojas *Base* y *Diccionario*. En la primera se almacenan los datos que van a ser analizados y en la segunda hoja se almacena la información sobre las variables
+**Maíz con enmienda agrícola**
+
+Marianela Gamboa y Michael García evaluaron el desarrollo del maíz para ensilaje, híbrido HR-960, con cuatro dosis de una enmienda a base de ácidos húmicos en la Universidad EARTH. Los tratamientos fueron T1 (testigo, 0 kg/ha), T2 (20 kg/ha), T3 (60 kg/ha) y T4 (120 kg/ha). En [datos_ng_mg.xlsx](DATOS_EPAR/datos_ng_mg.xlsx){download="datos_ng_mg.xlsx"}, la hoja `Base` contiene las mediciones y `Diccionario` describe las variables. Cada fila corresponde a una planta evaluada en una fecha.
 :::
 
-a. Crear un proyecto llamado *Pg\_NG\_MG*, el proyecto debe contener las carpetas necesarias. El conjunto de datos *datos\_ng\_mg.xlsx* debe ser guardado en la carpeta correspongiente
-b. Crear un script llamado *Pg\_NG\_MG.R*
-c. Cargar los paquetes *agricolae*, *tidyverse*, *jtools*, *readxl* y  *writexl*
-d. Leer los datos del archivo *datos\_ng\_mg.xlsx* y almacenarlos en una variable llamada *datos\_ngmg*.
-e. Crear la variable *DDS* (Días después de siembra), restando la columna  *Fecha\_med* de la columna *Fecha\_semb*.
-f. Para la variable Altura 
-    - Crear una sección llamada *Altura*.
-    - Calcule por día después de siembra y por tratamiento la media, la mediana, el rango, la varianza, la desviación y los 3 cuartiles de la altura de las plantas. Almacene los resultados en una variable llamada *stats\_dds\_alt*.
-    - Elabore un histograma para la altura de las plantas. Tome en cuenta que es ideal separar los histogramas por día después de siembra y por tratamiento. Guarde el histograma, en la carpeta correspondiente, con el nombre *hist\_dds\_alt.png*.
-    - Utilizando diagramas de caja compare la altura por variedad y día después de siembra. Guarde este gráfico, en la carpeta correspondiente con el nombre *box\_dds\_alt.png*
-    - Realice un gráfico de líneas para la evolución de la altura promedio. Para realizar este gráfico puede usar el conjunto de datos guardado en la variable *stats\_dds\_alt*. Guarde el gráfico en la carpeta correspondiente con el nombre *evol\_alt\_dds.png*
-g. Para la variable Diámetro
-    - Crear una sección llamada *Diámetro*.
-    - Calcule por día después de siembra y por tratamiento la media, la mediana, el rango, la varianza, la desviación y los 3 cuartiles del diámetro de las plantas. Almacene los resultados en una variable llamada *stats\_dds\_diam*.
-    - Elabore un histograma para el diámetro de las plantas. Tome en cuenta que es ideal separar los histogramas por día después de siembra y por tratamiento. Guarde el histograma, en la carpeta correspondiente, con el nombre *hist\_dds\_diam.png*.
-    - Utilizando diagramas de caja compare el diámetro por variedad y día después de siembra. Guarde este gráfico, en la carpeta correspondiente con el nombre *box\_dds\_diam.png*
-    - Realice un gráfico de líneas para la evolución del diámetro promedio. Para realizar este gráfico puede usar el conjunto de datos guardado en la variable *stats\_dds\_diam*. Guarde el gráfico en la carpeta correspondiente con el nombre *evol\_diam\_dds.png*
-h. Guardar en la carpeta resultados, un archivo llamado *estadisticas.xlsx*. Este archivo debe tener en una hoja llamada *altura* la información de la variable *stats\_dds\_alt* y en una hoja llamada *diam* la información de la variable *stats\_dds\_diam*
+a. Importe la hoja `Base`. Identifique las columnas de bloque, tratamiento y planta. Consulte el diccionario para confirmar las unidades de altura y diámetro.
+b. Convierta ambas fechas a clase `Date` y calcule los días después de la siembra con `DDS = as.integer(Fecha_med - Fecha_semb)`. Compruebe qué días de medición aparecen.
+c. Prepare una tabla con el número de observaciones válidas, la media, la mediana y la desviación estándar de altura y diámetro por `Tratamiento` y `DDS`.
+d. Elabore un gráfico de evolución con una línea por tratamiento y un panel para cada variable. Como práctica adicional, use diagramas de caja por tratamiento y DDS para examinar la variabilidad de las plantas.
+e. Entregue una tabla, un gráfico y una conclusión descriptiva. Indique cuándo se aprecia la mayor separación entre tratamientos y sustente su interpretación con cifras.
 
 ::: {#exr-seis}
-En el proyecto de graduación desarrollado por los estudiantes Joshua Quirós y Melvin Ramírez titulado *Evaluación de Cuatro Híbridos Comerciales de Maíz (Zea mays L.) para Ensilaje en el Trópico Húmedo Costarricense.* Se evaluaron cuatro híbridos de maíz con el objetivo de producir materia fresca que se pueda destinar al proceso de ensilaje como alternativa en la alimentación bovina. Se sembraron cuatro parcelas por híbrido para un total de dieciséis parcelas. Las parcelas tenían una distribución aleatoria con la misma densidad de siembra y el mismo manejo agronómico.}
+En el proyecto de graduación desarrollado por los estudiantes Joshua Quirós y Melvin Ramírez titulado *Evaluación de Cuatro Híbridos Comerciales de Maíz (Zea mays L.) para Ensilaje en el Trópico Húmedo Costarricense.* Se evaluaron cuatro híbridos de maíz con el objetivo de producir materia fresca que se pueda destinar al proceso de ensilaje como alternativa en la alimentación bovina. Se sembraron cuatro parcelas por híbrido para un total de dieciséis parcelas. Las parcelas tenían una distribución aleatoria con la misma densidad de siembra y el mismo manejo agronómico.
 
-En este ejercicio se trabajará con los archivos *biometricoscosecha.xlsx* y *BIOMETRICOSMAIZ.csv* que contienen datos relativos a este proyecto de graduación. A continuación se describen las variables presentes en los dos conjuntos de datos.
+En este ejercicio se trabajará con los archivos [*biometricoscosecha.xlsx*](DATOS_EPAR/biometricoscosecha.xlsx){download="biometricoscosecha.xlsx"} y [*BIOMETRICOSMAIZ.csv*](DATOS_EPAR/BIOMETRICOSMAIZ.csv){download="BIOMETRICOSMAIZ.csv"} que contienen datos relativos a este proyecto de graduación. A continuación se describen las variables presentes en los dos conjuntos de datos.
 
 1.  *biometricoscosecha.xlsx*
 
@@ -2015,42 +2007,17 @@ En este ejercicio se trabajará con los archivos *biometricoscosecha.xlsx* y *BI
 -   **Altura** Variable que contiene la altura de la planta de maíz, medida en centímetros.
 -   **Diametro** Variable que contiene el diámetro de la planta de maíz, medido en milímetros.
 
-Crear un proyecto llamado *PgJM*, guardar los datos en la carpeta correspondiente, crear un script llamado *03PgJM.R* y guardarlo en la carpeta adecuada.
+Las 16 parcelas son las unidades experimentales, con cuatro por híbrido. Las plantas medidas en cada parcela son submuestras. Los días 15, 30 y 45 corresponden a las mediciones 1, 2 y 3. Para unir ambas bases, registre la cosecha como medición 4 y día 91.
 :::
 
-
-1.  Primera parte
-
-
-  a.  Calcular la media, mediana y desviación estándar de la altura por medición y por variedad de los datos previos a la cosecha. Almacenar el resultado en una variable llamada *deschibralt*.
-  b.  Calcular la media, mediana y desviación estándar de la altura por variedad de los datos de la cosecha. Almacenar el resultado en una variable llamada *desccosealt*.
-  c.  Guardar las tablas *deschibralt* en una hoja llamada *cultivo* y *desccosealt* en una hoja llamada *cosecha* de un archivo llamado *statsalt.xlsx*.
-  d.  Graficar el histograma de la altura para la primera medición por variable. Guardar el gráfico en la carpeta *graficos* con el nombre *histalt_m1.png* con 8 pulgadas de ancho por 5 pulgadas de alto.
-  e.  Graficar el histograma de la altura para la segunda y tercera medición por variable. Guardar los gráficos en la carpeta *graficos* con los nombres *histalt_m2.png* y *histalt_m3.png* respectivamente con 8 pulgadas de ancho por 5 pulgadas de alto.
-  f.  En el conjunto de datos *deschibralt* crear la variable *DDS* (días después de la siembra) que es igual a 15 si la variable *Medicion* es 1, 30 si la variable *Medicion* es 2 y 45 si la variable *Medicion* es 3.
-  g.  En el conjunto de datos *desccosealt* crear las variables *DDS* y *Medicion*, estas variables deben tomar el valor de 91 y 4.
-  h.  Unir los conjuntos *deschibralt* y *desccosealt* y crear un conjunto llamado *descalt*.
-  i.  Con el conjunto *descalt*, crear un gráfico de líneas que muestre la evolución de la altura promedio. En el eje de las $x$ debe ir la variable *DDS* y en el eje de las $y$ la media de la altura. Guardar el gráfico con el nombre *evolalt.png* con 6 pulgadas de ancho por 5 pulgadas de alto.
-  j.  Con el conjunto de datos previos a la cosecha crear diagramas de caja para la altura por variedad y medición. Guardar el gráfico con el nombre *boxalt.png* con 6 pulgadas de ancho por 5 pulgadas de alto.
-
-<!-- -->
-
-2.  Para la variable diámetro
-
-<!-- -->
-
-a.  Calcular la media, mediana y desviación estándar del diámetro por medición y por variedad de los datos previos a la cosecha. Almacenar el resultado en una variable llamada *deschibrdiam*.
-b.  Calcular la media, mediana y desviación estándar del diámetro por variedad de los datos de la cosecha. Almacenar el resultado en una variable llamada *desccosediam*.
-c.  Graficar el histograma de la altura para la primera medición por variable. Guardar el gráfico en la carpeta *graficos* con el nombre *histdiam_m1.png* con 8 pulgadas de ancho por 5 pulgadas de alto.
-d.  Graficar el histograma del diámetro para la segunda y tercera medición por variable. Guardar los gráficos en la carpeta *graficos* con los nombres *histdiam_m2.png* y *histdiam_m3.png* respectivamente con 8 pulgadas de ancho por 5 pulgadas de alto.
-e.  En el conjunto de datos *deschibrdiam* crear la variable *DDS* (días después de la siembra) que es igual a 15 si la variable *Medicion* es 1, 30 si la variable *Medicion* es 2 y 45 si la variable *Medicion* es 3.
-f.  En el conjunto de datos *desccosediam* crear las variables *DDS* y *Medicion*, estas variables deben tomar el valor de 91 y 4.
-g.  Unir los conjuntos *deschibrdiam* y *desccosediam* y crear un conjunto llamado *descdiam*.
-h.  Con el conjunto *descdiam*, crear un gráfico de líneas que muestre la evolución del diámetro promedio. En el eje de las $x$ debe ir la variable *DDS* y en el eje de las $y$ la media de la altura. Guardar el gráfico con el nombre *evoldiam.png* con 6 pulgadas de ancho por 5 pulgadas de alto.
-i.  Con el conjunto de datos previos a la cosecha crear diagramas de caja para la altura por variedad y medición. Guardar el gráfico con el nombre *boxdiam.png* con 6 pulgadas de ancho por 5 pulgadas de alto.
+a. Importe el CSV como `datosmaiz` y el Excel como `cosecha`. Compruebe cuántas parcelas hay por híbrido y cuántas plantas se midieron en cada parcela y momento.
+b. Armonice los nombres de las columnas, registre la medición y los DDS y una ambas bases por filas. Convierta `Parcela` a texto. El CSV usa códigos alfanuméricos y el Excel usa números de parcela que se repiten entre híbridos.
+c. Calcule las medias de altura y diámetro por `Variedad`, `Parcela` y momento. A partir de estas medias de parcela, prepare una tabla por híbrido y momento con el número de parcelas, la media y la desviación estándar.
+d. Grafique la evolución de la altura y el diámetro medios por híbrido, con un panel y unidades para cada variable. Como práctica adicional, use histogramas o diagramas de caja para explorar la distribución de las mediciones individuales. Identifique en cada gráfico si los datos son de plantas o medias de parcela.
+e. Entregue una tabla, un gráfico y una conclusión descriptiva. Conserve las bases y el script para el @exr-doe1.
 
 ::: {#exr-siete}
-En el proyecto de graduación de Alfredo Aguilar y José C. Flores, se propone un protocolo de investigación para evaluar la eficacia de tratamientos biológicos y químicos para el control del hongo *Fusarium verticillioides* en el cultivo de maíz. El estudio se llevó a cabo utilizando un diseño experimental completo al azar con dos tratamientos de semilla cada uno en tres diferentes dosis de cada uno (control, biológico y químico). Los tratamientos biológicos consistieron en tres diferentes dosis del hongo *Trichoderma harzianum/viride*. (CEPA TR-02) con una formulación de *T. harzianum/viride* $2 \times 10^2$ esporas por gramo, de la empresa TRICHO-ECO. Mientras que los tratamientos químicos fueron del fungicida AMISTAR 50 WG, compuesto por Azoxystrobin. Las dosis del tratamiento biológico fueron en las concentraciones de $1 \times 10^6$ esporas por mL para el primero, para el segundo de $1 \times 10^8$ esporas por mL y para el tercero con $1 \times 10^{10}$ esporas por mL. En cuanto al químico para el primer tratamiento 150 g, para el segundo 225 g y el tercero de 300 g. Durante el desarrollo del maíz, se evaluaron variables como altura de planta, número de hojas, germinación, vigor, presencia de fumonisinas, longitud y peso de raíces y afectación en tallos, peso de mazorca y rendimiento. En la hoja *datos* del archivo *datos24004.xlsx* se encuentran las siguientes variables del proyecto:
+En el proyecto de graduación de Alfredo Aguilar y José C. Flores, se propone un protocolo de investigación para evaluar la eficacia de tratamientos biológicos y químicos para el control del hongo *Fusarium verticillioides* en el cultivo de maíz. El estudio se llevó a cabo utilizando un diseño experimental completo al azar con dos tratamientos de semilla cada uno en tres diferentes dosis de cada uno (control, biológico y químico). Los tratamientos biológicos consistieron en tres diferentes dosis del hongo *Trichoderma harzianum/viride*. (CEPA TR-02) con una formulación de *T. harzianum/viride* $2 \times 10^2$ esporas por gramo, de la empresa TRICHO-ECO. Mientras que los tratamientos químicos fueron del fungicida AMISTAR 50 WG, compuesto por Azoxystrobin. Las dosis del tratamiento biológico fueron en las concentraciones de $1 \times 10^6$ esporas por mL para el primero, para el segundo de $1 \times 10^8$ esporas por mL y para el tercero con $1 \times 10^{10}$ esporas por mL. En cuanto al químico para el primer tratamiento 150 g, para el segundo 225 g y el tercero de 300 g. Durante el desarrollo del maíz, se evaluaron variables como altura de planta, número de hojas, germinación, vigor, presencia de fumonisinas, longitud y peso de raíces y afectación en tallos, peso de mazorca y rendimiento. En la hoja *datos* del archivo [*datos24004.xlsx*](DATOS_EPAR/datos24004.xlsx){download="datos24004.xlsx"} se encuentran las siguientes variables del proyecto:
 
 - **Tratamiento**: tratamiento al que se sometió la planta.
 - **Planta**: número de planta dentro del tratamiento. 

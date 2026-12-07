@@ -599,7 +599,7 @@ La recta de mejor ajuste se determina encontrando los valores $\beta_0$ y $\beta
 
 $$\min_{\beta_0,\, \beta_1} \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n}(Y_i - \beta_0 - \beta_1 X_i)^2$$
 
-La razón de elevar al cuadrado (en lugar de sumar los errores directamente) es que $\sum_{i=1}^n e_i = 0$ siempre, por lo que la suma simple no distingue entre modelos buenos y malos. Las soluciones analíticas del método MCO son:
+Al elevar los residuos al cuadrado, los valores positivos y negativos contribuyen al criterio de ajuste. En el modelo ajustado por mínimos cuadrados **con intercepto**, los residuos con signo suman cero. Las soluciones analíticas del método MCO son:
 
 $$\hat{\beta}_1 = \dfrac{n\displaystyle\sum_{i=1}^{n} X_i Y_i - \displaystyle\sum_{i=1}^{n} X_i \displaystyle\sum_{i=1}^{n} Y_i}{n\displaystyle\sum_{i=1}^{n} X_i^2 - \left(\displaystyle\sum_{i=1}^{n} X_i\right)^2} = \dfrac{S_{xy}}{S_x^2}$$
 
@@ -648,20 +648,34 @@ $$\widehat{\text{Rendimiento}} = \hat{\beta}_0 + \hat{\beta}_1 \times \text{Fert
 - **$\hat{\beta}_1$** se interpreta como: *por cada kg adicional de nitrógeno por hectárea aplicado, el rendimiento de cacao aumenta, en promedio, $\hat{\beta}_1$ kg/ha*, manteniendo lo demás constante.
 - **$\hat{\beta}_0$** se interpreta como: *el rendimiento esperado cuando la fertilización es cero*. Este valor solo tiene interpretación práctica si $X = 0$ es un valor plausible en el contexto del estudio.
 
-#### Predicción
+#### Intervalos para la respuesta media y para una observación nueva
 
-La función `predict()` permite obtener predicciones para nuevos valores de $X$:
+Con una dosis dada de fertilización, podemos estimar el **rendimiento medio** de parcelas comparables o anticipar el rendimiento de **una parcela nueva**. Los dos intervalos tienen la misma estimación central. El intervalo de predicción suele ser más amplio porque incorpora la variación de una observación individual alrededor de la recta.
 
 ```{r prediccion}
 nuevos <- data.frame(fertilizacion = c(80, 120, 160))
+
+# IC del 95 % para el rendimiento medio
 predict(modelo1, newdata = nuevos, interval = "confidence")
+
+# Intervalo de predicción del 95 % para una parcela nueva
+predict(modelo1, newdata = nuevos, interval = "prediction")
 ```
 
 ```{webr}
-# Predicción para nuevas dosis de fertilización
+# Ejecuta primero el ejemplo que ajusta modelo1.
 nuevos <- data.frame(fertilizacion = c(80, 120, 160))
-predict(modelo1, newdata = nuevos, interval = "confidence")
+ic_media <- predict(modelo1, newdata = nuevos, interval = "confidence")
+ip_parcela <- predict(modelo1, newdata = nuevos, interval = "prediction")
+
+data.frame(
+  fertilizacion = nuevos$fertilizacion,
+  amplitud_media = ic_media[, "upr"] - ic_media[, "lwr"],
+  amplitud_parcela = ip_parcela[, "upr"] - ip_parcela[, "lwr"]
+)
 ```
+
+Si quieres estimar el rendimiento promedio de parcelas con 120 kg N/ha, interpreta el intervalo para la media. Si te interesa una parcela futura con esa dosis, interpreta el intervalo de predicción. Usa dosis dentro del rango observado y parcelas comparables con las del ajuste.
 
 #### Bondad de ajuste: $R^2$
 
@@ -1001,7 +1015,7 @@ q8 <- "¿Por qué se prefiere el R² ajustado sobre el R² ordinario al comparar
 q8_ch <- c(
   "Porque el R² ajustado siempre es mayor",
   "Porque el R² ordinario no puede calcularse en regresión múltiple",
-  answer = "Porque el R² ordinario siempre aumenta al añadir variables, incluso si no son útiles",
+  answer = "Porque, con las mismas observaciones, añadir predictores conserva o aumenta el R² ordinario aunque aporten poco",
   "Porque el R² ajustado es más fácil de calcular"
 )
 cat(q7, longmcq(q7_ch), "\n\n", q8, longmcq(q8_ch))
