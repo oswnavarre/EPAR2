@@ -2431,12 +2431,12 @@ f. Entregue una tabla como la @tbl-mod2dkmn, con **8 filas y 8 columnas**. Prese
 : Resumen por semana, variable y tratamiento. DE significa desviación estándar. {#tbl-mod2dkmn}
 
 ::: {#exr-doe6}
-La investigación de Adnise Samanta Christophe y Meriche Nayeder Toussaint, evaluó el valor nutricional de la fruta pan (Artocarpus altilis) y sus componentes (exocarpio, mesocarpio y endocarpio) en dos etapas de maduración para su uso en la alimentación de rumiantes. Se analizaron 45 frutas, destacando que el exocarpio. 
-Los parámetros nutricionales fueron analizados mediante un diseño factorial $4 \times 2$, El primer factor fue la parte o componente de la planta, cuyos niveles fueron exocarpio, mesocarpio, endocarpio y fruta entera. El segundo factor fue el grado de madurez de la planta, cuyos niveles fueron inmadura y madura.
-En la hoja _nutriconal_ del archivo [_nutricional_24017.xlsx_](DATOS_EPAR/nutricional_24017.xlsx){download="nutricional_24017.xlsx"} se encuentran los datos analizados por Meriche y Adnise. Las variables presentes en el conjunto de datos son:
+Adnise Samanta Christophe y Meriche Nayeder Toussaint evaluaron el valor nutricional del fruto del árbol de pan (*Artocarpus altilis*) para su uso en la alimentación de rumiantes. El ejercicio considera dos factores. El componente del fruto tiene cuatro niveles (exocarpio, mesocarpio, endocarpio y fruto entero) y la madurez tiene dos (inmaduro y maduro).
 
-- Madurez: grado de madurez de la planta.
-- Componente: parte de la planta.
+En la hoja `nutricional` del archivo [nutricional_24017.xlsx](DATOS_EPAR/nutricional_24017.xlsx){download="nutricional_24017.xlsx"} hay cinco registros por combinación de componente y madurez. Las variables son:
+
+- **Madurez**. Grado de madurez del fruto.
+- **Componente**. Parte del fruto o fruto entero.
 - Repetición: número de repetición.
 - MS: porcentaje de materia seca.
 - PC: porcentaje de proteína cruda.
@@ -2450,16 +2450,16 @@ En la hoja _nutriconal_ del archivo [_nutricional_24017.xlsx_](DATOS_EPAR/nutric
 Se pide, analizar el efecto del grado de madurez y del componente junto con la interacción entre la madurez y el componente sobre las variables respuesta. 
 
 ::: {#exr-doe7}
-**Diseño en parcelas divididas.** En un experimento de cacao (*Theobroma cacao* L.) se evaluó el efecto de la densidad de siembra (Factor A: 3 niveles, asignada a parcelas principales) y la variedad (Factor B: 4 variedades, asignadas a subparcelas), en un DBCA con 3 bloques. La variable respuesta fue el rendimiento de cacao seco (kg/ha).
+**Diseño en parcelas divididas en cacao**
+
+Este ejercicio usa datos simulados de rendimiento de cacao seco. En cada uno de tres bloques se asignaron al azar tres densidades de siembra (800, 1 100 y 1 400 plantas/ha) a las parcelas principales. Dentro de cada parcela principal se asignaron al azar cuatro variedades (V1 a V4) a las subparcelas. El archivo [cacao_dpd.xlsx](DATOS_EPAR/cacao_dpd.xlsx){download="cacao_dpd.xlsx"} contiene una fila por subparcela en la hoja `Datos`. El rendimiento está en kg/ha.
 :::
 
-a. Genere el diseño con `design.split()` de `agricolae`.
-b. Con los datos del archivo _cacao_dpd.xlsx_, realice el análisis del DPD con `sp.plot()`.
-c. Interprete la tabla ANOVA: ¿es significativa la interacción Densidad × Variedad?
-d. Si la interacción es significativa, compare las variedades dentro de cada nivel de densidad usando Tukey.
-e. Elabore un gráfico de barras con barras de error que muestre la interacción Densidad × Variedad.
-f. Escriba las conclusiones del experimento.
-
+a. Genere un plano posible con `agricolae::design.split()`, usando tres bloques y los niveles indicados. Identifique en qué unidad se asigna cada factor.
+b. Importe la hoja `Datos`. Compruebe que cada bloque tenga tres parcelas principales y que cada una contenga las cuatro variedades. Convierta `Bloque`, `Densidad` y `Variedad` en factores.
+c. Analice el rendimiento con `agricolae::sp.plot()`. En la tabla ANOVA identifique el término de error para densidad y el término de error para variedad y para la interacción. ¿Hay evidencia de interacción Densidad × Variedad al 5 %?
+d. Si detecta una interacción, compare las variedades dentro de cada densidad con ajuste de Tukey. Use el error de subparcela. Una forma de hacerlo es ajustar `lm(Rendimiento ~ Bloque + Bloque:Densidad + Densidad * Variedad)` y aplicar `emmeans()` con `~ Variedad | Densidad` antes de comparar los pares.
+e. Entregue la tabla ANOVA, un gráfico de interacción y una conclusión. En el gráfico muestre el rendimiento promedio por combinación, con la densidad en el eje horizontal y una línea por variedad. Si incluye barras de error, indique qué representan.
 
 ::: {#exr-doe9}
 El crecimiento de cultivos durante todo el año es posible gracias a la producción hidropónica de plantas, una técnica de cultivo sostenible sin suelo que se distingue por el uso eficaz del agua y los nutrientes. La investigación de Achieng Akuak y Melissa Moyo utiliza la hidroponía Deep Water Culture (DWC) para comparar los efectos de varias soluciones nutritivas en la producción de lechuga (Lactuca sativa). Se probaron cuatro tratamientos: dos mezclas suplementadas con efluente de biodigestor, una formulación institucional de la Universidad EARTH y un fertilizante comercial (Ever Green). Durante 21 días, se midieron parámetros de crecimiento de las plantas como altura, número de hojas, biomasa de raíces y brotes, absorción de nutrientes, pH y fluctuaciones de conductividad eléctrica (CE). Este estudio proporciona información sobre opciones de fertilización a largo plazo y de bajo costo para la agricultura hidropónica, lo cual es especialmente importante en zonas con tierras agrícolas limitadas. En la hoja **data** del archivo [**data25002.xlsx**](DATOS_EPAR/data25002.xlsx){download="data25002.xlsx"}, se encuentran los datos recolectados por Melissa y Achieng para 3 de los 4 tratamientos. En la hoja **labels** se encuentran las etiquetas. El documento completo del proyecto de graduación se encuentra en este [enlace](https://bsi.earth.ac.cr/ProyectosDeGraduacion/pdf/2025/25002.pdf) Se pide analizar las variables:

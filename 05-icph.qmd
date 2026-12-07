@@ -841,31 +841,14 @@ k. Desde la semana 9 a la semana 16 ¿son diferentes las circunferencias promedi
 l. Guarde las tablas _descalt_, _desccirc_, _valorespalt_ y _valorespcirc_ en la carpeta resultados con el nombre _estadbiome.xlsx_. Las estadísticas descriptivas de la altura deben ir en una hoja llamada _altura_, las estadisticas descriptivas de la circunferencia deben ir en una hoja llamada _circunferencia_, los valores $p$  de la altura en una hoja llamada _talt_ y los valores $p$  de la circunferencia en una hoja llamada _tcirc_.
 
 ::: {#exr-inf4}
-El trabajo de Steven Salazar tuvo como objetivo evaluar el efecto de un implante con $12.5$ mg de Zeranol en hembras pre púberes en pastoreo entre 17 y 22 meses de edad y su efecto sobre la ganancia de peso (GDP) y la preñez de las novillas en el trópico húmedo. Los animales se dividieron en dos grupos, $T_1=\text{Grupo con implante}$ $(n=14)$ y $T_0=\text{Grupo control sin Implante}$ $(n =13)$. La evaluación se extendió por 130 días, tomando como día 0 el momento de inserción del implante, se realizaron pesajes cada 28 días y al finalizar el periodo esperado de liberación del Zeranol se realizó una IATF a todos los animales y se evaluó la preñez de las mismas. 
+**Preñez en novillas con y sin implante**
+
+En este caso simulado se registró la preñez al final de un seguimiento de 130 días. El grupo control (T0) incluye 13 novillas y el grupo con implante (T1), 14. Descargue [PesosActualizados.xlsx](DATOS_EPAR/PesosActualizados.xlsx){download="PesosActualizados.xlsx"} e importe la hoja `Datos`. Cada fila representa una novilla. La columna `Preñez` toma el valor 1 si la novilla quedó preñada y 0 en caso contrario. La hoja `Diccionario` describe las demás variables.
 :::
 
-En la hoja 2 del archivo _PesosActualizados.xlsx_ se encuentran los datos del proyecto, las variables del análisis son:
-
-- __Número__: Número del animal 
-- __Edad__: Edad en meses del animal 
-- __Tratamiento__: Tratamiento recibido 
-- __PesadaInicial__: Peso en kilogramos en el momento que se seleccionaron los animales
-- __Pesada0__: Peso en kilogramos en el momento que se realizó el implante 
-- __GDP102__: Cálculo de la ganancia de peso a los 102 días 
-- __Pesada1__: Peso en kilogramos a los 28 días de realizado el implante 
-- __GDP130__: Cálculo de la ganancia de peso a los 130 días 
-- __Pesada2__: Peso en kilogramos a los 56 días de realizado el implante 
-- __GDP158__: Cálculo de la ganancia de peso a los 158 días 
-- __Pesada3__: Peso en kilogramos a los 84 días de realizado el implante 
-- __GDP186__: Cálculo de la ganancia de peso a los 186 días 
-- __Palpación__: Método de palpación 
-- __Sincronizada__: Se registra si el animal fue sincronizado 
-- __Preñez__: Se registra si al final del proceso hubo preñez 
-    
-
-a. Crear un proyecto llamado _PGRSSO_. En la carpeta datos guardar el archivo _PesosActualizados.xlsx_ y el script _07PGRSSO.R_ en la carpeta _scripts_.
-b. Crear una variable llamada _resultados_ y cargar los datos del archivo  _PesosActualizados.xlsx_
-c. ¿La proporción de vacas que no recibieron el implante y no quedaron preñadas es mayor a $0.40$?
-d. ¿La proporción de vacas que recibieron implante y quedaron preñadas es menor a $0.50$?
-e. ¿Existe una diferencia significativa entre la proporción de vacas que recibieron implante y quedaron preñadas con la proporción de vacas que no recibieron implante y quedaron preñadas?
-f. ¿Existe una diferencia significativa entre la proporción de vacas que recibieron implante y no quedaron preñadas con la proporción de vacas que no recibieron implante y no quedaron preñadas?
+a. Guarde el archivo en la carpeta `datos` de un proyecto de RStudio. Importe la hoja `Datos` en un objeto llamado `resultados`. Construya una tabla de tratamiento por estado de preñez y verifique el tamaño de cada grupo.
+b. Dentro del grupo sin implante, ¿la proporción de novillas que **no quedaron preñadas** es mayor que 0,40? Use `binom.test()` y justifique la alternativa.
+c. Dentro del grupo con implante, ¿la proporción de novillas que **quedaron preñadas** es menor que 0,50? Use `binom.test()` y justifique la alternativa.
+d. ¿Difiere la proporción de preñez entre tratamientos? Aplique la prueba exacta bilateral de Fisher con `fisher.test()` a la tabla de la primera parte. Calcule las proporciones por grupo y su diferencia en puntos porcentuales (T1 menos T0).
+e. Repita la comparación bilateral tomando la ausencia de preñez como evento. ¿Qué cambia en las proporciones y en su diferencia? ¿Qué ocurre con el valor *p* y por qué?
+f. Entregue la tabla, un gráfico de proporciones por tratamiento y una conclusión que responda las preguntas a un nivel de significancia del 5 %.

@@ -13,8 +13,10 @@ project:
     - DATOS_EPAR/DATOS_PG_KJ.xlsx
     - DATOS_EPAR/PGESMCCOSECHA.xlsx
     - DATOS_EPAR/PGESMCBIOMETRIA.xlsx
+    - DATOS_EPAR/PesosActualizados.xlsx
     - DATOS_EPAR/data_MN_DK.xlsx
     - DATOS_EPAR/nutricional_24017.xlsx
+    - DATOS_EPAR/cacao_dpd.xlsx
     - DATOS_EPAR/data25002.xlsx
 
 lang: es 
