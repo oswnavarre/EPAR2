@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -96,10 +99,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1344c1620ed4191602f8ad0091617ec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ae432bfbf128021c8e66114204e85cc1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -133,7 +136,7 @@ div.csl-indent {
 <link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1492,11 +1495,11 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoidGFtYW5vX2Zpbml0YSA8LSBm
 <li>Implemente la selección en R.</li>
 <li>¿Qué ventaja tiene el muestreo sistemático sobre el MAS en este contexto?</li>
 </ol></li>
-<li>Una región tiene 500 fincas productoras de cacao distribuidas en tres pisos altitudinales: 200 en zona baja (0-500 m), 180 en zona media (500-1000 m) y 120 en zona alta (&gt; 1000 m). Se quiere una muestra de 50 fincas.
+<li>Una región tiene 500 fincas productoras de cacao: 200 en zona baja, 180 en zona media y 120 en zona alta. Se quiere estimar el rendimiento promedio en kg/ha a partir de una muestra de 50 fincas.
 <ol type="a">
-<li>¿Cuántas fincas corresponden a cada estrato en un muestreo estratificado proporcional?</li>
-<li>Implemente la selección en R con <code>group_by()</code> y <code>slice_sample()</code>.</li>
-<li>Compare el promedio muestral con el poblacional.</li>
+<li>Cree en R una población simulada con un identificador por finca y su zona. Use <code>set.seed(201)</code> y genere los rendimientos con <code>rnorm()</code>. Use medias de 900, 1 050 y 1 150 kg/ha para las zonas baja, media y alta, respectivamente, y una desviación estándar de 100 kg/ha en las tres zonas.</li>
+<li>Calcule cuántas fincas corresponden a cada estrato. Selecciónelas al azar, sin reemplazo, con <code>group_by()</code> y <code>slice_sample()</code>. Compruebe que el tamaño muestral total y los tamaños por zona coincidan con la asignación calculada.</li>
+<li>Compare el promedio de la muestra con el promedio de las 500 fincas simuladas. Indique en qué unidades se mide la diferencia y explique por qué las medias pueden diferir aunque la asignación sea proporcional.</li>
 </ol></li>
 <li>Usando el Teorema Central del Límite:
 <ol type="a">

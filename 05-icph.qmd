@@ -745,7 +745,7 @@ t.test(fertilizado, control,
 
 ::: {#exr-inf1}
 El proyecto de graduación de Carlos Bardales tuvo como objetivo evaluar la sustitución de harina de pescado en la alimentación de juveniles del langostino _(Macrobrachium rosenbergii)_ mediante el uso de harina de mosca soldado en una dieta a base de ingredientes como maíz molido, harina de soya, harina de trigo, vitaminas, minerales y aglutinantes. El experimento se llevó a cabo en la Universidad EARTH, ubicada en Las Mercedes, Limón, Costa Rica. La investigación constó de dos tratamientos con tres repeticiones. El tratamiento uno consistió en una dieta con harina de pescado en un 25% en comparación con la misma dieta conteniendo 25% de harina de mosca soldado para la alimentación de langostinos. La ganancia de peso fue el principal criterio evaluado durante 8 semanas, realizando muestreos semanales para determinar cuál de las dietas tenía un mejor potencial de ganancia de peso. El objetivo era evaluar si la harina de pescado puede ser sustituida por la harina de mosca soldado como fuente de proteína.
-En la hoja _Langostinos_ del archivo _baseCB.xlsx_ se almacenan los datos de longitud en centímetros y el peso en gramos de los langostinos observados por Carlos Bardales. Las variables presentes en el conjunto de datos son:
+En la hoja _Langostinos_ del archivo [_baseCB.xlsx_](DATOS_EPAR/baseCB.xlsx){download="baseCB.xlsx"} se almacenan los datos de longitud en centímetros y el peso en gramos de los langostinos observados por Carlos Bardales. Las variables presentes en el conjunto de datos son:
 
 - __Tratamiento__: Tratamiento del langostino 
 - __Pecera__: Pecera en la que se encuentra el langostino
@@ -755,44 +755,20 @@ En la hoja _Langostinos_ del archivo _baseCB.xlsx_ se almacenan los datos de lon
 - __Peso__: Peso del langostino en gramos
 :::
 
-1. Análisis del peso
+La dieta se asignó a la pecera. Hay tres peceras por tratamiento y los langostinos medidos dentro de cada una son submuestras. La pregunta principal es si las dietas difieren en el peso promedio al final del estudio. La longitud sirve como resultado complementario.
 
-  a. Cree un proyecto llamado __PG_CB__. En la carpeta _datos_ guarde el archivo _baseCB.xlsx_. 
-  b. Cree un script y guárdelo con el nombre _analisisCB.R_ en la carpeta que corresponde. 
-  c. Cree un archivo __Quarto__ y guardelo con el nombre _reporte_peso.qmd_. En este archivo escriba las conclusiones de su análisis. Una buena práctica es ir probando los códigos en el script y posteriormente pasar el código y escribir las conclusiones e interpretaciones en el archivo _.qmd_.
-  d. Cargue los paquetes _agricolae_, _tidyverse_, _readxl_, _writexl_ y _jtools_.
-  e. Cargue los datos en una variable llamada _baseCB_.
-  f. Cree una variable llamada _Medición_, para esto debe numerar las diferentes fechas presentes en la columna FECHA. La variable debe tener números enteros del 1 al 9. 
-  g. Carlos Bardales realizó una medición inicial que en el documento de su proyecto fue presentada como medición 0. Modifique la variable _Medición_ para que tenga números enteros del 0 al 8.
-  h. Elimine los datos no disponibles ( _NA_ ).
-  i. Determine la media y desviación del peso de los langostinos por medición y por tratamiento. Almacene la información en una variable llamada _descpeso_. 
-  j. Grafique la evolución de los pesos promedio de los langostinos por tratamiento. Guarde la gráfica en la carpeta _graficos_ con el nombre _evolpeso.png_
-  k. Grafique la evolución de los pesos promedio de los langostinos por tratamiento, incluya ahora una barra que muestre la desviación de los pesos. Guarde la gráfica en la carpeta _graficos_ con el nombre _evolpesoerr.png_
-  l. Realice diagramas de caja de los pesos por tratamiento para las mediciones.Guarde la gráfica en la carpeta _graficos_ con el nombre _boxpesos.png_
-  m. En la medición 1 para los langostinos sometidos al tratamiento 1 ¿el peso promedio es menor a 2.45 g?
-  n. En la medición 2 para los langostinos sometidos al tratamiento 2 ¿el peso promedio es mayor a 2.60 g?
-  o. En la medición 3 para los langostinos sometidos al tratamiento 1 ¿el peso promedio es diferente de 3.00 g?
-  p. En la medición 8 ¿son diferentes los pesos promedios de los langostinos que recibieron el tratamiento 1 de los que recibieron el tratamiento 2?
-  q. Desde la medición 0 a la medición 8 ¿son diferentes los pesos promedios de los langostinos que recibieron el tratamiento 1 de los que recibieron el tratamiento 2? Guarde los resultados en una tabla llamada _valoresp_.
-  r. Guarde las tablas _descpeso_ y _valoresp_ en la carpeta resultados con el nombre _estadisticaspesos.xlsx_, las estadísticas descriptivas deben ir en una hoja llamada _descriptivas_ y los valores _p_ en una hoja llamada _pruebat_.
+a. Importe la hoja `Langostinos`. Ordene las nueve fechas y numérelas del 0 al 8, con 0 para la medición inicial. Compruebe cuántas peceras hay por dieta.
+b. Para cada combinación de `Tratamiento`, `Pecera` y medición, calcule el peso y la longitud medios. Cuente las observaciones válidas de cada variable por separado y registre los faltantes. Conserve una fila por pecera y medición.
+c. Grafique la evolución de las medias de cada pecera, distinguiendo las dietas y usando un panel para el peso (g) y otro para la longitud (cm).
+d. En la medición 8, compare el peso medio entre dietas con una prueba *t* de Welch sobre las medias de las peceras. En una tabla, reporte cuántas peceras contribuyeron por dieta, el peso medio por dieta, la diferencia T2 menos T1 con su intervalo de confianza del 95 % y el valor *p*. Interprete el intervalo teniendo en cuenta que hay solo tres peceras por dieta.
+e. Describa el patrón observado para la longitud y entregue la tabla, el gráfico y una conclusión en un informe reproducible. Como ampliación, compare la longitud en la medición 8 con el mismo procedimiento y presente el resultado como exploratorio.
 
-**2. Análisis de la longitud:** Para esta sección, debe crear un nuevo documento QUARTO, llamado __reporte_long.qmd__.
-
-  a. Determine la media y desviación de la longitud de los langostinos por medición y por tratamiento. Almacene la información en una variable llamada _desclong_. 
-  b. Grafique la evolución de la longitud promedio de los langostinos por tratamiento. Guarde la gráfica en la carpeta _graficos_ con el nombre _evollong.png_
-  c. Grafique la evolución de la longitud promedio de los langostinos por tratamiento, incluya ahora una barra que muestre la desviación de la longitud. Guarde la gráfica en la carpeta _graficos_ con el nombre _evollongerr.png_
-  d. Realice diagramas de caja de la longitud por tratamiento para las mediciones.Guarde la gráfica en la carpeta _graficos_ con el nombre _boxlong.png_
-  e. En la medición 1 para los langostinos sometidos al tratamiento 1 ¿la longitud promedio es mayor a 5.00 cm?
-  f. En la medición 2 para los langostinos sometidos al tratamiento 2 ¿la longitud promedio es menor a 5.90 cm?
-  g. En la medición 3 para los langostinos sometidos al tratamiento 1 ¿la longitud promedio es diferente de 6.20 cm?
-  h. En la medición 8 ¿son diferentes las longitudes promedio de los langostinos que recibieron el tratamiento 1 de los que recibieron el tratamiento 2?
-  i. Desde la medición 0 a la medición 8 ¿son diferentes las longitudes promedio de los langostinos que recibieron el tratamiento 1 de los que recibieron el tratamiento 2? Guarde los resultados en una tabla llamada _valoresp_long_.
-  j. Guarde las tablas _desclong_ y _valoresp_long_ en la carpeta resultados con el nombre _estadisticaslong.xlsx_, las estadísticas descriptivas deben ir en una hoja llamada _descriptivas_ y los valores _p_ en una hoja llamada _pruebat_.
+Para estudiar si las dietas difieren en su evolución, las mediciones sucesivas de una misma pecera deben analizarse como medidas repetidas. El contraste de la medición 8 responde a una pregunta puntual.
 
 ::: {#exr-inf2}
 El proyecto de Katherine Jiménez se centró en la evaluación del efecto de la hormona GnRH (Hormona Liberadora de Gonadotropina) la cual se adicionó como parte de los protocolos a la hora de la inseminación artificial a tiempo fijo (IATF), además se evaluó su efectividad sobre la fertilidad, la inducción del celo y el porcentaje de preñez. La investigación se divide en tres grupos de estudio: hembras bovinas con ternero al pie, hembras que no tengan ternero y en novillas, las cuales se encuentran en un sistema de pastoreo. Este trabajo se realizó en el trópico húmedo dentro de la Universidad EARTH, Las Mercedes, Limón, Costa Rica. Los animales se separaron en dos grupos, $T_0$ fue el grupo control sin hormona ($n=33$) $T_1$ fue el grupo con hormona ($n=32$). Esta evaluación tuvo una duración de tres meses, tomando como día 0 el momento de comenzar el protocolo IATF, del cual se realizaron dos ultrasonidos uno al inicio antes de protocolar las vacas para evaluar la ciclicidad y conformación ovárica y otro a los 35 días de realizada la inseminación para la evaluación de la preñez de estas. Los resultados de este estudio revelan diferencias significativas en la fertilidad entre los grupos analizados del total de las hembras en estudio, las vacas con ternero al pie mostraron una respuesta reproductiva diferente en comparación con las vacas sin ternero y las novillas, esto sugiere que la presencia de un ternero al pie puede afectar el ciclo reproductivo de las vacas en el trópico húmedo. Con el uso del análogo de la hormona GnRH se demostró como una herramienta útil para mejorar la eficiencia reproductiva de todas las categorías de ganado estudiadas, cabe recalcar la importancia de adaptar las prácticas de manejo al entorno tropical, teniendo en cuenta factores como la nutrición y el estrés calórico, que pueden influir en la fertilidad.
 
-En la hoja _reglog_ del archivo _DATOS_PG_KJ.xlsx_ se almacenan los datos del proyecto de graduación de Katherine:
+En la hoja _reglog_ del archivo [_DATOS_PG_KJ.xlsx_](DATOS_EPAR/DATOS_PG_KJ.xlsx){download="DATOS_PG_KJ.xlsx"} se almacenan los datos del proyecto de graduación de Katherine:
 
 - Animal: Número del animal
 - Grupo: Grupo al que pertenece el animal
@@ -818,7 +794,7 @@ En el proyecto de graduación de Evelyn Sigcho y Marco Castro se busca dar a con
 
 __1. Primera Parte: Cosecha__
 
-**En el archivo _PGESMCCOSECHA.xlsx_ se almacenan los datos del rendimiento en kilogramos desde la semana 9 a la semana 16 del estudio. Las variables presentes son:**
+**En el archivo [_PGESMCCOSECHA.xlsx_](DATOS_EPAR/PGESMCCOSECHA.xlsx){download="PGESMCCOSECHA.xlsx"} se almacenan los datos del rendimiento en kilogramos desde la semana 9 a la semana 16 del estudio. Las variables presentes son:**
 
 | Variable       	| Descripción           	|
 |----------------	|-----------------------	|
@@ -848,7 +824,7 @@ l. Guarde las tablas _descpeco_ y _valoresp_ en la carpeta resultados con el nom
 
 __2. Segunda Parte: Biometría__
 
-En el archivo _PGESMCBIOMETRIA.xlsx_ se almacenan los datos de la biometría de las plantas desde la semana 9 a la 16.
+En el archivo [_PGESMCBIOMETRIA.xlsx_](DATOS_EPAR/PGESMCBIOMETRIA.xlsx){download="PGESMCBIOMETRIA.xlsx"} se almacenan los datos de la biometría de las plantas desde la semana 9 a la 16.
 
 
 a. En la carpeta _datos_ guarde el archivo _PGESMCBIOMETRIA.xlsx_.

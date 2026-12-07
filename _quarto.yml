@@ -1,5 +1,21 @@
 project:
   type: book
+  resources:
+    - DATOS_EPAR/girasoles.csv
+    - DATOS_EPAR/fenologia_camote.xlsx
+    - DATOS_EPAR/baseEX2G1.xlsx
+    - DATOS_EPAR/Datos23035.xlsx
+    - DATOS_EPAR/datos_ng_mg.xlsx
+    - DATOS_EPAR/biometricoscosecha.xlsx
+    - DATOS_EPAR/BIOMETRICOSMAIZ.csv
+    - DATOS_EPAR/datos24004.xlsx
+    - DATOS_EPAR/baseCB.xlsx
+    - DATOS_EPAR/DATOS_PG_KJ.xlsx
+    - DATOS_EPAR/PGESMCCOSECHA.xlsx
+    - DATOS_EPAR/PGESMCBIOMETRIA.xlsx
+    - DATOS_EPAR/data_MN_DK.xlsx
+    - DATOS_EPAR/nutricional_24017.xlsx
+    - DATOS_EPAR/data25002.xlsx
 
 lang: es 
 language: es.yml

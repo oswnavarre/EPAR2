@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -76,10 +79,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1344c1620ed4191602f8ad0091617ec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ae432bfbf128021c8e66114204e85cc1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -113,7 +116,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1314,7 +1317,7 @@ Tabla&nbsp;6.1: Errores en las pruebas de hipótesis
 <thead>
 <tr class="gt_col_headings gt_spanner_row header">
 <th rowspan="2" id="Realidad" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Realidad</strong></th>
-<th colspan="2" id="**Decisión del investigador**" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+<th colspan="2" id="a**Decisión-del-investigador**" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
 <strong>Decisión del investigador</strong>
 </div></th>
 </tr>
@@ -1879,7 +1882,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBQcnVlYmEgdDogwr9sYSBh
 <section id="ejercicios" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="ejercicios">Ejercicios</h2>
 <div id="exr-inf1" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 6.1</strong></span> El proyecto de graduación de Carlos Bardales tuvo como objetivo evaluar la sustitución de harina de pescado en la alimentación de juveniles del langostino <em>(Macrobrachium rosenbergii)</em> mediante el uso de harina de mosca soldado en una dieta a base de ingredientes como maíz molido, harina de soya, harina de trigo, vitaminas, minerales y aglutinantes. El experimento se llevó a cabo en la Universidad EARTH, ubicada en Las Mercedes, Limón, Costa Rica. La investigación constó de dos tratamientos con tres repeticiones. El tratamiento uno consistió en una dieta con harina de pescado en un 25% en comparación con la misma dieta conteniendo 25% de harina de mosca soldado para la alimentación de langostinos. La ganancia de peso fue el principal criterio evaluado durante 8 semanas, realizando muestreos semanales para determinar cuál de las dietas tenía un mejor potencial de ganancia de peso. El objetivo era evaluar si la harina de pescado puede ser sustituida por la harina de mosca soldado como fuente de proteína. En la hoja <em>Langostinos</em> del archivo <em>baseCB.xlsx</em> se almacenan los datos de longitud en centímetros y el peso en gramos de los langostinos observados por Carlos Bardales. Las variables presentes en el conjunto de datos son:</p>
+<p><span class="theorem-title"><strong>Ejercicio 6.1</strong></span> El proyecto de graduación de Carlos Bardales tuvo como objetivo evaluar la sustitución de harina de pescado en la alimentación de juveniles del langostino <em>(Macrobrachium rosenbergii)</em> mediante el uso de harina de mosca soldado en una dieta a base de ingredientes como maíz molido, harina de soya, harina de trigo, vitaminas, minerales y aglutinantes. El experimento se llevó a cabo en la Universidad EARTH, ubicada en Las Mercedes, Limón, Costa Rica. La investigación constó de dos tratamientos con tres repeticiones. El tratamiento uno consistió en una dieta con harina de pescado en un 25% en comparación con la misma dieta conteniendo 25% de harina de mosca soldado para la alimentación de langostinos. La ganancia de peso fue el principal criterio evaluado durante 8 semanas, realizando muestreos semanales para determinar cuál de las dietas tenía un mejor potencial de ganancia de peso. El objetivo era evaluar si la harina de pescado puede ser sustituida por la harina de mosca soldado como fuente de proteína. En la hoja <em>Langostinos</em> del archivo <a href="DATOS_EPAR/baseCB.xlsx" download="baseCB.xlsx"><em>baseCB.xlsx</em></a> se almacenan los datos de longitud en centímetros y el peso en gramos de los langostinos observados por Carlos Bardales. Las variables presentes en el conjunto de datos son:</p>
 <ul>
 <li><strong>Tratamiento</strong>: Tratamiento del langostino</li>
 <li><strong>Pecera</strong>: Pecera en la que se encuentra el langostino</li>
@@ -1889,45 +1892,18 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBQcnVlYmEgdDogwr9sYSBh
 <li><strong>Peso</strong>: Peso del langostino en gramos</li>
 </ul>
 </div>
-<ol type="1">
-<li>Análisis del peso</li>
-</ol>
+<p>La dieta se asignó a la pecera. Hay tres peceras por tratamiento y los langostinos medidos dentro de cada una son submuestras. La pregunta principal es si las dietas difieren en el peso promedio al final del estudio. La longitud sirve como resultado complementario.</p>
 <ol type="a">
-<li>Cree un proyecto llamado <strong>PG_CB</strong>. En la carpeta <em>datos</em> guarde el archivo <em>baseCB.xlsx</em>.</li>
-<li>Cree un script y guárdelo con el nombre <em>analisisCB.R</em> en la carpeta que corresponde.</li>
-<li>Cree un archivo <strong>Quarto</strong> y guardelo con el nombre <em>reporte_peso.qmd</em>. En este archivo escriba las conclusiones de su análisis. Una buena práctica es ir probando los códigos en el script y posteriormente pasar el código y escribir las conclusiones e interpretaciones en el archivo <em>.qmd</em>.</li>
-<li>Cargue los paquetes <em>agricolae</em>, <em>tidyverse</em>, <em>readxl</em>, <em>writexl</em> y <em>jtools</em>.</li>
-<li>Cargue los datos en una variable llamada <em>baseCB</em>.</li>
-<li>Cree una variable llamada <em>Medición</em>, para esto debe numerar las diferentes fechas presentes en la columna FECHA. La variable debe tener números enteros del 1 al 9.</li>
-<li>Carlos Bardales realizó una medición inicial que en el documento de su proyecto fue presentada como medición 0. Modifique la variable <em>Medición</em> para que tenga números enteros del 0 al 8.</li>
-<li>Elimine los datos no disponibles ( <em>NA</em> ).</li>
-<li>Determine la media y desviación del peso de los langostinos por medición y por tratamiento. Almacene la información en una variable llamada <em>descpeso</em>.</li>
-<li>Grafique la evolución de los pesos promedio de los langostinos por tratamiento. Guarde la gráfica en la carpeta <em>graficos</em> con el nombre <em>evolpeso.png</em></li>
-<li>Grafique la evolución de los pesos promedio de los langostinos por tratamiento, incluya ahora una barra que muestre la desviación de los pesos. Guarde la gráfica en la carpeta <em>graficos</em> con el nombre <em>evolpesoerr.png</em></li>
-<li>Realice diagramas de caja de los pesos por tratamiento para las mediciones.Guarde la gráfica en la carpeta <em>graficos</em> con el nombre <em>boxpesos.png</em></li>
-<li>En la medición 1 para los langostinos sometidos al tratamiento 1 ¿el peso promedio es menor a 2.45 g?</li>
-<li>En la medición 2 para los langostinos sometidos al tratamiento 2 ¿el peso promedio es mayor a 2.60 g?</li>
-<li>En la medición 3 para los langostinos sometidos al tratamiento 1 ¿el peso promedio es diferente de 3.00 g?</li>
-<li>En la medición 8 ¿son diferentes los pesos promedios de los langostinos que recibieron el tratamiento 1 de los que recibieron el tratamiento 2?</li>
-<li>Desde la medición 0 a la medición 8 ¿son diferentes los pesos promedios de los langostinos que recibieron el tratamiento 1 de los que recibieron el tratamiento 2? Guarde los resultados en una tabla llamada <em>valoresp</em>.</li>
-<li>Guarde las tablas <em>descpeso</em> y <em>valoresp</em> en la carpeta resultados con el nombre <em>estadisticaspesos.xlsx</em>, las estadísticas descriptivas deben ir en una hoja llamada <em>descriptivas</em> y los valores <em>p</em> en una hoja llamada <em>pruebat</em>.</li>
+<li>Importe la hoja <code>Langostinos</code>. Ordene las nueve fechas y numérelas del 0 al 8, con 0 para la medición inicial. Compruebe cuántas peceras hay por dieta.</li>
+<li>Para cada combinación de <code>Tratamiento</code>, <code>Pecera</code> y medición, calcule el peso y la longitud medios. Cuente las observaciones válidas de cada variable por separado y registre los faltantes. Conserve una fila por pecera y medición.</li>
+<li>Grafique la evolución de las medias de cada pecera, distinguiendo las dietas y usando un panel para el peso (g) y otro para la longitud (cm).</li>
+<li>En la medición 8, compare el peso medio entre dietas con una prueba <em>t</em> de Welch sobre las medias de las peceras. En una tabla, reporte cuántas peceras contribuyeron por dieta, el peso medio por dieta, la diferencia T2 menos T1 con su intervalo de confianza del 95 % y el valor <em>p</em>. Interprete el intervalo teniendo en cuenta que hay solo tres peceras por dieta.</li>
+<li>Describa el patrón observado para la longitud y entregue la tabla, el gráfico y una conclusión en un informe reproducible. Como ampliación, compare la longitud en la medición 8 con el mismo procedimiento y presente el resultado como exploratorio.</li>
 </ol>
-<p><strong>2. Análisis de la longitud:</strong> Para esta sección, debe crear un nuevo documento QUARTO, llamado <strong>reporte_long.qmd</strong>.</p>
-<ol type="a">
-<li>Determine la media y desviación de la longitud de los langostinos por medición y por tratamiento. Almacene la información en una variable llamada <em>desclong</em>.</li>
-<li>Grafique la evolución de la longitud promedio de los langostinos por tratamiento. Guarde la gráfica en la carpeta <em>graficos</em> con el nombre <em>evollong.png</em></li>
-<li>Grafique la evolución de la longitud promedio de los langostinos por tratamiento, incluya ahora una barra que muestre la desviación de la longitud. Guarde la gráfica en la carpeta <em>graficos</em> con el nombre <em>evollongerr.png</em></li>
-<li>Realice diagramas de caja de la longitud por tratamiento para las mediciones.Guarde la gráfica en la carpeta <em>graficos</em> con el nombre <em>boxlong.png</em></li>
-<li>En la medición 1 para los langostinos sometidos al tratamiento 1 ¿la longitud promedio es mayor a 5.00 cm?</li>
-<li>En la medición 2 para los langostinos sometidos al tratamiento 2 ¿la longitud promedio es menor a 5.90 cm?</li>
-<li>En la medición 3 para los langostinos sometidos al tratamiento 1 ¿la longitud promedio es diferente de 6.20 cm?</li>
-<li>En la medición 8 ¿son diferentes las longitudes promedio de los langostinos que recibieron el tratamiento 1 de los que recibieron el tratamiento 2?</li>
-<li>Desde la medición 0 a la medición 8 ¿son diferentes las longitudes promedio de los langostinos que recibieron el tratamiento 1 de los que recibieron el tratamiento 2? Guarde los resultados en una tabla llamada <em>valoresp_long</em>.</li>
-<li>Guarde las tablas <em>desclong</em> y <em>valoresp_long</em> en la carpeta resultados con el nombre <em>estadisticaslong.xlsx</em>, las estadísticas descriptivas deben ir en una hoja llamada <em>descriptivas</em> y los valores <em>p</em> en una hoja llamada <em>pruebat</em>.</li>
-</ol>
+<p>Para estudiar si las dietas difieren en su evolución, las mediciones sucesivas de una misma pecera deben analizarse como medidas repetidas. El contraste de la medición 8 responde a una pregunta puntual.</p>
 <div id="exr-inf2" class="theorem exercise">
 <p><span class="theorem-title"><strong>Ejercicio 6.2</strong></span> El proyecto de Katherine Jiménez se centró en la evaluación del efecto de la hormona GnRH (Hormona Liberadora de Gonadotropina) la cual se adicionó como parte de los protocolos a la hora de la inseminación artificial a tiempo fijo (IATF), además se evaluó su efectividad sobre la fertilidad, la inducción del celo y el porcentaje de preñez. La investigación se divide en tres grupos de estudio: hembras bovinas con ternero al pie, hembras que no tengan ternero y en novillas, las cuales se encuentran en un sistema de pastoreo. Este trabajo se realizó en el trópico húmedo dentro de la Universidad EARTH, Las Mercedes, Limón, Costa Rica. Los animales se separaron en dos grupos, <span class="math inline">\(T_0\)</span> fue el grupo control sin hormona (<span class="math inline">\(n=33\)</span>) <span class="math inline">\(T_1\)</span> fue el grupo con hormona (<span class="math inline">\(n=32\)</span>). Esta evaluación tuvo una duración de tres meses, tomando como día 0 el momento de comenzar el protocolo IATF, del cual se realizaron dos ultrasonidos uno al inicio antes de protocolar las vacas para evaluar la ciclicidad y conformación ovárica y otro a los 35 días de realizada la inseminación para la evaluación de la preñez de estas. Los resultados de este estudio revelan diferencias significativas en la fertilidad entre los grupos analizados del total de las hembras en estudio, las vacas con ternero al pie mostraron una respuesta reproductiva diferente en comparación con las vacas sin ternero y las novillas, esto sugiere que la presencia de un ternero al pie puede afectar el ciclo reproductivo de las vacas en el trópico húmedo. Con el uso del análogo de la hormona GnRH se demostró como una herramienta útil para mejorar la eficiencia reproductiva de todas las categorías de ganado estudiadas, cabe recalcar la importancia de adaptar las prácticas de manejo al entorno tropical, teniendo en cuenta factores como la nutrición y el estrés calórico, que pueden influir en la fertilidad.</p>
-<p>En la hoja <em>reglog</em> del archivo <em>DATOS_PG_KJ.xlsx</em> se almacenan los datos del proyecto de graduación de Katherine:</p>
+<p>En la hoja <em>reglog</em> del archivo <a href="DATOS_EPAR/DATOS_PG_KJ.xlsx" download="DATOS_PG_KJ.xlsx"><em>DATOS_PG_KJ.xlsx</em></a> se almacenan los datos del proyecto de graduación de Katherine:</p>
 <ul>
 <li>Animal: Número del animal</li>
 <li>Grupo: Grupo al que pertenece el animal</li>
@@ -1951,7 +1927,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBQcnVlYmEgdDogwr9sYSBh
 <p><span class="theorem-title"><strong>Ejercicio 6.3</strong></span> En el proyecto de graduación de Evelyn Sigcho y Marco Castro se busca dar a conocer estrategias que permitan mejorar los rendimientos actuales por hectárea del cultivo de plátano en el trópico húmedo, haciendo un uso eficiente del recurso hídrico y optimizando la utilización de fertilizantes. El objetivo fue analizar el efecto de la fertiirrigación, plasticultura y nutrición en el desarrollo y producción del cultivo de plátano en el trópico húmedo, basándose en la evaluación de variables morfológicas e índices de productividad como: altura de la planta, circunferencia del pseudotallo, peso del racimo, número de dedos, número de manos, peso del dedo medio superior e inferior, además aplicación de bioestimulantes y otros productos para evaluar el efecto en salud radical y conteo e identificación de nemátodos. El proyecto se conformó por dos tratamientos: con plástico y sin plástico.}</p>
 </div>
 <p><strong>1. Primera Parte: Cosecha</strong></p>
-<p><strong>En el archivo <em>PGESMCCOSECHA.xlsx</em> se almacenan los datos del rendimiento en kilogramos desde la semana 9 a la semana 16 del estudio. Las variables presentes son:</strong></p>
+<p><strong>En el archivo <a href="DATOS_EPAR/PGESMCCOSECHA.xlsx" download="PGESMCCOSECHA.xlsx"><em>PGESMCCOSECHA.xlsx</em></a> se almacenan los datos del rendimiento en kilogramos desde la semana 9 a la semana 16 del estudio. Las variables presentes son:</strong></p>
 <div id="tbl-pgesmcos" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pgesmcos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2010,7 +1986,7 @@ Tabla&nbsp;6.3: Variables archivo PGESMCOSECHA.xlsx
 <li>Guarde las tablas <em>descpeco</em> y <em>valoresp</em> en la carpeta resultados con el nombre <em>estadisticaspesos.xlsx</em>, las estadísticas descriptivas deben ir en una hoja llamada <em>descriptivas</em> y los valores <span class="math inline">\(p\)</span> en una hoja llamada <em>pruebat</em>.</li>
 </ol>
 <p><strong>2. Segunda Parte: Biometría</strong></p>
-<p>En el archivo <em>PGESMCBIOMETRIA.xlsx</em> se almacenan los datos de la biometría de las plantas desde la semana 9 a la 16.</p>
+<p>En el archivo <a href="DATOS_EPAR/PGESMCBIOMETRIA.xlsx" download="PGESMCBIOMETRIA.xlsx"><em>PGESMCBIOMETRIA.xlsx</em></a> se almacenan los datos de la biometría de las plantas desde la semana 9 a la 16.</p>
 <ol type="a">
 <li>En la carpeta <em>datos</em> guarde el archivo <em>PGESMCBIOMETRIA.xlsx</em>.</li>
 <li>Cargue los datos en una variable llamada <em>biometria</em>.</li>

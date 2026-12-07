@@ -966,11 +966,11 @@ q5_ch <- c(
   "El error del modelo"
 )
 
-q6 <- "¿Por qué en MCO se minimiza la suma de cuadrados de los errores y no la suma de los errores?"
+q6 <- "¿Por qué la suma de los residuos con signo resulta inútil para comparar dos ajustes por mínimos cuadrados con intercepto?"
 q6_ch <- c(
   "Porque los errores son siempre positivos",
   "Porque la suma de cuadrados es más fácil de calcular",
-  answer = "Porque la suma de los errores siempre es igual a cero, por lo que no sirve para discriminar entre modelos",
+  answer = "Porque los residuos de cada ajuste por mínimos cuadrados con intercepto suman cero",
   "Porque los cuadrados son siempre menores que los errores originales"
 )
 cat(q5, longmcq(q5_ch), "\n\n", q6, longmcq(q6_ch))

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -96,10 +99,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1344c1620ed4191602f8ad0091617ec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ae432bfbf128021c8e66114204e85cc1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -133,7 +136,7 @@ div.csl-indent {
 <link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -820,12 +823,12 @@ Importante
 <p><span class="theorem-title"><strong>Ejercicio 2.1</strong></span> <strong>Identifique la afirmación correcta</strong></p>
 <div class="webex-check webex-box">
 ¿Cuál de las siguientes afirmaciones es correcta?
-<div id="radio_ZZGYUEULYQ" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_ZZGYUEULYQ" value=""> <span>Un estadístico describe una población completa</span></label><label><input type="radio" autocomplete="off" name="radio_ZZGYUEULYQ" value="answer"> <span>Un parámetro describe una población</span></label><label><input type="radio" autocomplete="off" name="radio_ZZGYUEULYQ" value=""> <span>Un parámetro se calcula a partir de una muestra</span></label><label><input type="radio" autocomplete="off" name="radio_ZZGYUEULYQ" value=""> <span>Un estadístico siempre es desconocido</span></label>
+<div id="radio_URVDWEGORS" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_URVDWEGORS" value=""> <span>Un estadístico describe una población completa</span></label><label><input type="radio" autocomplete="off" name="radio_URVDWEGORS" value="answer"> <span>Un parámetro describe una población</span></label><label><input type="radio" autocomplete="off" name="radio_URVDWEGORS" value=""> <span>Un parámetro se calcula a partir de una muestra</span></label><label><input type="radio" autocomplete="off" name="radio_URVDWEGORS" value=""> <span>Un estadístico siempre es desconocido</span></label>
 </div>
 Seleccione la afirmación correcta sobre estadística descriptiva e inferencial
-<div id="radio_XSCCTCHSVW" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_XSCCTCHSVW" value=""> <span>La estadística descriptiva permite generalizar a la población</span></label><label><input type="radio" autocomplete="off" name="radio_XSCCTCHSVW" value="answer"> <span>La estadística inferencial permite hacer conclusiones sobre una población a partir de una muestra</span></label><label><input type="radio" autocomplete="off" name="radio_XSCCTCHSVW" value=""> <span>La estadística inferencial solo se usa con censos</span></label><label><input type="radio" autocomplete="off" name="radio_XSCCTCHSVW" value=""> <span>Ambas significan lo mismo</span></label>
+<div id="radio_IMGSCOROQK" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_IMGSCOROQK" value=""> <span>La estadística descriptiva permite generalizar a la población</span></label><label><input type="radio" autocomplete="off" name="radio_IMGSCOROQK" value="answer"> <span>La estadística inferencial permite hacer conclusiones sobre una población a partir de una muestra</span></label><label><input type="radio" autocomplete="off" name="radio_IMGSCOROQK" value=""> <span>La estadística inferencial solo se usa con censos</span></label><label><input type="radio" autocomplete="off" name="radio_IMGSCOROQK" value=""> <span>Ambas significan lo mismo</span></label>
 </div>
 </div>
 </div>
@@ -833,8 +836,8 @@ Seleccione la afirmación correcta sobre estadística descriptiva e inferencial
 <p><span class="theorem-title"><strong>Ejercicio 2.2</strong></span> <strong>Seleccione la secuencia correcta del proceso estadístico</strong></p>
 <div class="webex-check webex-box">
 ¿Cuál es el orden correcto de las etapas del proceso estadístico?
-<div id="radio_ZHYFLTHTTB" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_ZHYFLTHTTB" value=""> <span>Recolección → Análisis → Problema → Comunicación</span></label><label><input type="radio" autocomplete="off" name="radio_ZHYFLTHTTB" value="answer"> <span>Problema → Planificación → Recolección → Revisión → Análisis → Inferencia → Comunicación</span></label><label><input type="radio" autocomplete="off" name="radio_ZHYFLTHTTB" value=""> <span>Planificación → Comunicación → Recolección → Inferencia</span></label><label><input type="radio" autocomplete="off" name="radio_ZHYFLTHTTB" value=""> <span>Problema → Recolección → Publicación</span></label>
+<div id="radio_FDEZVFKTSP" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_FDEZVFKTSP" value=""> <span>Recolección → Análisis → Problema → Comunicación</span></label><label><input type="radio" autocomplete="off" name="radio_FDEZVFKTSP" value="answer"> <span>Problema → Planificación → Recolección → Revisión → Análisis → Inferencia → Comunicación</span></label><label><input type="radio" autocomplete="off" name="radio_FDEZVFKTSP" value=""> <span>Planificación → Comunicación → Recolección → Inferencia</span></label><label><input type="radio" autocomplete="off" name="radio_FDEZVFKTSP" value=""> <span>Problema → Recolección → Publicación</span></label>
 </div>
 </div>
 </div>
@@ -842,16 +845,16 @@ Seleccione la afirmación correcta sobre estadística descriptiva e inferencial
 <p><span class="theorem-title"><strong>Ejercicio 2.3</strong></span> <strong>Identifique el tipo de estudio</strong></p>
 <div class="webex-check webex-box">
 Un investigador compara el rendimiento de maíz usando tres dosis de fertilizante asignadas al azar. ¿Qué tipo de estudio es?
-<div id="radio_CCAVDFGFJQ" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_CCAVDFGFJQ" value=""> <span>Observacional</span></label><label><input type="radio" autocomplete="off" name="radio_CCAVDFGFJQ" value=""> <span>Retrospectivo</span></label><label><input type="radio" autocomplete="off" name="radio_CCAVDFGFJQ" value="answer"> <span>Experimental</span></label><label><input type="radio" autocomplete="off" name="radio_CCAVDFGFJQ" value=""> <span>Descriptivo</span></label>
+<div id="radio_EBUWCGVYHK" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_EBUWCGVYHK" value=""> <span>Observacional</span></label><label><input type="radio" autocomplete="off" name="radio_EBUWCGVYHK" value=""> <span>Retrospectivo</span></label><label><input type="radio" autocomplete="off" name="radio_EBUWCGVYHK" value="answer"> <span>Experimental</span></label><label><input type="radio" autocomplete="off" name="radio_EBUWCGVYHK" value=""> <span>Descriptivo</span></label>
 </div>
 Un análisis de datos históricos de precipitación de los últimos 30 años obtenidos de una base climática nacional es un estudio:
-<div id="radio_VHOCARCLIT" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_VHOCARCLIT" value=""> <span>Experimental</span></label><label><input type="radio" autocomplete="off" name="radio_VHOCARCLIT" value="answer"> <span>Retrospectivo</span></label><label><input type="radio" autocomplete="off" name="radio_VHOCARCLIT" value=""> <span>Intervencionista</span></label><label><input type="radio" autocomplete="off" name="radio_VHOCARCLIT" value=""> <span>De laboratorio</span></label>
+<div id="radio_DSLZRMSVSA" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_DSLZRMSVSA" value=""> <span>Experimental</span></label><label><input type="radio" autocomplete="off" name="radio_DSLZRMSVSA" value="answer"> <span>Retrospectivo</span></label><label><input type="radio" autocomplete="off" name="radio_DSLZRMSVSA" value=""> <span>Intervencionista</span></label><label><input type="radio" autocomplete="off" name="radio_DSLZRMSVSA" value=""> <span>De laboratorio</span></label>
 </div>
 Un investigador aplica una encuesta a productores de piña para conocer sus prácticas de manejo sin cambiar nada. ¿Qué tipo de estudio es?
-<div id="radio_KSUHOPJRCA" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_KSUHOPJRCA" value=""> <span>Experimental</span></label><label><input type="radio" autocomplete="off" name="radio_KSUHOPJRCA" value=""> <span>Retrospectivo</span></label><label><input type="radio" autocomplete="off" name="radio_KSUHOPJRCA" value="answer"> <span>Observacional descriptivo</span></label><label><input type="radio" autocomplete="off" name="radio_KSUHOPJRCA" value=""> <span>Longitudinal experimental</span></label>
+<div id="radio_BOYUWLSEQJ" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_BOYUWLSEQJ" value=""> <span>Experimental</span></label><label><input type="radio" autocomplete="off" name="radio_BOYUWLSEQJ" value=""> <span>Retrospectivo</span></label><label><input type="radio" autocomplete="off" name="radio_BOYUWLSEQJ" value="answer"> <span>Observacional descriptivo</span></label><label><input type="radio" autocomplete="off" name="radio_BOYUWLSEQJ" value=""> <span>Longitudinal experimental</span></label>
 </div>
 </div>
 </div>
@@ -859,12 +862,12 @@ Un investigador aplica una encuesta a productores de piña para conocer sus prá
 <p><span class="theorem-title"><strong>Ejercicio 2.4</strong></span> <strong>Unidad experimental vs unidad de observación</strong></p>
 <div class="webex-check webex-box">
 En un experimento de riego con 3 tratamientos aplicados a parcelas de 20 m², donde se miden 10 plantas por parcela, la unidad experimental es:
-<div id="radio_MZAGHODUYO" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_MZAGHODUYO" value=""> <span>Cada planta</span></label><label><input type="radio" autocomplete="off" name="radio_MZAGHODUYO" value="answer"> <span>Cada parcela de 20 m²</span></label><label><input type="radio" autocomplete="off" name="radio_MZAGHODUYO" value=""> <span>Cada tratamiento</span></label><label><input type="radio" autocomplete="off" name="radio_MZAGHODUYO" value=""> <span>El conjunto de 30 plantas</span></label>
+<div id="radio_QFGFQXZOYI" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_QFGFQXZOYI" value=""> <span>Cada planta</span></label><label><input type="radio" autocomplete="off" name="radio_QFGFQXZOYI" value="answer"> <span>Cada parcela de 20 m²</span></label><label><input type="radio" autocomplete="off" name="radio_QFGFQXZOYI" value=""> <span>Cada tratamiento</span></label><label><input type="radio" autocomplete="off" name="radio_QFGFQXZOYI" value=""> <span>El conjunto de 30 plantas</span></label>
 </div>
 Medir 10 plantas dentro de la misma parcela equivale a tener:
-<div id="radio_UMAESHPMCH" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_UMAESHPMCH" value=""> <span>10 repeticiones independientes</span></label><label><input type="radio" autocomplete="off" name="radio_UMAESHPMCH" value="answer"> <span>Subunidades o pseudorréplicas, no repeticiones independientes</span></label><label><input type="radio" autocomplete="off" name="radio_UMAESHPMCH" value=""> <span>10 bloques</span></label><label><input type="radio" autocomplete="off" name="radio_UMAESHPMCH" value=""> <span>10 tratamientos</span></label>
+<div id="radio_OXEDALIPCX" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_OXEDALIPCX" value=""> <span>10 repeticiones independientes</span></label><label><input type="radio" autocomplete="off" name="radio_OXEDALIPCX" value="answer"> <span>Subunidades o pseudorréplicas, no repeticiones independientes</span></label><label><input type="radio" autocomplete="off" name="radio_OXEDALIPCX" value=""> <span>10 bloques</span></label><label><input type="radio" autocomplete="off" name="radio_OXEDALIPCX" value=""> <span>10 tratamientos</span></label>
 </div>
 </div>
 </div>
@@ -985,48 +988,48 @@ Medir 10 plantas dentro de la misma parcela equivale a tener:
 <p><span class="theorem-title"><strong>Ejercicio 2.6</strong></span> <strong>Seleccione la respuesta correcta</strong></p>
 <div class="webex-check webex-box">
 ¿Cuál es el origen etimológico de la palabra ‘estadística’?
-<div id="radio_TCLYLVUCGU" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_TCLYLVUCGU" value=""> <span>Del griego 'statikos'</span></label><label><input type="radio" autocomplete="off" name="radio_TCLYLVUCGU" value=""> <span>Del latín 'statisticus'</span></label><label><input type="radio" autocomplete="off" name="radio_TCLYLVUCGU" value="answer"> <span>Del alemán 'statistik'</span></label>
+<div id="radio_RXGKTIUFDQ" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_RXGKTIUFDQ" value=""> <span>Del griego 'statikos'</span></label><label><input type="radio" autocomplete="off" name="radio_RXGKTIUFDQ" value=""> <span>Del latín 'statisticus'</span></label><label><input type="radio" autocomplete="off" name="radio_RXGKTIUFDQ" value="answer"> <span>Del alemán 'statistik'</span></label>
 </div>
 ¿Quién acuñó el término ‘statistik’?
-<div id="radio_IDPBBAVFNB" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_IDPBBAVFNB" value=""> <span>Karl Pearson</span></label><label><input type="radio" autocomplete="off" name="radio_IDPBBAVFNB" value=""> <span>Ronald Fisher</span></label><label><input type="radio" autocomplete="off" name="radio_IDPBBAVFNB" value="answer"> <span>Gottfried Achenwall</span></label>
+<div id="radio_YQKZUAEGSM" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_YQKZUAEGSM" value=""> <span>Karl Pearson</span></label><label><input type="radio" autocomplete="off" name="radio_YQKZUAEGSM" value=""> <span>Ronald Fisher</span></label><label><input type="radio" autocomplete="off" name="radio_YQKZUAEGSM" value="answer"> <span>Gottfried Achenwall</span></label>
 </div>
 ¿Qué estudia la estadística?
-<div id="radio_MCPTBVKVVO" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_MCPTBVKVVO" value=""> <span>La recolección de datos únicamente</span></label><label><input type="radio" autocomplete="off" name="radio_MCPTBVKVVO" value=""> <span>La organización y presentación de datos únicamente</span></label><label><input type="radio" autocomplete="off" name="radio_MCPTBVKVVO" value="answer"> <span>La recolección, clasificación, resumen, organización, presentación, análisis e interpretación de información numérica</span></label><label><input type="radio" autocomplete="off" name="radio_MCPTBVKVVO" value=""> <span>La interpretación de datos únicamente</span></label>
+<div id="radio_FUVLOICIUT" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_FUVLOICIUT" value=""> <span>La recolección de datos únicamente</span></label><label><input type="radio" autocomplete="off" name="radio_FUVLOICIUT" value=""> <span>La organización y presentación de datos únicamente</span></label><label><input type="radio" autocomplete="off" name="radio_FUVLOICIUT" value="answer"> <span>La recolección, clasificación, resumen, organización, presentación, análisis e interpretación de información numérica</span></label><label><input type="radio" autocomplete="off" name="radio_FUVLOICIUT" value=""> <span>La interpretación de datos únicamente</span></label>
 </div>
 ¿Cuál de las siguientes NO es una etapa del proceso estadístico?
-<div id="radio_PRHSNXWZTA" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_PRHSNXWZTA" value=""> <span>Identificación y delimitación del problema</span></label><label><input type="radio" autocomplete="off" name="radio_PRHSNXWZTA" value=""> <span>Planificación</span></label><label><input type="radio" autocomplete="off" name="radio_PRHSNXWZTA" value=""> <span>Recolección de datos</span></label><label><input type="radio" autocomplete="off" name="radio_PRHSNXWZTA" value="answer"> <span>Publicación de resultados</span></label>
+<div id="radio_IJZYSJFBAK" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_IJZYSJFBAK" value=""> <span>Identificación y delimitación del problema</span></label><label><input type="radio" autocomplete="off" name="radio_IJZYSJFBAK" value=""> <span>Planificación</span></label><label><input type="radio" autocomplete="off" name="radio_IJZYSJFBAK" value=""> <span>Recolección de datos</span></label><label><input type="radio" autocomplete="off" name="radio_IJZYSJFBAK" value="answer"> <span>Publicación de resultados</span></label>
 </div>
 ¿Qué implica la delimitación del problema en estadística?
-<div id="radio_BSMGSBSKEQ" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_BSMGSBSKEQ" value=""> <span>Definir los objetivos del estudio</span></label><label><input type="radio" autocomplete="off" name="radio_BSMGSBSKEQ" value="answer"> <span>Recortar el tema dentro de los límites de espacio, tiempo y área de estudio</span></label><label><input type="radio" autocomplete="off" name="radio_BSMGSBSKEQ" value=""> <span>Identificar las fuentes de datos</span></label><label><input type="radio" autocomplete="off" name="radio_BSMGSBSKEQ" value=""> <span>Analizar los datos recolectados</span></label>
+<div id="radio_XFGVYZDOCP" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_XFGVYZDOCP" value=""> <span>Definir los objetivos del estudio</span></label><label><input type="radio" autocomplete="off" name="radio_XFGVYZDOCP" value="answer"> <span>Recortar el tema dentro de los límites de espacio, tiempo y área de estudio</span></label><label><input type="radio" autocomplete="off" name="radio_XFGVYZDOCP" value=""> <span>Identificar las fuentes de datos</span></label><label><input type="radio" autocomplete="off" name="radio_XFGVYZDOCP" value=""> <span>Analizar los datos recolectados</span></label>
 </div>
 ¿Qué se debe hacer después de recolectar los datos en el proceso estadístico?
-<div id="radio_RBXCUBUGYO" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_RBXCUBUGYO" value=""> <span>Publicar los datos inmediatamente</span></label><label><input type="radio" autocomplete="off" name="radio_RBXCUBUGYO" value="answer"> <span>Revisar los datos para verificar inconsistencias o problemas potenciales</span></label><label><input type="radio" autocomplete="off" name="radio_RBXCUBUGYO" value=""> <span>Analizar los datos sin revisión previa</span></label><label><input type="radio" autocomplete="off" name="radio_RBXCUBUGYO" value=""> <span>Almacenar los datos sin analizarlos</span></label>
+<div id="radio_PWRLOYCGSH" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_PWRLOYCGSH" value=""> <span>Publicar los datos inmediatamente</span></label><label><input type="radio" autocomplete="off" name="radio_PWRLOYCGSH" value="answer"> <span>Revisar los datos para verificar inconsistencias o problemas potenciales</span></label><label><input type="radio" autocomplete="off" name="radio_PWRLOYCGSH" value=""> <span>Analizar los datos sin revisión previa</span></label><label><input type="radio" autocomplete="off" name="radio_PWRLOYCGSH" value=""> <span>Almacenar los datos sin analizarlos</span></label>
 </div>
 ¿Qué es una variable en estadística?
-<div id="radio_FWCZLYIHCV" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_FWCZLYIHCV" value=""> <span>Un conjunto de datos sin relación</span></label><label><input type="radio" autocomplete="off" name="radio_FWCZLYIHCV" value="answer"> <span>Una característica de los elementos u objetos que se estudian</span></label><label><input type="radio" autocomplete="off" name="radio_FWCZLYIHCV" value=""> <span>Un valor constante en un estudio</span></label><label><input type="radio" autocomplete="off" name="radio_FWCZLYIHCV" value=""> <span>Un método de recolección de datos</span></label>
+<div id="radio_ZSTTZZOSVS" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_ZSTTZZOSVS" value=""> <span>Un conjunto de datos sin relación</span></label><label><input type="radio" autocomplete="off" name="radio_ZSTTZZOSVS" value="answer"> <span>Una característica de los elementos u objetos que se estudian</span></label><label><input type="radio" autocomplete="off" name="radio_ZSTTZZOSVS" value=""> <span>Un valor constante en un estudio</span></label><label><input type="radio" autocomplete="off" name="radio_ZSTTZZOSVS" value=""> <span>Un método de recolección de datos</span></label>
 </div>
 ¿Qué tipo de datos representan etiquetas o nominaciones que identifican atributos?
-<div id="radio_FETFKRQNGY" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_FETFKRQNGY" value=""> <span>Datos cuantitativos</span></label><label><input type="radio" autocomplete="off" name="radio_FETFKRQNGY" value="answer"> <span>Datos cualitativos</span></label><label><input type="radio" autocomplete="off" name="radio_FETFKRQNGY" value=""> <span>Datos continuos</span></label><label><input type="radio" autocomplete="off" name="radio_FETFKRQNGY" value=""> <span>Datos discretos</span></label>
+<div id="radio_UDQDIKWHNL" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_UDQDIKWHNL" value=""> <span>Datos cuantitativos</span></label><label><input type="radio" autocomplete="off" name="radio_UDQDIKWHNL" value="answer"> <span>Datos cualitativos</span></label><label><input type="radio" autocomplete="off" name="radio_UDQDIKWHNL" value=""> <span>Datos continuos</span></label><label><input type="radio" autocomplete="off" name="radio_UDQDIKWHNL" value=""> <span>Datos discretos</span></label>
 </div>
 ¿Qué tipo de datos son aquellos que pueden ser contados y no admiten valores intermedios?
-<div id="radio_AAGGXVLPJS" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_AAGGXVLPJS" value=""> <span>Datos cualitativos</span></label><label><input type="radio" autocomplete="off" name="radio_AAGGXVLPJS" value=""> <span>Datos continuos</span></label><label><input type="radio" autocomplete="off" name="radio_AAGGXVLPJS" value="answer"> <span>Datos discretos</span></label><label><input type="radio" autocomplete="off" name="radio_AAGGXVLPJS" value=""> <span>Datos nominales</span></label>
+<div id="radio_QBCELQHIDU" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_QBCELQHIDU" value=""> <span>Datos cualitativos</span></label><label><input type="radio" autocomplete="off" name="radio_QBCELQHIDU" value=""> <span>Datos continuos</span></label><label><input type="radio" autocomplete="off" name="radio_QBCELQHIDU" value="answer"> <span>Datos discretos</span></label><label><input type="radio" autocomplete="off" name="radio_QBCELQHIDU" value=""> <span>Datos nominales</span></label>
 </div>
 ¿Qué tipo de variable es el ‘número de hijos en una familia’?
-<div id="radio_WUECGWJHTQ" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_WUECGWJHTQ" value=""> <span>Variable cualitativa</span></label><label><input type="radio" autocomplete="off" name="radio_WUECGWJHTQ" value=""> <span>Variable cuantitativa continua</span></label><label><input type="radio" autocomplete="off" name="radio_WUECGWJHTQ" value="answer"> <span>Variable cuantitativa discreta</span></label><label><input type="radio" autocomplete="off" name="radio_WUECGWJHTQ" value=""> <span>Variable ordinal</span></label>
+<div id="radio_OWXISELXEK" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_OWXISELXEK" value=""> <span>Variable cualitativa</span></label><label><input type="radio" autocomplete="off" name="radio_OWXISELXEK" value=""> <span>Variable cuantitativa continua</span></label><label><input type="radio" autocomplete="off" name="radio_OWXISELXEK" value="answer"> <span>Variable cuantitativa discreta</span></label><label><input type="radio" autocomplete="off" name="radio_OWXISELXEK" value=""> <span>Variable ordinal</span></label>
 </div>
 En un ensayo con 4 tratamientos de riego aplicados a parcelas de 15 m², y 8 plantas medidas por parcela, ¿cuántas repeticiones reales tiene cada tratamiento si hay 3 parcelas por tratamiento?
-<div id="radio_JBCDUPTVER" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_JBCDUPTVER" value=""> <span>24 (8 plantas × 3 parcelas)</span></label><label><input type="radio" autocomplete="off" name="radio_JBCDUPTVER" value="answer"> <span>3 (una por parcela)</span></label><label><input type="radio" autocomplete="off" name="radio_JBCDUPTVER" value=""> <span>1 (todo el experimento)</span></label><label><input type="radio" autocomplete="off" name="radio_JBCDUPTVER" value=""> <span>8 (las plantas de una parcela)</span></label>
+<div id="radio_UPKHKPZIPW" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_UPKHKPZIPW" value=""> <span>24 (8 plantas × 3 parcelas)</span></label><label><input type="radio" autocomplete="off" name="radio_UPKHKPZIPW" value="answer"> <span>3 (una por parcela)</span></label><label><input type="radio" autocomplete="off" name="radio_UPKHKPZIPW" value=""> <span>1 (todo el experimento)</span></label><label><input type="radio" autocomplete="off" name="radio_UPKHKPZIPW" value=""> <span>8 (las plantas de una parcela)</span></label>
 </div>
 </div>
 </div>
