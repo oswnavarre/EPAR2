@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>7&nbsp; Correlación y Regresión – Análisis de Datos en Agricultura con R y RStudio</title>
+<title>8&nbsp; Correlación y Regresión – Análisis de Datos en Agricultura con R y RStudio</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -157,7 +157,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-regresion.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-regresion.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -220,26 +220,32 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./quarto-informes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Informes y presentaciones con Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./05-icph.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estadística Inferencial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estadística Inferencial</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-regresion.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-DOE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-medidas-repetidas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -248,6 +254,23 @@ window.Quarto = {
  <span class="menu-text">Referencias</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apéndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./diapositivas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Diapositivas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -258,52 +281,52 @@ window.Quarto = {
     <h2 id="toc-title">Indice de contenidos</h2>
    
   <ul>
-  <li><a href="#objetivos-del-capítulo" id="toc-objetivos-del-capítulo" class="nav-link active" data-scroll-target="#objetivos-del-capítulo"><span class="header-section-number">7.1</span> Objetivos del capítulo</a></li>
-  <li><a href="#datos-del-capítulo" id="toc-datos-del-capítulo" class="nav-link" data-scroll-target="#datos-del-capítulo"><span class="header-section-number">7.2</span> Datos del capítulo</a></li>
-  <li><a href="#sec-dispersion" id="toc-sec-dispersion" class="nav-link" data-scroll-target="#sec-dispersion"><span class="header-section-number">7.3</span> Gráficos de dispersión</a>
+  <li><a href="#objetivos-del-capítulo" id="toc-objetivos-del-capítulo" class="nav-link active" data-scroll-target="#objetivos-del-capítulo"><span class="header-section-number">8.1</span> Objetivos del capítulo</a></li>
+  <li><a href="#datos-del-capítulo" id="toc-datos-del-capítulo" class="nav-link" data-scroll-target="#datos-del-capítulo"><span class="header-section-number">8.2</span> Datos del capítulo</a></li>
+  <li><a href="#sec-dispersion" id="toc-sec-dispersion" class="nav-link" data-scroll-target="#sec-dispersion"><span class="header-section-number">8.3</span> Gráficos de dispersión</a>
   <ul>
-  <li><a href="#cómo-saber-si-dos-variables-están-relacionadas" id="toc-cómo-saber-si-dos-variables-están-relacionadas" class="nav-link" data-scroll-target="#cómo-saber-si-dos-variables-están-relacionadas"><span class="header-section-number">7.3.1</span> ¿Cómo saber si dos variables están relacionadas?</a></li>
-  <li><a href="#dirección-de-la-relación" id="toc-dirección-de-la-relación" class="nav-link" data-scroll-target="#dirección-de-la-relación"><span class="header-section-number">7.3.2</span> Dirección de la relación</a></li>
-  <li><a href="#forma-y-fuerza-de-la-relación" id="toc-forma-y-fuerza-de-la-relación" class="nav-link" data-scroll-target="#forma-y-fuerza-de-la-relación"><span class="header-section-number">7.3.3</span> Forma y fuerza de la relación</a></li>
+  <li><a href="#cómo-saber-si-dos-variables-están-relacionadas" id="toc-cómo-saber-si-dos-variables-están-relacionadas" class="nav-link" data-scroll-target="#cómo-saber-si-dos-variables-están-relacionadas"><span class="header-section-number">8.3.1</span> ¿Cómo saber si dos variables están relacionadas?</a></li>
+  <li><a href="#dirección-de-la-relación" id="toc-dirección-de-la-relación" class="nav-link" data-scroll-target="#dirección-de-la-relación"><span class="header-section-number">8.3.2</span> Dirección de la relación</a></li>
+  <li><a href="#forma-y-fuerza-de-la-relación" id="toc-forma-y-fuerza-de-la-relación" class="nav-link" data-scroll-target="#forma-y-fuerza-de-la-relación"><span class="header-section-number">8.3.3</span> Forma y fuerza de la relación</a></li>
   </ul></li>
-  <li><a href="#sec-correl" id="toc-sec-correl" class="nav-link" data-scroll-target="#sec-correl"><span class="header-section-number">7.4</span> Análisis de correlación</a>
+  <li><a href="#sec-correl" id="toc-sec-correl" class="nav-link" data-scroll-target="#sec-correl"><span class="header-section-number">8.4</span> Análisis de correlación</a>
   <ul>
-  <li><a href="#covarianza" id="toc-covarianza" class="nav-link" data-scroll-target="#covarianza"><span class="header-section-number">7.4.1</span> Covarianza</a></li>
-  <li><a href="#coeficiente-de-correlación-de-pearson" id="toc-coeficiente-de-correlación-de-pearson" class="nav-link" data-scroll-target="#coeficiente-de-correlación-de-pearson"><span class="header-section-number">7.4.2</span> Coeficiente de correlación de Pearson</a></li>
-  <li><a href="#escala-de-interpretación" id="toc-escala-de-interpretación" class="nav-link" data-scroll-target="#escala-de-interpretación"><span class="header-section-number">7.4.3</span> Escala de interpretación</a></li>
-  <li><a href="#sec-quiz-correlacion" id="toc-sec-quiz-correlacion" class="nav-link" data-scroll-target="#sec-quiz-correlacion"><span class="header-section-number">7.4.4</span> Adivina la correlación</a></li>
-  <li><a href="#correlación-en-r" id="toc-correlación-en-r" class="nav-link" data-scroll-target="#correlación-en-r"><span class="header-section-number">7.4.5</span> Correlación en R</a></li>
-  <li><a href="#matriz-de-correlaciones" id="toc-matriz-de-correlaciones" class="nav-link" data-scroll-target="#matriz-de-correlaciones"><span class="header-section-number">7.4.6</span> Matriz de correlaciones</a></li>
+  <li><a href="#covarianza" id="toc-covarianza" class="nav-link" data-scroll-target="#covarianza"><span class="header-section-number">8.4.1</span> Covarianza</a></li>
+  <li><a href="#coeficiente-de-correlación-de-pearson" id="toc-coeficiente-de-correlación-de-pearson" class="nav-link" data-scroll-target="#coeficiente-de-correlación-de-pearson"><span class="header-section-number">8.4.2</span> Coeficiente de correlación de Pearson</a></li>
+  <li><a href="#escala-de-interpretación" id="toc-escala-de-interpretación" class="nav-link" data-scroll-target="#escala-de-interpretación"><span class="header-section-number">8.4.3</span> Escala de interpretación</a></li>
+  <li><a href="#sec-quiz-correlacion" id="toc-sec-quiz-correlacion" class="nav-link" data-scroll-target="#sec-quiz-correlacion"><span class="header-section-number">8.4.4</span> Adivina la correlación</a></li>
+  <li><a href="#correlación-en-r" id="toc-correlación-en-r" class="nav-link" data-scroll-target="#correlación-en-r"><span class="header-section-number">8.4.5</span> Correlación en R</a></li>
+  <li><a href="#matriz-de-correlaciones" id="toc-matriz-de-correlaciones" class="nav-link" data-scroll-target="#matriz-de-correlaciones"><span class="header-section-number">8.4.6</span> Matriz de correlaciones</a></li>
   </ul></li>
-  <li><a href="#sec-regresion" id="toc-sec-regresion" class="nav-link" data-scroll-target="#sec-regresion"><span class="header-section-number">7.5</span> Regresión</a>
+  <li><a href="#sec-regresion" id="toc-sec-regresion" class="nav-link" data-scroll-target="#sec-regresion"><span class="header-section-number">8.5</span> Regresión</a>
   <ul>
-  <li><a href="#sec-regsimple" id="toc-sec-regsimple" class="nav-link" data-scroll-target="#sec-regsimple"><span class="header-section-number">7.5.1</span> Regresión lineal simple</a>
+  <li><a href="#sec-regsimple" id="toc-sec-regsimple" class="nav-link" data-scroll-target="#sec-regsimple"><span class="header-section-number">8.5.1</span> Regresión lineal simple</a>
   <ul class="collapse">
-  <li><a href="#el-modelo" id="toc-el-modelo" class="nav-link" data-scroll-target="#el-modelo"><span class="header-section-number">7.5.1.1</span> El modelo</a></li>
-  <li><a href="#mínimos-cuadrados-ordinarios-mco" id="toc-mínimos-cuadrados-ordinarios-mco" class="nav-link" data-scroll-target="#mínimos-cuadrados-ordinarios-mco"><span class="header-section-number">7.5.1.2</span> Mínimos Cuadrados Ordinarios (MCO)</a></li>
-  <li><a href="#ajuste-del-modelo-en-r" id="toc-ajuste-del-modelo-en-r" class="nav-link" data-scroll-target="#ajuste-del-modelo-en-r"><span class="header-section-number">7.5.1.3</span> Ajuste del modelo en R</a></li>
-  <li><a href="#interpretación-de-los-coeficientes" id="toc-interpretación-de-los-coeficientes" class="nav-link" data-scroll-target="#interpretación-de-los-coeficientes"><span class="header-section-number">7.5.1.4</span> Interpretación de los coeficientes</a></li>
-  <li><a href="#intervalos-para-la-respuesta-media-y-para-una-observación-nueva" id="toc-intervalos-para-la-respuesta-media-y-para-una-observación-nueva" class="nav-link" data-scroll-target="#intervalos-para-la-respuesta-media-y-para-una-observación-nueva"><span class="header-section-number">7.5.1.5</span> Intervalos para la respuesta media y para una observación nueva</a></li>
-  <li><a href="#bondad-de-ajuste-r2" id="toc-bondad-de-ajuste-r2" class="nav-link" data-scroll-target="#bondad-de-ajuste-r2"><span class="header-section-number">7.5.1.6</span> Bondad de ajuste: <span class="math inline">\(R^2\)</span></a></li>
-  <li><a href="#pruebas-de-hipótesis-sobre-los-coeficientes" id="toc-pruebas-de-hipótesis-sobre-los-coeficientes" class="nav-link" data-scroll-target="#pruebas-de-hipótesis-sobre-los-coeficientes"><span class="header-section-number">7.5.1.7</span> Pruebas de hipótesis sobre los coeficientes</a></li>
-  <li><a href="#diagnósticos-del-modelo" id="toc-diagnósticos-del-modelo" class="nav-link" data-scroll-target="#diagnósticos-del-modelo"><span class="header-section-number">7.5.1.8</span> Diagnósticos del modelo</a></li>
+  <li><a href="#el-modelo" id="toc-el-modelo" class="nav-link" data-scroll-target="#el-modelo"><span class="header-section-number">8.5.1.1</span> El modelo</a></li>
+  <li><a href="#mínimos-cuadrados-ordinarios-mco" id="toc-mínimos-cuadrados-ordinarios-mco" class="nav-link" data-scroll-target="#mínimos-cuadrados-ordinarios-mco"><span class="header-section-number">8.5.1.2</span> Mínimos Cuadrados Ordinarios (MCO)</a></li>
+  <li><a href="#ajuste-del-modelo-en-r" id="toc-ajuste-del-modelo-en-r" class="nav-link" data-scroll-target="#ajuste-del-modelo-en-r"><span class="header-section-number">8.5.1.3</span> Ajuste del modelo en R</a></li>
+  <li><a href="#interpretación-de-los-coeficientes" id="toc-interpretación-de-los-coeficientes" class="nav-link" data-scroll-target="#interpretación-de-los-coeficientes"><span class="header-section-number">8.5.1.4</span> Interpretación de los coeficientes</a></li>
+  <li><a href="#intervalos-para-la-respuesta-media-y-para-una-observación-nueva" id="toc-intervalos-para-la-respuesta-media-y-para-una-observación-nueva" class="nav-link" data-scroll-target="#intervalos-para-la-respuesta-media-y-para-una-observación-nueva"><span class="header-section-number">8.5.1.5</span> Intervalos para la respuesta media y para una observación nueva</a></li>
+  <li><a href="#bondad-de-ajuste-r2" id="toc-bondad-de-ajuste-r2" class="nav-link" data-scroll-target="#bondad-de-ajuste-r2"><span class="header-section-number">8.5.1.6</span> Bondad de ajuste: <span class="math inline">\(R^2\)</span></a></li>
+  <li><a href="#pruebas-de-hipótesis-sobre-los-coeficientes" id="toc-pruebas-de-hipótesis-sobre-los-coeficientes" class="nav-link" data-scroll-target="#pruebas-de-hipótesis-sobre-los-coeficientes"><span class="header-section-number">8.5.1.7</span> Pruebas de hipótesis sobre los coeficientes</a></li>
+  <li><a href="#diagnósticos-del-modelo" id="toc-diagnósticos-del-modelo" class="nav-link" data-scroll-target="#diagnósticos-del-modelo"><span class="header-section-number">8.5.1.8</span> Diagnósticos del modelo</a></li>
   </ul></li>
-  <li><a href="#sec-regmultiple" id="toc-sec-regmultiple" class="nav-link" data-scroll-target="#sec-regmultiple"><span class="header-section-number">7.5.2</span> Regresión lineal múltiple</a>
+  <li><a href="#sec-regmultiple" id="toc-sec-regmultiple" class="nav-link" data-scroll-target="#sec-regmultiple"><span class="header-section-number">8.5.2</span> Regresión lineal múltiple</a>
   <ul class="collapse">
-  <li><a href="#ajuste-en-r" id="toc-ajuste-en-r" class="nav-link" data-scroll-target="#ajuste-en-r"><span class="header-section-number">7.5.2.1</span> Ajuste en R</a></li>
-  <li><a href="#r2-ajustado" id="toc-r2-ajustado" class="nav-link" data-scroll-target="#r2-ajustado"><span class="header-section-number">7.5.2.2</span> <span class="math inline">\(R^2\)</span> ajustado</a></li>
-  <li><a href="#interpretación-en-regresión-múltiple" id="toc-interpretación-en-regresión-múltiple" class="nav-link" data-scroll-target="#interpretación-en-regresión-múltiple"><span class="header-section-number">7.5.2.3</span> Interpretación en regresión múltiple</a></li>
+  <li><a href="#ajuste-en-r" id="toc-ajuste-en-r" class="nav-link" data-scroll-target="#ajuste-en-r"><span class="header-section-number">8.5.2.1</span> Ajuste en R</a></li>
+  <li><a href="#r2-ajustado" id="toc-r2-ajustado" class="nav-link" data-scroll-target="#r2-ajustado"><span class="header-section-number">8.5.2.2</span> <span class="math inline">\(R^2\)</span> ajustado</a></li>
+  <li><a href="#interpretación-en-regresión-múltiple" id="toc-interpretación-en-regresión-múltiple" class="nav-link" data-scroll-target="#interpretación-en-regresión-múltiple"><span class="header-section-number">8.5.2.3</span> Interpretación en regresión múltiple</a></li>
   </ul></li>
-  <li><a href="#sec-reglogistica" id="toc-sec-reglogistica" class="nav-link" data-scroll-target="#sec-reglogistica"><span class="header-section-number">7.5.3</span> Regresión logística</a>
+  <li><a href="#sec-reglogistica" id="toc-sec-reglogistica" class="nav-link" data-scroll-target="#sec-reglogistica"><span class="header-section-number">8.5.3</span> Regresión logística</a>
   <ul class="collapse">
-  <li><a href="#el-problema-con-la-regresión-lineal" id="toc-el-problema-con-la-regresión-lineal" class="nav-link" data-scroll-target="#el-problema-con-la-regresión-lineal"><span class="header-section-number">7.5.3.1</span> El problema con la regresión lineal</a></li>
-  <li><a href="#el-modelo-logístico" id="toc-el-modelo-logístico" class="nav-link" data-scroll-target="#el-modelo-logístico"><span class="header-section-number">7.5.3.2</span> El modelo logístico</a></li>
-  <li><a href="#ajuste-en-r-con-glm" id="toc-ajuste-en-r-con-glm" class="nav-link" data-scroll-target="#ajuste-en-r-con-glm"><span class="header-section-number">7.5.3.3</span> Ajuste en R con <code>glm()</code></a></li>
-  <li><a href="#interpretación-odds-ratio" id="toc-interpretación-odds-ratio" class="nav-link" data-scroll-target="#interpretación-odds-ratio"><span class="header-section-number">7.5.3.4</span> Interpretación: odds ratio</a></li>
-  <li><a href="#visualización-de-la-curva-logística" id="toc-visualización-de-la-curva-logística" class="nav-link" data-scroll-target="#visualización-de-la-curva-logística"><span class="header-section-number">7.5.3.5</span> Visualización de la curva logística</a></li>
+  <li><a href="#el-problema-con-la-regresión-lineal" id="toc-el-problema-con-la-regresión-lineal" class="nav-link" data-scroll-target="#el-problema-con-la-regresión-lineal"><span class="header-section-number">8.5.3.1</span> El problema con la regresión lineal</a></li>
+  <li><a href="#el-modelo-logístico" id="toc-el-modelo-logístico" class="nav-link" data-scroll-target="#el-modelo-logístico"><span class="header-section-number">8.5.3.2</span> El modelo logístico</a></li>
+  <li><a href="#ajuste-en-r-con-glm" id="toc-ajuste-en-r-con-glm" class="nav-link" data-scroll-target="#ajuste-en-r-con-glm"><span class="header-section-number">8.5.3.3</span> Ajuste en R con <code>glm()</code></a></li>
+  <li><a href="#interpretación-odds-ratio" id="toc-interpretación-odds-ratio" class="nav-link" data-scroll-target="#interpretación-odds-ratio"><span class="header-section-number">8.5.3.4</span> Interpretación: odds ratio</a></li>
+  <li><a href="#visualización-de-la-curva-logística" id="toc-visualización-de-la-curva-logística" class="nav-link" data-scroll-target="#visualización-de-la-curva-logística"><span class="header-section-number">8.5.3.5</span> Visualización de la curva logística</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#resumen-de-funciones-r-del-capítulo" id="toc-resumen-de-funciones-r-del-capítulo" class="nav-link" data-scroll-target="#resumen-de-funciones-r-del-capítulo"><span class="header-section-number">7.6</span> Resumen de funciones R del capítulo</a></li>
+  <li><a href="#resumen-de-funciones-r-del-capítulo" id="toc-resumen-de-funciones-r-del-capítulo" class="nav-link" data-scroll-target="#resumen-de-funciones-r-del-capítulo"><span class="header-section-number">8.6</span> Resumen de funciones R del capítulo</a></li>
   <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a></li>
   </ul>
 </nav>
@@ -313,7 +336,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-correg" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></span></h1>
+<h1 class="title"><span id="sec-correg" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></span></h1>
 </div>
 
 
@@ -330,8 +353,8 @@ window.Quarto = {
 </header>
 
 
-<section id="objetivos-del-capítulo" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="objetivos-del-capítulo"><span class="header-section-number">7.1</span> Objetivos del capítulo</h2>
+<section id="objetivos-del-capítulo" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="objetivos-del-capítulo"><span class="header-section-number">8.1</span> Objetivos del capítulo</h2>
 <p>Al finalizar este capítulo, el lector será capaz de:</p>
 <ul>
 <li>Construir e interpretar <strong>diagramas de dispersión</strong> identificando dirección, forma y fuerza de la relación entre dos variables cuantitativas</li>
@@ -344,8 +367,8 @@ window.Quarto = {
 </ul>
 <hr>
 </section>
-<section id="datos-del-capítulo" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="datos-del-capítulo"><span class="header-section-number">7.2</span> Datos del capítulo</h2>
+<section id="datos-del-capítulo" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="datos-del-capítulo"><span class="header-section-number">8.2</span> Datos del capítulo</h2>
 <p>A lo largo de este capítulo usaremos datos simulados representativos de experimentos agrícolas típicos en Costa Rica. El conjunto principal contiene observaciones de parcelas de cacao donde se registró la dosis de nitrógeno aplicada (kg N/ha) y el rendimiento obtenido (kg/ha).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
@@ -395,10 +418,10 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBDYXJnYSBlbCBjb25qdW50
 </div>
 <hr>
 </section>
-<section id="sec-dispersion" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="sec-dispersion"><span class="header-section-number">7.3</span> Gráficos de dispersión</h2>
-<section id="cómo-saber-si-dos-variables-están-relacionadas" class="level3" data-number="7.3.1">
-<h3 data-number="7.3.1" class="anchored" data-anchor-id="cómo-saber-si-dos-variables-están-relacionadas"><span class="header-section-number">7.3.1</span> ¿Cómo saber si dos variables están relacionadas?</h3>
+<section id="sec-dispersion" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-dispersion"><span class="header-section-number">8.3</span> Gráficos de dispersión</h2>
+<section id="cómo-saber-si-dos-variables-están-relacionadas" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="cómo-saber-si-dos-variables-están-relacionadas"><span class="header-section-number">8.3.1</span> ¿Cómo saber si dos variables están relacionadas?</h3>
 <p>A veces queremos responder preguntas como: ¿a mayor fertilización, mayor rendimiento? ¿a mayor humedad relativa, mayor presencia de enfermedades? Para estudiar la relación entre dos variables cuantitativas, el primer paso es siempre <strong>mirar los datos</strong> mediante un <strong>diagrama de dispersión</strong>.</p>
 <p>En un diagrama de dispersión cada punto representa una unidad de observación (por ejemplo, una parcela). Nos permite detectar rápidamente tres características de la relación:</p>
 <ul>
@@ -407,8 +430,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBDYXJnYSBlbCBjb25qdW50
 <li><strong>Fuerza</strong>: ¿qué tan cerca están los puntos de una recta?</li>
 </ul>
 </section>
-<section id="dirección-de-la-relación" class="level3" data-number="7.3.2">
-<h3 data-number="7.3.2" class="anchored" data-anchor-id="dirección-de-la-relación"><span class="header-section-number">7.3.2</span> Dirección de la relación</h3>
+<section id="dirección-de-la-relación" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="dirección-de-la-relación"><span class="header-section-number">8.3.2</span> Dirección de la relación</h3>
 <p>La dirección indica el sentido de la asociación entre las variables:</p>
 <ul>
 <li><strong>Positiva</strong>: cuando al aumentar <span class="math inline">\(X\)</span>, tiende a aumentar <span class="math inline">\(Y\)</span>.</li>
@@ -423,7 +446,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBDYXJnYSBlbCBjb25qdW50
 <img src="06-regresion_files/figure-html/fig-dispersion-dir-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dispersion-dir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.1: Ejemplos de dirección en diagramas de dispersión
+Figura&nbsp;8.1: Ejemplos de dirección en diagramas de dispersión
 </figcaption>
 </figure>
 </div>
@@ -440,8 +463,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBDb25zdHJ1eWUgZWwgZGlh
 </div>
 </div>
 </section>
-<section id="forma-y-fuerza-de-la-relación" class="level3" data-number="7.3.3">
-<h3 data-number="7.3.3" class="anchored" data-anchor-id="forma-y-fuerza-de-la-relación"><span class="header-section-number">7.3.3</span> Forma y fuerza de la relación</h3>
+<section id="forma-y-fuerza-de-la-relación" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="forma-y-fuerza-de-la-relación"><span class="header-section-number">8.3.3</span> Forma y fuerza de la relación</h3>
 <p>La <strong>forma</strong> indica si la relación sigue una recta (lineal) o una curva (no lineal). La <strong>fuerza</strong> indica qué tan cerca están los puntos de esa recta: una relación fuerte tiene puntos muy agrupados alrededor de la línea, mientras que una relación débil los tiene muy dispersos.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -451,7 +474,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBDb25zdHJ1eWUgZWwgZGlh
 <img src="06-regresion_files/figure-html/fig-fuerza-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fuerza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.2: Fuerza de la relación lineal: débil, moderada y fuerte
+Figura&nbsp;8.2: Fuerza de la relación lineal: débil, moderada y fuerte
 </figcaption>
 </figure>
 </div>
@@ -473,10 +496,10 @@ Tip
 <hr>
 </section>
 </section>
-<section id="sec-correl" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="sec-correl"><span class="header-section-number">7.4</span> Análisis de correlación</h2>
-<section id="covarianza" class="level3" data-number="7.4.1">
-<h3 data-number="7.4.1" class="anchored" data-anchor-id="covarianza"><span class="header-section-number">7.4.1</span> Covarianza</h3>
+<section id="sec-correl" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-correl"><span class="header-section-number">8.4</span> Análisis de correlación</h2>
+<section id="covarianza" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="covarianza"><span class="header-section-number">8.4.1</span> Covarianza</h3>
 <p>Para cuantificar la relación lineal entre dos variables, necesitamos entender primero la <strong>covarianza</strong>. La idea central es que si dos variables tienden a estar por encima (o por debajo) de sus medias al mismo tiempo, su producto <span class="math inline">\((x_i - \bar{x})(y_i - \bar{y})\)</span> será positivo, lo que indica una relación positiva.</p>
 <p>El punto <span class="math inline">\((\bar{x}, \bar{y})\)</span> se denomina <strong>centroide</strong> y divide el diagrama de dispersión en cuatro cuadrantes. Los puntos en los cuadrantes I y III aportan productos positivos; los de los cuadrantes II y IV, productos negativos.</p>
 <div class="cell" data-layout-align="center">
@@ -487,7 +510,7 @@ Tip
 <img src="06-regresion_files/figure-html/fig-centroide-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-centroide-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.3: Centroide y cuadrantes en el diagrama de dispersión de fertilización vs rendimiento
+Figura&nbsp;8.3: Centroide y cuadrantes en el diagrama de dispersión de fertilización vs rendimiento
 </figcaption>
 </figure>
 </div>
@@ -511,8 +534,8 @@ Importante
 </div>
 </div>
 </section>
-<section id="coeficiente-de-correlación-de-pearson" class="level3" data-number="7.4.2">
-<h3 data-number="7.4.2" class="anchored" data-anchor-id="coeficiente-de-correlación-de-pearson"><span class="header-section-number">7.4.2</span> Coeficiente de correlación de Pearson</h3>
+<section id="coeficiente-de-correlación-de-pearson" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="coeficiente-de-correlación-de-pearson"><span class="header-section-number">8.4.2</span> Coeficiente de correlación de Pearson</h3>
 <p>El <strong>coeficiente de correlación de Pearson</strong> <span class="math inline">\(r\)</span> resuelve la limitación de la covarianza al dividirla entre el producto de las desviaciones estándar:</p>
 <p><span class="math display">\[r = \dfrac{S_{xy}}{S_x \cdot S_y} = \dfrac{\dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n}(x_i-\bar{x})^2 \cdot \dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n}(y_i-\bar{y})^2}}\]</span></p>
 <p>El coeficiente <span class="math inline">\(r\)</span> toma valores entre <span class="math inline">\(-1\)</span> y <span class="math inline">\(1\)</span>:</p>
@@ -522,8 +545,8 @@ Importante
 <li><span class="math inline">\(r \approx 0\)</span>: no hay relación lineal clara</li>
 </ul>
 </section>
-<section id="escala-de-interpretación" class="level3" data-number="7.4.3">
-<h3 data-number="7.4.3" class="anchored" data-anchor-id="escala-de-interpretación"><span class="header-section-number">7.4.3</span> Escala de interpretación</h3>
+<section id="escala-de-interpretación" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="escala-de-interpretación"><span class="header-section-number">8.4.3</span> Escala de interpretación</h3>
 <p>Una guía práctica para interpretar la magnitud de <span class="math inline">\(r\)</span> es:</p>
 <table class="caption-top table">
 <thead>
@@ -556,8 +579,8 @@ Importante
 </tbody>
 </table>
 </section>
-<section id="sec-quiz-correlacion" class="level3" data-number="7.4.4">
-<h3 data-number="7.4.4" class="anchored" data-anchor-id="sec-quiz-correlacion"><span class="header-section-number">7.4.4</span> Adivina la correlación</h3>
+<section id="sec-quiz-correlacion" class="level3" data-number="8.4.4">
+<h3 data-number="8.4.4" class="anchored" data-anchor-id="sec-quiz-correlacion"><span class="header-section-number">8.4.4</span> Adivina la correlación</h3>
 <p>Desarrolla tu <strong>intuición estadística</strong> sobre el coeficiente de correlación de Pearson <span class="math inline">\(r\)</span>. Cada vez que pulses <strong>🎲 Nueva nube</strong>, aparecerá una nube de puntos con una correlación oculta. Mueve el control para estimar <span class="math inline">\(r\)</span> y pulsa <strong>✅ Verificar</strong> cuando estés listo. El historial solo se actualiza al verificar.</p>
 <div id="corr-quiz" style="font-family: system-ui, sans-serif; max-width: 560px;">
 
@@ -836,8 +859,8 @@ Importante
 })();
 </script>
 </section>
-<section id="correlación-en-r" class="level3" data-number="7.4.5">
-<h3 data-number="7.4.5" class="anchored" data-anchor-id="correlación-en-r"><span class="header-section-number">7.4.5</span> Correlación en R</h3>
+<section id="correlación-en-r" class="level3" data-number="8.4.5">
+<h3 data-number="8.4.5" class="anchored" data-anchor-id="correlación-en-r"><span class="header-section-number">8.4.5</span> Correlación en R</h3>
 <p>En R la covarianza y la correlación se calculan con <code>cov()</code> y <code>cor()</code>. Para pruebas de hipótesis sobre la correlación se usa <code>cor.test()</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Covarianza</span></span>
@@ -890,8 +913,8 @@ Importante
 </div>
 </div>
 </section>
-<section id="matriz-de-correlaciones" class="level3" data-number="7.4.6">
-<h3 data-number="7.4.6" class="anchored" data-anchor-id="matriz-de-correlaciones"><span class="header-section-number">7.4.6</span> Matriz de correlaciones</h3>
+<section id="matriz-de-correlaciones" class="level3" data-number="8.4.6">
+<h3 data-number="8.4.6" class="anchored" data-anchor-id="matriz-de-correlaciones"><span class="header-section-number">8.4.6</span> Matriz de correlaciones</h3>
 <p>Cuando tenemos varias variables numéricas, es útil obtener la <strong>matriz de correlaciones</strong>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cacao <span class="sc">|&gt;</span></span>
@@ -919,8 +942,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNYXRyaXogZGUgY29ycmVs
 <hr>
 </section>
 </section>
-<section id="sec-regresion" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="sec-regresion"><span class="header-section-number">7.5</span> Regresión</h2>
+<section id="sec-regresion" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-regresion"><span class="header-section-number">8.5</span> Regresión</h2>
 <p>La correlación nos dice si existe una asociación lineal y qué tan fuerte es, pero no nos permite:</p>
 <ul>
 <li>Cuantificar <strong>cuánto cambia <span class="math inline">\(Y\)</span> por cada unidad de cambio en <span class="math inline">\(X\)</span></strong></li>
@@ -964,10 +987,10 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNYXRyaXogZGUgY29ycmVs
 </tr>
 </tbody>
 </table>
-<section id="sec-regsimple" class="level3" data-number="7.5.1">
-<h3 data-number="7.5.1" class="anchored" data-anchor-id="sec-regsimple"><span class="header-section-number">7.5.1</span> Regresión lineal simple</h3>
-<section id="el-modelo" class="level4" data-number="7.5.1.1">
-<h4 data-number="7.5.1.1" class="anchored" data-anchor-id="el-modelo"><span class="header-section-number">7.5.1.1</span> El modelo</h4>
+<section id="sec-regsimple" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="sec-regsimple"><span class="header-section-number">8.5.1</span> Regresión lineal simple</h3>
+<section id="el-modelo" class="level4" data-number="8.5.1.1">
+<h4 data-number="8.5.1.1" class="anchored" data-anchor-id="el-modelo"><span class="header-section-number">8.5.1.1</span> El modelo</h4>
 <p>La <strong>regresión lineal simple</strong> modela la relación entre una variable explicativa <span class="math inline">\(X\)</span> y una variable respuesta <span class="math inline">\(Y\)</span> mediante:</p>
 <p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i\]</span></p>
 <p>donde:</p>
@@ -978,8 +1001,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNYXRyaXogZGUgY29ycmVs
 <li><span class="math inline">\(\varepsilon_i = Y_i - \hat{Y}_i\)</span> es el <strong>error o residuo</strong>: la diferencia entre el valor real y el predicho</li>
 </ul>
 </section>
-<section id="mínimos-cuadrados-ordinarios-mco" class="level4" data-number="7.5.1.2">
-<h4 data-number="7.5.1.2" class="anchored" data-anchor-id="mínimos-cuadrados-ordinarios-mco"><span class="header-section-number">7.5.1.2</span> Mínimos Cuadrados Ordinarios (MCO)</h4>
+<section id="mínimos-cuadrados-ordinarios-mco" class="level4" data-number="8.5.1.2">
+<h4 data-number="8.5.1.2" class="anchored" data-anchor-id="mínimos-cuadrados-ordinarios-mco"><span class="header-section-number">8.5.1.2</span> Mínimos Cuadrados Ordinarios (MCO)</h4>
 <p>La recta de mejor ajuste se determina encontrando los valores <span class="math inline">\(\beta_0\)</span> y <span class="math inline">\(\beta_1\)</span> que <strong>minimizan la suma de los cuadrados de los residuos</strong>:</p>
 <p><span class="math display">\[\min_{\beta_0,\, \beta_1} \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n}(Y_i - \beta_0 - \beta_1 X_i)^2\]</span></p>
 <p>Al elevar los residuos al cuadrado, los valores positivos y negativos contribuyen al criterio de ajuste. En el modelo ajustado por mínimos cuadrados <strong>con intercepto</strong>, los residuos con signo suman cero. Las soluciones analíticas del método MCO son:</p>
@@ -996,15 +1019,15 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNYXRyaXogZGUgY29ycmVs
 <img src="06-regresion_files/figure-html/fig-regresion-residuos-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-regresion-residuos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.4: Recta de regresión y residuos: cada segmento vertical representa un error <span class="math inline">\(e_i = Y_i - \hat{Y}_i\)</span>
+Figura&nbsp;8.4: Recta de regresión y residuos: cada segmento vertical representa un error <span class="math inline">\(e_i = Y_i - \hat{Y}_i\)</span>
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="ajuste-del-modelo-en-r" class="level4" data-number="7.5.1.3">
-<h4 data-number="7.5.1.3" class="anchored" data-anchor-id="ajuste-del-modelo-en-r"><span class="header-section-number">7.5.1.3</span> Ajuste del modelo en R</h4>
+<section id="ajuste-del-modelo-en-r" class="level4" data-number="8.5.1.3">
+<h4 data-number="8.5.1.3" class="anchored" data-anchor-id="ajuste-del-modelo-en-r"><span class="header-section-number">8.5.1.3</span> Ajuste del modelo en R</h4>
 <p>En R la regresión lineal se ajusta con la función <code>lm()</code>. La sintaxis es <code>lm(Y ~ X, data = datos)</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>modelo1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(rendimiento <span class="sc">~</span> fertilizacion, <span class="at">data =</span> cacao)</span>
@@ -1041,8 +1064,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBBanVzdGEgZWwgbW9kZWxv
 </div>
 </div>
 </section>
-<section id="interpretación-de-los-coeficientes" class="level4" data-number="7.5.1.4">
-<h4 data-number="7.5.1.4" class="anchored" data-anchor-id="interpretación-de-los-coeficientes"><span class="header-section-number">7.5.1.4</span> Interpretación de los coeficientes</h4>
+<section id="interpretación-de-los-coeficientes" class="level4" data-number="8.5.1.4">
+<h4 data-number="8.5.1.4" class="anchored" data-anchor-id="interpretación-de-los-coeficientes"><span class="header-section-number">8.5.1.4</span> Interpretación de los coeficientes</h4>
 <p>A partir de la salida del modelo podemos escribir la ecuación estimada:</p>
 <p><span class="math display">\[\widehat{\text{Rendimiento}} = \hat{\beta}_0 + \hat{\beta}_1 \times \text{Fertilización}\]</span></p>
 <ul>
@@ -1050,8 +1073,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBBanVzdGEgZWwgbW9kZWxv
 <li><strong><span class="math inline">\(\hat{\beta}_0\)</span></strong> se interpreta como: <em>el rendimiento esperado cuando la fertilización es cero</em>. Este valor solo tiene interpretación práctica si <span class="math inline">\(X = 0\)</span> es un valor plausible en el contexto del estudio.</li>
 </ul>
 </section>
-<section id="intervalos-para-la-respuesta-media-y-para-una-observación-nueva" class="level4" data-number="7.5.1.5">
-<h4 data-number="7.5.1.5" class="anchored" data-anchor-id="intervalos-para-la-respuesta-media-y-para-una-observación-nueva"><span class="header-section-number">7.5.1.5</span> Intervalos para la respuesta media y para una observación nueva</h4>
+<section id="intervalos-para-la-respuesta-media-y-para-una-observación-nueva" class="level4" data-number="8.5.1.5">
+<h4 data-number="8.5.1.5" class="anchored" data-anchor-id="intervalos-para-la-respuesta-media-y-para-una-observación-nueva"><span class="header-section-number">8.5.1.5</span> Intervalos para la respuesta media y para una observación nueva</h4>
 <p>Con una dosis dada de fertilización, podemos estimar el <strong>rendimiento medio</strong> de parcelas comparables o anticipar el rendimiento de <strong>una parcela nueva</strong>. Los dos intervalos tienen la misma estimación central. El intervalo de predicción suele ser más amplio porque incorpora la variación de una observación individual alrededor de la recta.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>nuevos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">fertilizacion =</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">120</span>, <span class="dv">160</span>))</span>
@@ -1085,8 +1108,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFamVjdXRhIHByaW1lcm8g
 </div>
 <p>Si quieres estimar el rendimiento promedio de parcelas con 120 kg N/ha, interpreta el intervalo para la media. Si te interesa una parcela futura con esa dosis, interpreta el intervalo de predicción. Usa dosis dentro del rango observado y parcelas comparables con las del ajuste.</p>
 </section>
-<section id="bondad-de-ajuste-r2" class="level4" data-number="7.5.1.6">
-<h4 data-number="7.5.1.6" class="anchored" data-anchor-id="bondad-de-ajuste-r2"><span class="header-section-number">7.5.1.6</span> Bondad de ajuste: <span class="math inline">\(R^2\)</span></h4>
+<section id="bondad-de-ajuste-r2" class="level4" data-number="8.5.1.6">
+<h4 data-number="8.5.1.6" class="anchored" data-anchor-id="bondad-de-ajuste-r2"><span class="header-section-number">8.5.1.6</span> Bondad de ajuste: <span class="math inline">\(R^2\)</span></h4>
 <p>Para medir qué tan bien se ajusta el modelo, comparamos la <strong>variabilidad total</strong> de <span class="math inline">\(Y\)</span> con la <strong>variabilidad no explicada</strong> por el modelo:</p>
 <ul>
 <li><strong>STC</strong> (Suma Total de Cuadrados): <span class="math inline">\(\displaystyle\sum_{i=1}^n (Y_i - \bar{Y})^2\)</span> — variabilidad total de <span class="math inline">\(Y\)</span></li>
@@ -1110,8 +1133,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="pruebas-de-hipótesis-sobre-los-coeficientes" class="level4" data-number="7.5.1.7">
-<h4 data-number="7.5.1.7" class="anchored" data-anchor-id="pruebas-de-hipótesis-sobre-los-coeficientes"><span class="header-section-number">7.5.1.7</span> Pruebas de hipótesis sobre los coeficientes</h4>
+<section id="pruebas-de-hipótesis-sobre-los-coeficientes" class="level4" data-number="8.5.1.7">
+<h4 data-number="8.5.1.7" class="anchored" data-anchor-id="pruebas-de-hipótesis-sobre-los-coeficientes"><span class="header-section-number">8.5.1.7</span> Pruebas de hipótesis sobre los coeficientes</h4>
 <p>La salida de <code>summary(modelo)</code> incluye pruebas <span class="math inline">\(t\)</span> individuales para cada coeficiente:</p>
 <ul>
 <li><span class="math inline">\(H_0: \beta_1 = 0\)</span> (la variable <span class="math inline">\(X\)</span> no tiene efecto lineal sobre <span class="math inline">\(Y\)</span>)</li>
@@ -1119,8 +1142,8 @@ Tip
 </ul>
 <p>El estadístico <span class="math inline">\(F\)</span> al final del resumen evalúa la significancia global del modelo.</p>
 </section>
-<section id="diagnósticos-del-modelo" class="level4" data-number="7.5.1.8">
-<h4 data-number="7.5.1.8" class="anchored" data-anchor-id="diagnósticos-del-modelo"><span class="header-section-number">7.5.1.8</span> Diagnósticos del modelo</h4>
+<section id="diagnósticos-del-modelo" class="level4" data-number="8.5.1.8">
+<h4 data-number="8.5.1.8" class="anchored" data-anchor-id="diagnósticos-del-modelo"><span class="header-section-number">8.5.1.8</span> Diagnósticos del modelo</h4>
 <p>Los supuestos del modelo de regresión lineal son: <strong>linealidad, normalidad de los residuos, homocedasticidad</strong> (varianza constante) e <strong>independencia</strong> de los errores. En R estos se evalúan visualmente con <code>plot(modelo)</code>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
@@ -1133,7 +1156,7 @@ Tip
 <img src="06-regresion_files/figure-html/fig-diagnosticos-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagnosticos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.5: Gráficos de diagnóstico del modelo de regresión lineal simple
+Figura&nbsp;8.5: Gráficos de diagnóstico del modelo de regresión lineal simple
 </figcaption>
 </figure>
 </div>
@@ -1189,16 +1212,16 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBEaWFnbsOzc3RpY29zIGRl
 <hr>
 </section>
 </section>
-<section id="sec-regmultiple" class="level3" data-number="7.5.2">
-<h3 data-number="7.5.2" class="anchored" data-anchor-id="sec-regmultiple"><span class="header-section-number">7.5.2</span> Regresión lineal múltiple</h3>
+<section id="sec-regmultiple" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="sec-regmultiple"><span class="header-section-number">8.5.2</span> Regresión lineal múltiple</h3>
 <p>En la práctica, una variable respuesta raramente depende de una sola variable explicativa. El rendimiento de cacao, por ejemplo, puede depender tanto de la fertilización como de la precipitación. La <strong>regresión lineal múltiple</strong> extiende el modelo simple a <span class="math inline">\(k\)</span> variables explicativas:</p>
 <p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_{1,i} + \beta_2 X_{2,i} + \cdots + \beta_k X_{k,i} + \varepsilon_i\]</span></p>
 <p>Los principios de estimación (MCO) son los mismos que en regresión simple. En notación matricial, si definimos:</p>
 <p><span class="math display">\[\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}\]</span></p>
 <p>donde <span class="math inline">\(\mathbf{X}\)</span> es la <strong>matriz de diseño</strong> (una columna de unos más las columnas de variables explicativas), el estimador MCO es:</p>
 <p><span class="math display">\[\hat{\boldsymbol{\beta}} = (\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{y}\]</span></p>
-<section id="ajuste-en-r" class="level4" data-number="7.5.2.1">
-<h4 data-number="7.5.2.1" class="anchored" data-anchor-id="ajuste-en-r"><span class="header-section-number">7.5.2.1</span> Ajuste en R</h4>
+<section id="ajuste-en-r" class="level4" data-number="8.5.2.1">
+<h4 data-number="8.5.2.1" class="anchored" data-anchor-id="ajuste-en-r"><span class="header-section-number">8.5.2.1</span> Ajuste en R</h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>modelo2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(rendimiento <span class="sc">~</span> fertilizacion <span class="sc">+</span> precipitacion, <span class="at">data =</span> cacao)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo2)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1235,8 +1258,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSZWdyZXNpw7NuIGxpbmVh
 </div>
 </div>
 </section>
-<section id="r2-ajustado" class="level4" data-number="7.5.2.2">
-<h4 data-number="7.5.2.2" class="anchored" data-anchor-id="r2-ajustado"><span class="header-section-number">7.5.2.2</span> <span class="math inline">\(R^2\)</span> ajustado</h4>
+<section id="r2-ajustado" class="level4" data-number="8.5.2.2">
+<h4 data-number="8.5.2.2" class="anchored" data-anchor-id="r2-ajustado"><span class="header-section-number">8.5.2.2</span> <span class="math inline">\(R^2\)</span> ajustado</h4>
 <p>Al añadir variables al modelo, el <span class="math inline">\(R^2\)</span> <strong>siempre aumenta</strong> aunque la nueva variable no sea útil. Para corregir este comportamiento, se utiliza el <strong><span class="math inline">\(R^2\)</span> ajustado</strong> que penaliza por el número de predictores <span class="math inline">\(k\)</span>:</p>
 <p><span class="math display">\[R^2_{\text{adj}} = 1 - \dfrac{n-1}{n-k-1} \cdot \dfrac{\text{SCE}}{\text{STC}}\]</span></p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -1253,8 +1276,8 @@ Importante
 </div>
 </div>
 </section>
-<section id="interpretación-en-regresión-múltiple" class="level4" data-number="7.5.2.3">
-<h4 data-number="7.5.2.3" class="anchored" data-anchor-id="interpretación-en-regresión-múltiple"><span class="header-section-number">7.5.2.3</span> Interpretación en regresión múltiple</h4>
+<section id="interpretación-en-regresión-múltiple" class="level4" data-number="8.5.2.3">
+<h4 data-number="8.5.2.3" class="anchored" data-anchor-id="interpretación-en-regresión-múltiple"><span class="header-section-number">8.5.2.3</span> Interpretación en regresión múltiple</h4>
 <p>En regresión múltiple, cada coeficiente <span class="math inline">\(\hat{\beta}_j\)</span> se interpreta como: <em>el cambio promedio en <span class="math inline">\(Y\)</span> por cada unidad de aumento en <span class="math inline">\(X_j\)</span>, <strong>manteniendo constantes todas las demás variables explicativas del modelo</strong></em>.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -1298,24 +1321,24 @@ Importante
 <hr>
 </section>
 </section>
-<section id="sec-reglogistica" class="level3" data-number="7.5.3">
-<h3 data-number="7.5.3" class="anchored" data-anchor-id="sec-reglogistica"><span class="header-section-number">7.5.3</span> Regresión logística</h3>
+<section id="sec-reglogistica" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="sec-reglogistica"><span class="header-section-number">8.5.3</span> Regresión logística</h3>
 <p>Hasta ahora hemos modelado variables respuesta <strong>continuas</strong> (rendimiento en kg/ha). ¿Qué hacemos cuando la variable respuesta es <strong>binaria</strong> (sí/no, presencia/ausencia, éxito/fracaso)?</p>
 <p>En el caso de nuestros datos de cacao, nos interesa modelar la <strong>presencia de monilia</strong> (0 = ausente, 1 = presente) en función de la humedad relativa.</p>
-<section id="el-problema-con-la-regresión-lineal" class="level4" data-number="7.5.3.1">
-<h4 data-number="7.5.3.1" class="anchored" data-anchor-id="el-problema-con-la-regresión-lineal"><span class="header-section-number">7.5.3.1</span> El problema con la regresión lineal</h4>
+<section id="el-problema-con-la-regresión-lineal" class="level4" data-number="8.5.3.1">
+<h4 data-number="8.5.3.1" class="anchored" data-anchor-id="el-problema-con-la-regresión-lineal"><span class="header-section-number">8.5.3.1</span> El problema con la regresión lineal</h4>
 <p>Si aplicáramos regresión lineal a una variable respuesta binaria, obtendríamos predicciones fuera del rango <span class="math inline">\([0, 1]\)</span>, lo que carece de interpretación probabilística.</p>
 </section>
-<section id="el-modelo-logístico" class="level4" data-number="7.5.3.2">
-<h4 data-number="7.5.3.2" class="anchored" data-anchor-id="el-modelo-logístico"><span class="header-section-number">7.5.3.2</span> El modelo logístico</h4>
+<section id="el-modelo-logístico" class="level4" data-number="8.5.3.2">
+<h4 data-number="8.5.3.2" class="anchored" data-anchor-id="el-modelo-logístico"><span class="header-section-number">8.5.3.2</span> El modelo logístico</h4>
 <p>La <strong>regresión logística</strong> modela directamente la <strong>probabilidad</strong> de que <span class="math inline">\(Y = 1\)</span>:</p>
 <p><span class="math display">\[P(Y = 1 \mid X) = \pi(X) = \dfrac{e^{\beta_0 + \beta_1 X}}{1 + e^{\beta_0 + \beta_1 X}} = \text{logístico}(\beta_0 + \beta_1 X)\]</span></p>
 <p>La función logística garantiza que la probabilidad esté siempre entre 0 y 1. El modelo se linealiza mediante la transformación <strong>logit</strong>:</p>
 <p><span class="math display">\[\log\left(\dfrac{\pi}{1-\pi}\right) = \beta_0 + \beta_1 X\]</span></p>
 <p>El cociente <span class="math inline">\(\dfrac{\pi}{1-\pi}\)</span> se llama <strong>odds</strong> (razón de probabilidades). Su logaritmo es el logit.</p>
 </section>
-<section id="ajuste-en-r-con-glm" class="level4" data-number="7.5.3.3">
-<h4 data-number="7.5.3.3" class="anchored" data-anchor-id="ajuste-en-r-con-glm"><span class="header-section-number">7.5.3.3</span> Ajuste en R con <code>glm()</code></h4>
+<section id="ajuste-en-r-con-glm" class="level4" data-number="8.5.3.3">
+<h4 data-number="8.5.3.3" class="anchored" data-anchor-id="ajuste-en-r-con-glm"><span class="header-section-number">8.5.3.3</span> Ajuste en R con <code>glm()</code></h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>modelo_log <span class="ot">&lt;-</span> <span class="fu">glm</span>(monilia <span class="sc">~</span> humedad_rel,</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data   =</span> cacao,</span>
@@ -1354,8 +1377,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSZWdyZXNpw7NuIGxvZ8Ot
 </div>
 </div>
 </section>
-<section id="interpretación-odds-ratio" class="level4" data-number="7.5.3.4">
-<h4 data-number="7.5.3.4" class="anchored" data-anchor-id="interpretación-odds-ratio"><span class="header-section-number">7.5.3.4</span> Interpretación: odds ratio</h4>
+<section id="interpretación-odds-ratio" class="level4" data-number="8.5.3.4">
+<h4 data-number="8.5.3.4" class="anchored" data-anchor-id="interpretación-odds-ratio"><span class="header-section-number">8.5.3.4</span> Interpretación: odds ratio</h4>
 <p>Los coeficientes de regresión logística se interpretan más fácilmente en términos del <strong>odds ratio (OR)</strong>. Para obtenerlo, se exponencia el coeficiente:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(modelo_log))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1380,8 +1403,8 @@ humedad_rel 1.003511e+00 1.2421755</code></pre>
 <li>OR <span class="math inline">\(= 1\)</span>: la variable <span class="math inline">\(X\)</span> no tiene efecto</li>
 </ul>
 </section>
-<section id="visualización-de-la-curva-logística" class="level4" data-number="7.5.3.5">
-<h4 data-number="7.5.3.5" class="anchored" data-anchor-id="visualización-de-la-curva-logística"><span class="header-section-number">7.5.3.5</span> Visualización de la curva logística</h4>
+<section id="visualización-de-la-curva-logística" class="level4" data-number="8.5.3.5">
+<h4 data-number="8.5.3.5" class="anchored" data-anchor-id="visualización-de-la-curva-logística"><span class="header-section-number">8.5.3.5</span> Visualización de la curva logística</h4>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>cacao <span class="sc">|&gt;</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prob_est =</span> <span class="fu">fitted</span>(modelo_log)) <span class="sc">|&gt;</span></span>
@@ -1398,7 +1421,7 @@ humedad_rel 1.003511e+00 1.2421755</code></pre>
 <img src="06-regresion_files/figure-html/fig-logistica-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-logistica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.6: Probabilidad estimada de presencia de monilia según la humedad relativa
+Figura&nbsp;8.6: Probabilidad estimada de presencia de monilia según la humedad relativa
 </figcaption>
 </figure>
 </div>
@@ -1418,8 +1441,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBWaXN1YWxpemEgbGEgY3Vy
 </section>
 </section>
 </section>
-<section id="resumen-de-funciones-r-del-capítulo" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="resumen-de-funciones-r-del-capítulo"><span class="header-section-number">7.6</span> Resumen de funciones R del capítulo</h2>
+<section id="resumen-de-funciones-r-del-capítulo" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="resumen-de-funciones-r-del-capítulo"><span class="header-section-number">8.6</span> Resumen de funciones R del capítulo</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1483,7 +1506,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBWaXN1YWxpemEgbGEgY3Vy
 <section id="ejercicios" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="ejercicios">Ejercicios</h2>
 <div id="exr-dispersion" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 7.1</strong></span> <strong>Interpretación del diagrama de dispersión</strong></p>
+<p><span class="theorem-title"><strong>Ejercicio 8.1</strong></span> <strong>Interpretación del diagrama de dispersión</strong></p>
 <div class="webex-check webex-box">
 Al observar un diagrama de dispersión, si los puntos siguen de cerca una línea con pendiente negativa, la relación es:
 <div id="radio_OXXVVXFFSJ" class="webex-radiogroup">
@@ -1496,7 +1519,7 @@ Si un diagrama de dispersión muestra una nube de puntos con forma de U invertid
 </div>
 </div>
 <div id="exr-correlacion" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 7.2</strong></span> <strong>Correlación de Pearson</strong></p>
+<p><span class="theorem-title"><strong>Ejercicio 8.2</strong></span> <strong>Correlación de Pearson</strong></p>
 <div class="webex-check webex-box">
 ¿Cuál es la principal ventaja del coeficiente de correlación de Pearson frente a la covarianza?
 <div id="radio_IHCUJWEKPG" class="webex-radiogroup">
@@ -1509,7 +1532,7 @@ Un investigador obtiene r = -0.85 entre temperatura nocturna y rendimiento de ba
 </div>
 </div>
 <div id="exr-regsimple" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 7.3</strong></span> <strong>Regresión lineal simple</strong></p>
+<p><span class="theorem-title"><strong>Ejercicio 8.3</strong></span> <strong>Regresión lineal simple</strong></p>
 <div class="webex-check webex-box">
 En la ecuación de regresión lineal simple Ŷ = β₀ + β₁X, el parámetro β₁ representa:
 <div id="radio_EZDYXPJMGV" class="webex-radiogroup">
@@ -1522,7 +1545,7 @@ En la ecuación de regresión lineal simple Ŷ = β₀ + β₁X, el parámetro �
 </div>
 </div>
 <div id="exr-r2" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 7.4</strong></span> <strong>Bondad de ajuste</strong></p>
+<p><span class="theorem-title"><strong>Ejercicio 8.4</strong></span> <strong>Bondad de ajuste</strong></p>
 <div class="webex-check webex-box">
 Un modelo de regresión simple tiene R² = 0.72. ¿Cuál es la interpretación correcta?
 <div id="radio_PYVWQJGTLB" class="webex-radiogroup">
@@ -1535,7 +1558,7 @@ Un modelo de regresión simple tiene R² = 0.72. ¿Cuál es la interpretación c
 </div>
 </div>
 <div id="exr-logistica" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 7.5</strong></span> <strong>Regresión logística</strong></p>
+<p><span class="theorem-title"><strong>Ejercicio 8.5</strong></span> <strong>Regresión logística</strong></p>
 <div class="webex-check webex-box">
 ¿Por qué no es apropiado usar regresión lineal ordinaria cuando la variable respuesta es binaria (0/1)?
 <div id="radio_GAUJZPMJCL" class="webex-radiogroup">
@@ -1548,7 +1571,7 @@ En regresión logística, un odds ratio de 1.15 para la humedad relativa signifi
 </div>
 </div>
 <div id="exr-libre" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 7.6</strong></span> <strong>Análisis libre en R</strong></p>
+<p><span class="theorem-title"><strong>Ejercicio 8.6</strong></span> <strong>Análisis libre en R</strong></p>
 <p>Usando el conjunto de datos <code>cacao</code> del capítulo:</p>
 <ol type="1">
 <li>Construye el diagrama de dispersión de <code>precipitacion</code> vs <code>rendimiento</code> e interpreta la relación.</li>
@@ -1567,6 +1590,16 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBUdSBhbsOhbGlzaXMgYXF1
 </script>
 </div>
 </div>
+</div>
+<div id="exr-informe-quarto" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 8.7</strong></span> <strong>Revisar un informe de Quarto para comunicar un resultado</strong></p>
+<p>Retome un análisis que ya haya documentado en Quarto, por ejemplo, el <a href="#exr-libre" class="quarto-xref">Ejercicio&nbsp;<span>8.6</span></a>, el <a href="05-icph.html#exr-inf1" class="quarto-xref">Ejercicio&nbsp;<span>7.1</span></a> o el <a href="07-DOE.html#exr-factorial-riego" class="quarto-xref">Ejercicio&nbsp;<span>9.7</span></a>. Elija una pregunta concreta y revise el informe para una persona que debe interpretar el resultado en su contexto agrícola. Si necesita comprobar la estructura del archivo, consulte la <a href="quarto-informes.html#sec-quarto-informe" class="quarto-xref"><span>Sección 6.3</span></a>.</p>
+<ol type="a">
+<li>Trabaje en una copia del archivo <code>.qmd</code> que ya preparó. Revise que la pregunta, la unidad experimental o de observación y el origen de los datos queden claros. Si los datos son simulados, indíquelo.</li>
+<li>Compruebe que el código permita cargar o generar los datos y reproducir el análisis desde el proyecto. Concentre la presentación en un gráfico o una tabla que responda la pregunta. Revise que las variables, los grupos y las unidades se entiendan con sus etiquetas y la leyenda.</li>
+<li>Comunique la estimación principal con sus unidades y, cuando el método lo permita, un intervalo de confianza. Escriba una conclusión breve y señale una limitación que afecte su interpretación.</li>
+<li>Reinicie R, renderice el archivo a HTML y compruebe que se obtiene el resultado desde los archivos entregados. Entregue el <code>.qmd</code> y su salida HTML junto con los insumos que necesita otra persona para reproducirlo.</li>
+</ol>
 </div>
 
 
@@ -2417,12 +2450,12 @@ window._ojs.runtime.interpretFromScriptTags();
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./05-icph.html" class="pagination-link" aria-label="Estadística Inferencial">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estadística Inferencial</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estadística Inferencial</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./07-DOE.html" class="pagination-link" aria-label="Diseño de experimentos">
-        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

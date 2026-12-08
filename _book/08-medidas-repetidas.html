@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>9&nbsp; Medidas repetidas y modelos lineales mixtos – Análisis de Datos en Agricultura con R y RStudio</title>
+<title>10&nbsp; Medidas repetidas y modelos lineales mixtos – Análisis de Datos en Agricultura con R y RStudio</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -157,7 +157,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./08-medidas-repetidas.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./08-medidas-repetidas.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -220,26 +220,32 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./quarto-informes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Informes y presentaciones con Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./05-icph.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estadística Inferencial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estadística Inferencial</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-regresion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-DOE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-medidas-repetidas.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -248,6 +254,23 @@ window.Quarto = {
  <span class="menu-text">Referencias</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apéndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./diapositivas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Diapositivas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -258,25 +281,25 @@ window.Quarto = {
     <h2 id="toc-title">Indice de contenidos</h2>
    
   <ul>
-  <li><a href="#sec-diseno-repetidas" id="toc-sec-diseno-repetidas" class="nav-link active" data-scroll-target="#sec-diseno-repetidas"><span class="header-section-number">9.1</span> Qué implica medir varias veces la misma unidad</a>
+  <li><a href="#sec-diseno-repetidas" id="toc-sec-diseno-repetidas" class="nav-link active" data-scroll-target="#sec-diseno-repetidas"><span class="header-section-number">10.1</span> Qué implica medir varias veces la misma unidad</a>
   <ul>
-  <li><a href="#unidad-experimental-submuestras-y-mediciones" id="toc-unidad-experimental-submuestras-y-mediciones" class="nav-link" data-scroll-target="#unidad-experimental-submuestras-y-mediciones"><span class="header-section-number">9.1.1</span> Unidad experimental, submuestras y mediciones</a></li>
-  <li><a href="#la-pregunta-del-ensayo-determina-el-análisis" id="toc-la-pregunta-del-ensayo-determina-el-análisis" class="nav-link" data-scroll-target="#la-pregunta-del-ensayo-determina-el-análisis"><span class="header-section-number">9.1.2</span> La pregunta del ensayo determina el análisis</a></li>
+  <li><a href="#unidad-experimental-submuestras-y-mediciones" id="toc-unidad-experimental-submuestras-y-mediciones" class="nav-link" data-scroll-target="#unidad-experimental-submuestras-y-mediciones"><span class="header-section-number">10.1.1</span> Unidad experimental, submuestras y mediciones</a></li>
+  <li><a href="#la-pregunta-del-ensayo-determina-el-análisis" id="toc-la-pregunta-del-ensayo-determina-el-análisis" class="nav-link" data-scroll-target="#la-pregunta-del-ensayo-determina-el-análisis"><span class="header-section-number">10.1.2</span> La pregunta del ensayo determina el análisis</a></li>
   </ul></li>
-  <li><a href="#sec-teoria-modelos-mixtos" id="toc-sec-teoria-modelos-mixtos" class="nav-link" data-scroll-target="#sec-teoria-modelos-mixtos"><span class="header-section-number">9.2</span> Qué aporta un modelo lineal mixto</a>
+  <li><a href="#sec-teoria-modelos-mixtos" id="toc-sec-teoria-modelos-mixtos" class="nav-link" data-scroll-target="#sec-teoria-modelos-mixtos"><span class="header-section-number">10.2</span> Qué aporta un modelo lineal mixto</a>
   <ul>
-  <li><a href="#de-dónde-viene-la-correlación" id="toc-de-dónde-viene-la-correlación" class="nav-link" data-scroll-target="#de-dónde-viene-la-correlación"><span class="header-section-number">9.2.1</span> De dónde viene la correlación</a></li>
-  <li><a href="#cómo-elegir-la-estructura-del-modelo" id="toc-cómo-elegir-la-estructura-del-modelo" class="nav-link" data-scroll-target="#cómo-elegir-la-estructura-del-modelo"><span class="header-section-number">9.2.2</span> Cómo elegir la estructura del modelo</a></li>
-  <li><a href="#faltantes-y-elección-entre-modelos" id="toc-faltantes-y-elección-entre-modelos" class="nav-link" data-scroll-target="#faltantes-y-elección-entre-modelos"><span class="header-section-number">9.2.3</span> Faltantes y elección entre modelos</a></li>
+  <li><a href="#de-dónde-viene-la-correlación" id="toc-de-dónde-viene-la-correlación" class="nav-link" data-scroll-target="#de-dónde-viene-la-correlación"><span class="header-section-number">10.2.1</span> De dónde viene la correlación</a></li>
+  <li><a href="#cómo-elegir-la-estructura-del-modelo" id="toc-cómo-elegir-la-estructura-del-modelo" class="nav-link" data-scroll-target="#cómo-elegir-la-estructura-del-modelo"><span class="header-section-number">10.2.2</span> Cómo elegir la estructura del modelo</a></li>
+  <li><a href="#faltantes-y-elección-entre-modelos" id="toc-faltantes-y-elección-entre-modelos" class="nav-link" data-scroll-target="#faltantes-y-elección-entre-modelos"><span class="header-section-number">10.2.3</span> Faltantes y elección entre modelos</a></li>
   </ul></li>
-  <li><a href="#preparar-los-datos-del-maíz" id="toc-preparar-los-datos-del-maíz" class="nav-link" data-scroll-target="#preparar-los-datos-del-maíz"><span class="header-section-number">9.3</span> Preparar los datos del maíz</a></li>
-  <li><a href="#ajustar-un-modelo-con-intercepto-aleatorio" id="toc-ajustar-un-modelo-con-intercepto-aleatorio" class="nav-link" data-scroll-target="#ajustar-un-modelo-con-intercepto-aleatorio"><span class="header-section-number">9.4</span> Ajustar un modelo con intercepto aleatorio</a>
+  <li><a href="#preparar-los-datos-del-maíz" id="toc-preparar-los-datos-del-maíz" class="nav-link" data-scroll-target="#preparar-los-datos-del-maíz"><span class="header-section-number">10.3</span> Preparar los datos del maíz</a></li>
+  <li><a href="#ajustar-un-modelo-con-intercepto-aleatorio" id="toc-ajustar-un-modelo-con-intercepto-aleatorio" class="nav-link" data-scroll-target="#ajustar-un-modelo-con-intercepto-aleatorio"><span class="header-section-number">10.4</span> Ajustar un modelo con intercepto aleatorio</a>
   <ul>
-  <li><a href="#revisar-la-dispersión-antes-de-interpretar" id="toc-revisar-la-dispersión-antes-de-interpretar" class="nav-link" data-scroll-target="#revisar-la-dispersión-antes-de-interpretar"><span class="header-section-number">9.4.1</span> Revisar la dispersión antes de interpretar</a></li>
+  <li><a href="#revisar-la-dispersión-antes-de-interpretar" id="toc-revisar-la-dispersión-antes-de-interpretar" class="nav-link" data-scroll-target="#revisar-la-dispersión-antes-de-interpretar"><span class="header-section-number">10.4.1</span> Revisar la dispersión antes de interpretar</a></li>
   </ul></li>
-  <li><a href="#comparar-los-cambios-e-interpretar-su-magnitud" id="toc-comparar-los-cambios-e-interpretar-su-magnitud" class="nav-link" data-scroll-target="#comparar-los-cambios-e-interpretar-su-magnitud"><span class="header-section-number">9.5</span> Comparar los cambios e interpretar su magnitud</a>
+  <li><a href="#comparar-los-cambios-e-interpretar-su-magnitud" id="toc-comparar-los-cambios-e-interpretar-su-magnitud" class="nav-link" data-scroll-target="#comparar-los-cambios-e-interpretar-su-magnitud"><span class="header-section-number">10.5</span> Comparar los cambios e interpretar su magnitud</a>
   <ul>
-  <li><a href="#sensibilidad-a-los-ceros-registrados" id="toc-sensibilidad-a-los-ceros-registrados" class="nav-link" data-scroll-target="#sensibilidad-a-los-ceros-registrados"><span class="header-section-number">9.5.1</span> Sensibilidad a los ceros registrados</a></li>
+  <li><a href="#sensibilidad-a-los-ceros-registrados" id="toc-sensibilidad-a-los-ceros-registrados" class="nav-link" data-scroll-target="#sensibilidad-a-los-ceros-registrados"><span class="header-section-number">10.5.1</span> Sensibilidad a los ceros registrados</a></li>
   </ul></li>
   <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a></li>
   </ul>
@@ -287,7 +310,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-medidas-repetidas" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span></h1>
+<h1 class="title"><span id="sec-medidas-repetidas" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span></h1>
 </div>
 
 
@@ -304,13 +327,13 @@ window.Quarto = {
 </header>
 
 
-<p>En el <a href="07-DOE.html#exr-doe1" class="quarto-xref">Ejercicio&nbsp;<span>8.1</span></a> se compararon los híbridos de maíz en fechas específicas. En este capítulo retomamos el mismo ensayo para preguntar <strong>si los híbridos difieren en su evolución de altura</strong>. Para responder, debemos reconocer que las tres mediciones de una parcela están relacionadas.</p>
+<p>En el <a href="07-DOE.html#exr-doe1" class="quarto-xref">Ejercicio&nbsp;<span>9.1</span></a> se compararon los híbridos de maíz en fechas específicas. En este capítulo retomamos el mismo ensayo para preguntar <strong>si los híbridos difieren en su evolución de altura</strong>. Para responder, debemos reconocer que las tres mediciones de una parcela están relacionadas.</p>
 <p>Al terminar, podrá distinguir la unidad experimental, las submuestras y las medidas repetidas, explicar qué representan los efectos fijos y aleatorios, e interpretar la interacción entre el tratamiento y el tiempo. También podrá ajustar un modelo con intercepto aleatorio y comparar cambios entre tratamientos con intervalos de confianza.</p>
-<section id="sec-diseno-repetidas" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="sec-diseno-repetidas"><span class="header-section-number">9.1</span> Qué implica medir varias veces la misma unidad</h2>
+<section id="sec-diseno-repetidas" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="sec-diseno-repetidas"><span class="header-section-number">10.1</span> Qué implica medir varias veces la misma unidad</h2>
 <p>Hay <strong>medidas repetidas</strong> cuando una misma unidad aporta observaciones en distintos momentos o condiciones. En un ensayo longitudinal, las observaciones están ordenadas en el tiempo. Una parcela con mejor drenaje, por ejemplo, puede producir plantas más altas en varias fechas. Las alturas de esa parcela comparten condiciones de suelo y manejo, y por eso cabe esperar una relación entre ellas.</p>
-<section id="unidad-experimental-submuestras-y-mediciones" class="level3" data-number="9.1.1">
-<h3 data-number="9.1.1" class="anchored" data-anchor-id="unidad-experimental-submuestras-y-mediciones"><span class="header-section-number">9.1.1</span> Unidad experimental, submuestras y mediciones</h3>
+<section id="unidad-experimental-submuestras-y-mediciones" class="level3" data-number="10.1.1">
+<h3 data-number="10.1.1" class="anchored" data-anchor-id="unidad-experimental-submuestras-y-mediciones"><span class="header-section-number">10.1.1</span> Unidad experimental, submuestras y mediciones</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -350,8 +373,8 @@ window.Quarto = {
 <p>El análisis del capítulo usa 48 medias, una por parcela y momento. Tratar esas 48 filas como unidades independientes da una representación incorrecta de la variabilidad y puede producir errores estándar inadecuados. Si se quisiera analizar las alturas individuales, habría que representar también la agrupación por parcela y, si se comprobó que se siguieron las mismas plantas, incorporar el identificador de planta dentro de parcela.</p>
 <p>En un muestreo destructivo, la planta extraída en una fecha solo puede medirse una vez. Aun así, hay medidas repetidas <strong>a nivel de parcela</strong> si en cada fecha se vuelve a muestrear la misma parcela. Si se destinan parcelas distintas e independientes a cada fecha, el momento se convierte en un factor entre parcelas. El protocolo determina cuál de estos diseños se tiene. <a href="https://online.stat.psu.edu/stat502/Lesson11">Introducción a las medidas repetidas</a>.</p>
 </section>
-<section id="la-pregunta-del-ensayo-determina-el-análisis" class="level3" data-number="9.1.2">
-<h3 data-number="9.1.2" class="anchored" data-anchor-id="la-pregunta-del-ensayo-determina-el-análisis"><span class="header-section-number">9.1.2</span> La pregunta del ensayo determina el análisis</h3>
+<section id="la-pregunta-del-ensayo-determina-el-análisis" class="level3" data-number="10.1.2">
+<h3 data-number="10.1.2" class="anchored" data-anchor-id="la-pregunta-del-ensayo-determina-el-análisis"><span class="header-section-number">10.1.2</span> La pregunta del ensayo determina el análisis</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -379,28 +402,28 @@ window.Quarto = {
 </tbody>
 </table>
 <p>La última pregunta corresponde a la <strong>interacción híbrido × momento</strong>. Por ejemplo, si un híbrido gana 35 cm y otro gana 20 cm en el mismo intervalo, la diferencia entre sus aumentos es de 15 cm. Con tres fechas, la prueba global de interacción también considera los cambios que involucran la fecha intermedia. Los contrastes permiten examinar un intervalo de interés agronómico.</p>
-<p>La <a href="05-icph.html#sec-t-pareada" class="quarto-xref"><span>Sección 6.3.8</span></a> aborda el caso de dos mediciones. Se calcula un cambio por unidad y se infiere sobre el cambio medio. Si el objetivo es comparar un único cambio entre tratamientos, también se pueden calcular los cambios por parcela y compararlos entre los grupos de parcelas. Para un perfil con varias fechas, el modelo mixto permite estimar la trayectoria completa y obtener contrastes de interés a partir del mismo ajuste.</p>
+<p>La <a href="05-icph.html#sec-t-pareada" class="quarto-xref"><span>Sección 7.3.8</span></a> aborda el caso de dos mediciones. Se calcula un cambio por unidad y se infiere sobre el cambio medio. Si el objetivo es comparar un único cambio entre tratamientos, también se pueden calcular los cambios por parcela y compararlos entre los grupos de parcelas. Para un perfil con varias fechas, el modelo mixto permite estimar la trayectoria completa y obtener contrastes de interés a partir del mismo ajuste.</p>
 <p>El ANOVA clásico de medidas repetidas también representa la pertenencia de las mediciones a una misma unidad. Con tres o más ocasiones, sus pruebas univariadas habituales para el tiempo y su interacción requieren <strong>esfericidad</strong>, es decir, que la varianza de la diferencia sea la misma para todos los pares de ocasiones. Los modelos mixtos permiten especificar directamente cómo varían y se relacionan las observaciones dentro de cada unidad. La inferencia depende de que esa estructura describa razonablemente los datos. <a href="https://online.stat.psu.edu/stat502/Lesson11">Estructuras de covarianza en medidas repetidas</a>.</p>
 </section>
 </section>
-<section id="sec-teoria-modelos-mixtos" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="sec-teoria-modelos-mixtos"><span class="header-section-number">9.2</span> Qué aporta un modelo lineal mixto</h2>
+<section id="sec-teoria-modelos-mixtos" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="sec-teoria-modelos-mixtos"><span class="header-section-number">10.2</span> Qué aporta un modelo lineal mixto</h2>
 <p>Un modelo lineal mixto combina <strong>efectos fijos</strong>, que describen la respuesta media de interés, con <strong>efectos aleatorios</strong>, que describen cómo se apartan de ella las unidades de agrupación. Por ejemplo, en un ensayo con fertilizantes se puede estimar la diferencia media entre dosis como un efecto fijo y representar mediante un efecto aleatorio la variación de nivel entre fincas. Los modelos mixtos también se usan en diseños con agrupación que tienen una sola fecha de medición.</p>
 <p>En el ensayo de maíz, la parte fija contiene el híbrido, el momento y su interacción. La parte aleatoria inicial contiene un intercepto por parcela. Un intercepto aleatorio positivo desplaza hacia arriba la trayectoria media del híbrido para esa parcela. El residuo recoge la diferencia que queda en cada fecha después de considerar la trayectoria media y el desplazamiento de la parcela.</p>
 <p><span class="math display">\[
 Y_{pt} = \mu + \alpha_{h(p)} + \beta_t + (\alpha\beta)_{h(p)t} + b_p + \varepsilon_{pt},
 \]</span></p>
 <p>donde <span class="math inline">\(Y_{pt}\)</span> es la altura media de la parcela <span class="math inline">\(p\)</span> en el momento <span class="math inline">\(t\)</span>, <span class="math inline">\(h(p)\)</span> identifica el híbrido y los cuatro primeros términos forman la media para ese híbrido y momento. <span class="math inline">\(b_p\)</span> es el desplazamiento de la parcela y <span class="math inline">\(\varepsilon_{pt}\)</span>, el residuo en esa fecha. En el modelo inicial, los <span class="math inline">\(b_p\)</span> se suponen independientes, con distribución normal de media cero y varianza <span class="math inline">\(\sigma_b^2\)</span>. Condicionalmente al efecto de parcela, los residuos se suponen independientes, con distribución normal de media cero y varianza común <span class="math inline">\(\sigma_e^2\)</span>.</p>
-<section id="de-dónde-viene-la-correlación" class="level3" data-number="9.2.1">
-<h3 data-number="9.2.1" class="anchored" data-anchor-id="de-dónde-viene-la-correlación"><span class="header-section-number">9.2.1</span> De dónde viene la correlación</h3>
+<section id="de-dónde-viene-la-correlación" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="de-dónde-viene-la-correlación"><span class="header-section-number">10.2.1</span> De dónde viene la correlación</h3>
 <p>Las mediciones de una parcela comparten el mismo <span class="math inline">\(b_p\)</span>. Por eso, en el modelo inicial, la covarianza de dos mediciones de la misma parcela es <span class="math inline">\(\sigma_b^2\)</span> y la varianza de cada medición es <span class="math inline">\(\sigma_b^2 + \sigma_e^2\)</span>. De ahí se obtiene la <strong>correlación intraclase</strong> para este modelo.</p>
 <p><span class="math display">\[
 \rho = \frac{\sigma_b^2}{\sigma_b^2 + \sigma_e^2}.
 \]</span></p>
 <p>Por ejemplo, una varianza entre parcelas de <span class="math inline">\(9\ \mathrm{cm}^2\)</span> y una varianza residual de <span class="math inline">\(16\ \mathrm{cm}^2\)</span> dan una correlación de <span class="math inline">\(9/(9+16)=0{,}36\)</span>. Una vez consideradas las medias por híbrido y momento, el modelo atribuye el 36 % de la varianza a diferencias de nivel entre parcelas. Con varianza residual constante, la correlación es igual para todos los pares de fechas de una parcela. A este patrón se le llama <strong>simetría compuesta</strong>. Si la varianza residual cambia por etapa, el intercepto sigue aportando la misma covarianza a cada par y las correlaciones pueden variar porque cambian las varianzas de las mediciones. <a href="https://online.stat.psu.edu/stat502/Lesson11">Estructuras de covarianza</a>.</p>
 </section>
-<section id="cómo-elegir-la-estructura-del-modelo" class="level3" data-number="9.2.2">
-<h3 data-number="9.2.2" class="anchored" data-anchor-id="cómo-elegir-la-estructura-del-modelo"><span class="header-section-number">9.2.2</span> Cómo elegir la estructura del modelo</h3>
+<section id="cómo-elegir-la-estructura-del-modelo" class="level3" data-number="10.2.2">
+<h3 data-number="10.2.2" class="anchored" data-anchor-id="cómo-elegir-la-estructura-del-modelo"><span class="header-section-number">10.2.2</span> Cómo elegir la estructura del modelo</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -441,14 +464,14 @@ Y_{pt} = \mu + \alpha_{h(p)} + \beta_t + (\alpha\beta)_{h(p)t} + b_p + \varepsil
 <p>Una correlación residual autorregresiva de orden 1, <strong>AR(1)</strong>, permite que, para un parámetro positivo, dos errores separados por un intervalo de seguimiento tengan correlación <span class="math inline">\(\phi\)</span>, y dos separados por dos intervalos tengan correlación <span class="math inline">\(\phi^2\)</span>. En R, <code>corAR1()</code> usa un índice entero de tiempo. Con visitas programadas a intervalos regulares, se conserva el índice original si falta una visita. Para intervalos irregulares puede usarse <code>corCAR1()</code>, que recibe el tiempo transcurrido y usa la distancia temporal entre visitas. Una pendiente aleatoria y una correlación residual representan mecanismos distintos, y el diseño y el número de observaciones disponibles orientan qué componentes pueden estimarse. <a href="https://cran.r-project.org/web/packages/nlme/refman/nlme.html">Manual de <code>nlme</code></a>.</p>
 <p>La forma de introducir <strong>el tiempo en la media</strong> es otra decisión. Como factor, permite estimar una media por fecha y evita imponer una tasa constante. Como variable numérica en un modelo lineal, representa una tasa de cambio constante dentro del intervalo analizado. Para el maíz usaremos el tiempo como factor, un intercepto aleatorio por parcela y, tras revisar la dispersión, dos varianzas residuales por etapa. Con 16 parcelas y tres fechas, esa estructura permite estudiar las diferencias entre híbridos con pocos parámetros de covarianza.</p>
 </section>
-<section id="faltantes-y-elección-entre-modelos" class="level3" data-number="9.2.3">
-<h3 data-number="9.2.3" class="anchored" data-anchor-id="faltantes-y-elección-entre-modelos"><span class="header-section-number">9.2.3</span> Faltantes y elección entre modelos</h3>
+<section id="faltantes-y-elección-entre-modelos" class="level3" data-number="10.2.3">
+<h3 data-number="10.2.3" class="anchored" data-anchor-id="faltantes-y-elección-entre-modelos"><span class="header-section-number">10.2.3</span> Faltantes y elección entre modelos</h3>
 <p>Organice los datos en formato largo, con un identificador de unidad, una columna de tiempo y una columna de respuesta. Un modelo mixto estimado por verosimilitud puede aprovechar las visitas observadas de una parcela aunque falte alguna, siempre que se ajuste con las filas de respuesta disponibles. La inferencia habitual supone que, dadas las observaciones y covariables incluidas, la probabilidad de que falte una medición es independiente de su valor ausente. Este supuesto se conoce como datos faltantes al azar (MAR). Si la probabilidad todavía depende del valor ausente, se necesita examinar la sensibilidad a ese mecanismo. Por ejemplo, una visita cancelada por logística y una altura ausente porque la planta se perdió tienen implicaciones distintas. La pérdida de plantas también puede cambiar la pregunta que responde el análisis. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9325521/">Modelos mixtos con datos incompletos</a>.</p>
 <p>Para comparar estructuras de varianza o correlación mediante AIC se puede usar <strong>máxima verosimilitud restringida (REML)</strong> si los modelos comparten los efectos fijos y usan las mismas observaciones. Si se comparan por verosimilitud modelos con distintos efectos fijos, se usa <strong>máxima verosimilitud (ML)</strong> y las mismas observaciones. Una vez definida la parte fija, se puede volver a ajustar por REML para estimar el modelo final. Cuando se prueba añadir un componente de varianza, su hipótesis nula puede quedar en el límite del espacio de parámetros. En ese caso, el valor <span class="math inline">\(p\)</span> usual de la razón de verosimilitudes requiere un método apropiado para esa situación. La decisión también considera el diseño, la convergencia y los residuos. <a href="https://search.r-project.org/CRAN/refmans/nlme/html/anova.lme.html">Comparaciones de modelos en <code>nlme</code></a>.</p>
 </section>
 </section>
-<section id="preparar-los-datos-del-maíz" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="preparar-los-datos-del-maíz"><span class="header-section-number">9.3</span> Preparar los datos del maíz</h2>
+<section id="preparar-los-datos-del-maíz" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="preparar-los-datos-del-maíz"><span class="header-section-number">10.3</span> Preparar los datos del maíz</h2>
 <p>Descargue <a href="DATOS_EPAR/BIOMETRICOSMAIZ.csv" download="BIOMETRICOSMAIZ.csv">BIOMETRICOSMAIZ.csv</a> y use las mediciones previas a la cosecha del <a href="02-estdesc.html#exr-seis" class="quarto-xref">Ejercicio&nbsp;<span>3.12</span></a>. Las etiquetas previstas son 15, 30 y 45 días después de la siembra (DDS). El modelo tratará los DDS como un factor. La base de cosecha usa otra codificación de parcelas y requeriría una correspondencia verificada para vincularla con estas mediciones.</p>
 <p>Antes de promediar, revise la combinación de parcela, medición y planta. Hay dos claves con alturas diferentes para una misma planta y momento. En este ejercicio se apartan esos registros mientras se verifica qué altura corresponde. En la primera estimación se conservan los ceros registrados y más adelante se examina la sensibilidad a esa decisión.</p>
 <p>Los ejemplos se pueden ejecutar en RStudio desde la carpeta del proyecto. Usan los paquetes <code>dplyr</code>, <code>ggplot2</code>, <code>nlme</code> y <code>emmeans</code>.</p>
@@ -542,15 +565,15 @@ Variedad  15 30 45
 <img src="08-medidas-repetidas_files/figure-html/fig-mixtos-trayectorias-1.png" class="img-fluid figure-img" alt="Cuatro paneles, uno por híbrido. Las líneas finas muestran las parcelas y la gruesa la trayectoria media. Todas las medias aumentan, con menor aumento para HR-ORO." width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mixtos-trayectorias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;9.1: Trayectorias de altura por parcela e híbrido
+Figura&nbsp;10.1: Trayectorias de altura por parcela e híbrido
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="ajustar-un-modelo-con-intercepto-aleatorio" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="ajustar-un-modelo-con-intercepto-aleatorio"><span class="header-section-number">9.4</span> Ajustar un modelo con intercepto aleatorio</h2>
+<section id="ajustar-un-modelo-con-intercepto-aleatorio" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="ajustar-un-modelo-con-intercepto-aleatorio"><span class="header-section-number">10.4</span> Ajustar un modelo con intercepto aleatorio</h2>
 <p>La fórmula <code>Variedad * DDS</code> incluye el híbrido, el momento y su interacción. Con la codificación de referencia usual de R, el intercepto fijo estima la altura media del híbrido de referencia a los 15 DDS. La fórmula <code>~ 1 | Parcela</code> da a cada parcela un desplazamiento propio respecto de la trayectoria de su híbrido. Si el plano de campo documenta un bloqueo u otra estructura de asignación, hay que incorporarla antes de generalizar.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>modelo_base <span class="ot">&lt;-</span> <span class="fu">lme</span>(</span>
@@ -569,8 +592,8 @@ Residual    38.91227 6.237970</code></pre>
 </div>
 </div>
 <p><code>VarCorr()</code> estima, para el modelo inicial, una varianza entre parcelas de aproximadamente 30,7 cm² y una varianza residual de 38,9 cm². La correlación intraclase estimada es 0,44. Este valor describe la asociación supuesta entre cualquier par de fechas de una parcela en el modelo inicial de varianza residual constante.</p>
-<section id="revisar-la-dispersión-antes-de-interpretar" class="level3" data-number="9.4.1">
-<h3 data-number="9.4.1" class="anchored" data-anchor-id="revisar-la-dispersión-antes-de-interpretar"><span class="header-section-number">9.4.1</span> Revisar la dispersión antes de interpretar</h3>
+<section id="revisar-la-dispersión-antes-de-interpretar" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="revisar-la-dispersión-antes-de-interpretar"><span class="header-section-number">10.4.1</span> Revisar la dispersión antes de interpretar</h3>
 <p>El primer modelo usa la misma varianza residual para todos los momentos. Al revisar sus residuos vemos que su dispersión es mayor a los 45 DDS. Probamos un modelo que permite una varianza para las dos primeras mediciones y otra para la última. Conservamos la misma estructura de medias y el mismo intercepto aleatorio. <a href="https://search.r-project.org/CRAN/refmans/nlme/html/varIdent.html">Documentación de <code>varIdent()</code></a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(<span class="fu">residuals</span>(modelo_base, <span class="at">type =</span> <span class="st">"response"</span>), parcelas<span class="sc">$</span>DDS, sd)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -598,8 +621,8 @@ Variedad:DDS     6    24   5.51146  0.0010</code></pre>
 <p>Como ambos modelos usan las mismas observaciones y efectos fijos, se pueden comparar sus ajustes REML. En este ejemplo, el AIC favorece al modelo con dos varianzas. Conviene revisar también los residuos normalizados frente a los ajustados y el gráfico Q–Q. El diagnóstico ayuda a elegir un modelo. La independencia entre parcelas se evalúa a partir del diseño.</p>
 </section>
 </section>
-<section id="comparar-los-cambios-e-interpretar-su-magnitud" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="comparar-los-cambios-e-interpretar-su-magnitud"><span class="header-section-number">9.5</span> Comparar los cambios e interpretar su magnitud</h2>
+<section id="comparar-los-cambios-e-interpretar-su-magnitud" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="comparar-los-cambios-e-interpretar-su-magnitud"><span class="header-section-number">10.5</span> Comparar los cambios e interpretar su magnitud</h2>
 <p>En la tabla del modelo, la interacción <code>Variedad:DDS</code> resume la evidencia de trayectorias diferentes. Para entender de dónde provienen las diferencias estimamos el cambio de 15 a 45 DDS dentro de cada híbrido y luego comparamos esos cuatro cambios por pares. Los intervalos de las comparaciones usan el ajuste de Tukey. <a href="https://rvlenth.github.io/emmeans/articles/interactions.html">Contrastes de interacción con <code>emmeans</code></a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>alturas_estimadas <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(modelo_etapa, <span class="sc">~</span> DDS <span class="sc">|</span> Variedad)</span>
@@ -649,8 +672,8 @@ Conf-level adjustment: tukey method for comparing a family of 4 estimates </code
 </div>
 </div>
 <p>Con los ceros conservados, el aumento de DK-7500 entre las dos mediciones supera al de HR-ORO en aproximadamente <strong>40 cm</strong>. El intervalo ajustado es de aproximadamente <strong>19 a 61 cm</strong>. La comparación se refiere al cambio entre los dos momentos. La interacción global también considera el momento intermedio.</p>
-<section id="sensibilidad-a-los-ceros-registrados" class="level3" data-number="9.5.1">
-<h3 data-number="9.5.1" class="anchored" data-anchor-id="sensibilidad-a-los-ceros-registrados"><span class="header-section-number">9.5.1</span> Sensibilidad a los ceros registrados</h3>
+<section id="sensibilidad-a-los-ceros-registrados" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="sensibilidad-a-los-ceros-registrados"><span class="header-section-number">10.5.1</span> Sensibilidad a los ceros registrados</h3>
 <p>En datos de campo, un cero podría indicar ausencia de una planta o formar parte del registro de crecimiento. Confirme su significado con el protocolo. Comparar todas las alturas registradas y analizar solo las alturas positivas responden a preguntas distintas. La comparación de sensibilidad muestra cuánto depende el resultado de esa elección.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>parcelas_positivas <span class="ot">&lt;-</span> maiz_validado <span class="sc">|&gt;</span></span>
@@ -678,7 +701,7 @@ Conf-level adjustment: tukey method for comparing a family of 4 estimates </code
 <section id="ejercicios" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="ejercicios">Ejercicios</h2>
 <div id="exr-mixtos-maiz" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 9.1</strong></span> <strong>Cómo cambia la conclusión al revisar los datos</strong></p>
+<p><span class="theorem-title"><strong>Ejercicio 10.1</strong></span> <strong>Cómo cambia la conclusión al revisar los datos</strong></p>
 <ol type="a">
 <li>Cuente los ceros por híbrido y momento. Compare esa tabla con el número de plantas registradas por parcela.</li>
 <li>Con <code>modelo_positivo</code>, repita la comparación de cambios entre DK-7500 y HR-ORO. Presente la estimación y su intervalo ajustado junto a los del análisis con ceros.</li>
@@ -686,8 +709,8 @@ Conf-level adjustment: tukey method for comparing a family of 4 estimates </code
 </ol>
 </div>
 <div id="exr-mixtos-peceras" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 9.2</strong></span> <strong>Trasladar el modelo a otro ensayo</strong></p>
-<p>Retome el <a href="05-icph.html#exr-inf1" class="quarto-xref">Ejercicio&nbsp;<span>6.1</span></a>. Identifique qué unidad recibió la dieta de los langostinos y qué variable identifica el tiempo. Escriba la fórmula para comparar trayectorias de peso con un intercepto aleatorio y explique cómo prepararía una fila por unidad y medición.</p>
+<p><span class="theorem-title"><strong>Ejercicio 10.2</strong></span> <strong>Trasladar el modelo a otro ensayo</strong></p>
+<p>Retome el <a href="05-icph.html#exr-inf1" class="quarto-xref">Ejercicio&nbsp;<span>7.1</span></a>. Identifique qué unidad recibió la dieta de los langostinos y qué variable identifica el tiempo. Escriba la fórmula para comparar trayectorias de peso con un intercepto aleatorio y explique cómo prepararía una fila por unidad y medición.</p>
 </div>
 
 
@@ -1535,7 +1558,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./07-DOE.html" class="pagination-link" aria-label="Diseño de experimentos">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

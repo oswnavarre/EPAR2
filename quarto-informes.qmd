@@ -1,0 +1,179 @@
+# Informes y presentaciones con Quarto {#sec-quarto}
+
+Un informe reproducible reúne la pregunta, el código que analiza los datos y la interpretación. Si cambia un dato o una decisión del análisis, el informe se vuelve a generar desde el archivo fuente. En este capítulo prepararemos un informe de la medición inicial del ensayo de langostinos del @exr-inf1. El objetivo es describir el peso por pecera. El ejercicio de inferencia retomará los datos para comparar las dietas al final del seguimiento.
+
+Al terminar podrá organizar un proyecto, escribir y renderizar un informe con R, comprobar que otra persona pueda reconstruirlo y reutilizar una figura en una presentación.
+
+## Del código al informe {#sec-quarto-flujo}
+
+| Elemento | Qué contiene |
+|---|---|
+| Archivo `.qmd` | Metadatos, texto en Markdown y bloques de código. Es el archivo que se edita. |
+| Datos de entrada | Archivos como CSV o Excel que usa el código. Se conservan junto al proyecto. |
+| Salida `.html` | Informe generado al ejecutar el código e integrar sus resultados. Es el archivo que se lee en un navegador. |
+
+En RStudio, abra su proyecto y elija **Archivo → Nuevo archivo → Quarto Document**. Seleccione HTML y el motor Knitr para trabajar con R. Guarde el documento y haga clic en **Render**. Al renderizar, Quarto ejecuta los bloques de R en el orden del documento en una sesión nueva. Por eso el informe debe cargar sus paquetes y crear los objetos que utiliza, incluidos los que ya probó en la consola. Si usa la terminal y tiene `quarto` disponible allí, también puede ejecutar `quarto render informe.qmd`. [Quarto en RStudio](https://quarto.org/docs/tools/rstudio.html).
+
+## Organizar el proyecto
+
+Cree un proyecto de RStudio y guarde el informe en su carpeta principal. Descargue [baseCB.xlsx](DATOS_EPAR/baseCB.xlsx){download="baseCB.xlsx"}, guárdelo dentro de `datos` y conserve su nombre.
+
+````text
+proyecto-langostinos/
+├── datos/
+│   └── baseCB.xlsx
+└── informe.qmd
+````
+
+La ruta `datos/baseCB.xlsx` se interpreta desde la carpeta donde está este informe. La misma estructura se puede mover a otra computadora y la ruta seguirá apuntando al archivo correcto. Para elegir la hoja y revisar las columnas puede retomar la @sec-importar.
+
+## Escribir un primer informe {#sec-quarto-informe}
+
+Un archivo Quarto comienza con un encabezado **YAML**, delimitado por dos líneas de guiones. Allí se indica el título, el idioma, el formato de salida y algunas opciones. Después vienen los encabezados y párrafos en Markdown. Cada bloque `{r}` ejecuta código R. Las líneas que empiezan con `#|` configuran ese bloque.
+
+Copie el ejemplo completo en `informe.qmd`. Instale `readxl`, `dplyr` y `ggplot2` si todavía no están disponibles en su instalación de R. El gráfico muestra una media por pecera, porque la pecera es la unidad a la que se asignó la dieta. La tabla también registra cuántos pesos válidos contribuyen a cada media.
+
+````markdown
+---
+title: "Peso inicial de los langostinos"
+lang: es
+format: html
+execute:
+  echo: true
+  message: false
+---
+
+## Pregunta
+
+¿Cómo se distribuye el peso medio inicial de los langostinos entre las peceras?
+Usamos la hoja *Langostinos* del archivo *baseCB.xlsx*.
+
+```{{r}}
+#| label: preparar-pesos
+
+library(readxl)
+library(dplyr)
+library(ggplot2)
+
+langostinos <- read_excel("datos/baseCB.xlsx", sheet = "Langostinos") |>
+  mutate(Fecha = as.Date(Fecha))
+
+inicio <- min(langostinos$Fecha, na.rm = TRUE)
+
+por_pecera <- langostinos |>
+  filter(Fecha == inicio) |>
+  group_by(Tratamiento, Pecera) |>
+  summarise(
+    Pesos_validos = sum(!is.na(Peso)),
+    Peso_medio_g = if (any(!is.na(Peso))) mean(Peso, na.rm = TRUE) else NA_real_,
+    .groups = "drop"
+  )
+```
+
+## Resultados
+
+La tabla indica cuántos pesos válidos contribuyen a la media de cada pecera.
+
+```{{r}}
+#| label: tabla-pesos
+
+knitr::kable(por_pecera, digits = 2,
+             col.names = c("Dieta", "Pecera", "Pesos válidos", "Peso medio (g)"))
+```
+
+Cada punto en la @fig-peso-inicial representa una pecera.
+
+```{{r}}
+#| label: fig-peso-inicial
+#| fig-cap: "Peso medio de los langostinos en la primera fecha, por pecera y dieta."
+#| fig-alt: "Gráfico de puntos del peso medio inicial de cada pecera, agrupado por dieta."
+#| fig-width: 6
+#| fig-height: 3.5
+
+ggplot(por_pecera, aes(x = factor(Pecera), y = Peso_medio_g)) +
+  geom_point(size = 3, colour = "#007276") +
+  facet_wrap(~ Tratamiento, scales = "free_x") +
+  labs(x = "Pecera", y = "Peso medio (g)") +
+  theme_minimal()
+```
+
+## Interpretación
+
+Las medias describen el peso inicial de las seis peceras.
+Los langostinos medidos dentro de una pecera son submuestras.
+Para evaluar la diferencia entre dietas al final del seguimiento
+se necesitaría analizar la última medición.
+````
+
+Al renderizar deberían aparecer seis peceras, tres por dieta. Revise que el texto indique qué representa cada punto y que la tabla y el gráfico expresen el peso en gramos. Para referirse a la figura desde el texto, use `@fig-peso-inicial`. El prefijo `fig-` y la opción `fig-cap` permiten que Quarto numere la figura y resuelva la referencia. [Referencias cruzadas en Quarto](https://quarto.org/docs/authoring/cross-references.html).
+
+### Qué opciones cambiar al reutilizarlo
+
+| Opción | Efecto |
+|---|---|
+| `echo: false` | Oculta el código en la salida. Quarto sigue ejecutándolo. |
+| `eval: false` | Muestra el código, sujeto a `echo`, y deja el bloque sin ejecutar. |
+| `message: false` | Oculta mensajes informativos, como los que aparecen al cargar paquetes. |
+| `fig-cap` y `fig-alt` | Añaden un pie de figura y una descripción accesible, respectivamente. |
+| `embed-resources: true` | Incorpora al HTML los recursos de visualización del informe, como el gráfico generado. |
+
+Durante el trabajo conserve las advertencias visibles y revise su causa. Para entregar el análisis, comparta el `.qmd`, el HTML y la carpeta de recursos que genera Quarto junto al HTML. Incluya los datos autorizados o indique cómo obtenerlos. Un HTML que incorpora la figura permite leer el resultado, mientras que los datos y el archivo fuente permiten reconstruirlo. [Opciones de ejecución](https://quarto.org/docs/computations/execution-options.html) · [HTML con recursos incorporados](https://quarto.org/docs/output-formats/html-basics.html#self-contained).
+
+### Si el informe falla al renderizar
+
+| Mensaje o síntoma | Qué revisar |
+|---|---|
+| No se encuentra el archivo | Compare la ruta escrita con la ubicación del Excel con respecto al `.qmd`. |
+| No se encuentra un objeto | Compruebe que se crea en un bloque anterior que se ejecuta al renderizar. |
+| Falta un paquete | Instálelo en la versión de R que usa RStudio y cárguelo en el informe cuando corresponda. |
+| No se resuelve una referencia a una figura | Compruebe que la etiqueta sea única, empiece por `fig-` y coincida con la referencia en el texto. |
+
+## Crear una presentación con Reveal.js {#sec-quarto-reveal}
+
+Guarde un segundo archivo como `presentacion.qmd` y seleccione `format: revealjs`. Los encabezados de nivel 2 marcan las diapositivas del ejemplo. Use `. . .` para hacer una pausa y `.notes` para incluir notas de quien presenta. [Presentaciones Reveal.js](https://quarto.org/docs/presentations/revealjs/).
+
+````markdown
+---
+title: "Peso inicial de los langostinos"
+lang: es
+format:
+  revealjs:
+    slide-level: 2
+---
+
+## ¿Qué representa cada punto?
+
+Cada punto representa el peso medio inicial de una pecera.
+
+. . .
+
+Los langostinos medidos dentro de cada pecera son submuestras.
+
+::: {.notes}
+Pida al grupo que identifique la unidad experimental y explique su respuesta.
+:::
+
+## ¿Qué comparación queda pendiente?
+
+Comparar el peso medio de las peceras al final del seguimiento.
+````
+
+Para llevar el gráfico del informe a la primera diapositiva, reutilice sus bloques de preparación y gráfico. Coloque el bloque de preparación antes del gráfico y use `echo: false` para dar espacio al resultado. Revise la presentación en el navegador. Para obtener un PDF, active la vista de impresión con `E` y use la opción **Guardar como PDF** del navegador. [Presentar e imprimir en Reveal.js](https://quarto.org/docs/presentations/revealjs/presenting.html).
+
+## Ejercicios {.unnumbered}
+
+::: {#exr-quarto-informe}
+
+**Reproducir y adaptar el informe inicial**
+
+Renderice el informe desde el proyecto y compruebe cuántas peceras aparecen. Cambie el título del gráfico y escriba una interpretación que compare dos peceras en gramos. Renderice de nuevo y compruebe que ambos cambios aparecen en el HTML. Use este archivo como punto de partida para la entrega del @exr-inf1.
+
+:::
+
+::: {#exr-quarto-diapositiva}
+
+**Explicar una figura en clase**
+
+Reutilice el gráfico en la presentación. Escriba una pregunta para que el público interprete la figura antes de mostrar su conclusión. Incluya en las notas la respuesta que espera y cómo explicaría la unidad experimental.
+
+:::

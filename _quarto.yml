@@ -18,6 +18,8 @@ project:
     - DATOS_EPAR/nutricional_24017.xlsx
     - DATOS_EPAR/cacao_dpd.xlsx
     - DATOS_EPAR/data25002.xlsx
+    - materiales/diapositivas/semana-01.html
+    - materiales/diapositivas/semana-01.pdf
 
 lang: es 
 language: es.yml
@@ -32,11 +34,14 @@ book:
     - 02-estdesc.qmd
     - 03-distr.qmd
     - 04-sampling.qmd
+    - quarto-informes.qmd
     - 05-icph.qmd
     - 06-regresion.qmd
     - 07-DOE.qmd
     - 08-medidas-repetidas.qmd
     - references.qmd
+  appendices:
+    - diapositivas.qmd
 
 
 bibliography: references.bib

@@ -1077,7 +1077,7 @@ Usando el conjunto de datos `cacao` del capítulo:
 
 **Revisar un informe de Quarto para comunicar un resultado**
 
-Retome un análisis que ya haya documentado en Quarto, por ejemplo, el @exr-libre, el @exr-inf1 o el @exr-factorial-riego. Elija una pregunta concreta y revise el informe para una persona que debe interpretar el resultado en su contexto agrícola.
+Retome un análisis que ya haya documentado en Quarto, por ejemplo, el @exr-libre, el @exr-inf1 o el @exr-factorial-riego. Elija una pregunta concreta y revise el informe para una persona que debe interpretar el resultado en su contexto agrícola. Si necesita comprobar la estructura del archivo, consulte la @sec-quarto-informe.
 
 a. Trabaje en una copia del archivo `.qmd` que ya preparó. Revise que la pregunta, la unidad experimental o de observación y el origen de los datos queden claros. Si los datos son simulados, indíquelo.
 b. Compruebe que el código permita cargar o generar los datos y reproducir el análisis desde el proyecto. Concentre la presentación en un gráfico o una tabla que responda la pregunta. Revise que las variables, los grupos y las unidades se entiendan con sus etiquetas y la leyenda.

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Diseño de experimentos – Análisis de Datos en Agricultura con R y RStudio</title>
+<title>9&nbsp; Diseño de experimentos – Análisis de Datos en Agricultura con R y RStudio</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -157,7 +157,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-DOE.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-DOE.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -220,26 +220,32 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./quarto-informes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Informes y presentaciones con Quarto</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./05-icph.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estadística Inferencial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estadística Inferencial</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-regresion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-DOE.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-medidas-repetidas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -248,6 +254,23 @@ window.Quarto = {
  <span class="menu-text">Referencias</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apéndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./diapositivas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Diapositivas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -258,120 +281,120 @@ window.Quarto = {
     <h2 id="toc-title">Indice de contenidos</h2>
    
   <ul>
-  <li><a href="#objetivos-del-capítulo" id="toc-objetivos-del-capítulo" class="nav-link active" data-scroll-target="#objetivos-del-capítulo"><span class="header-section-number">8.1</span> Objetivos del capítulo</a></li>
-  <li><a href="#introducción" id="toc-introducción" class="nav-link" data-scroll-target="#introducción"><span class="header-section-number">8.2</span> Introducción</a></li>
-  <li><a href="#conceptos-básicos" id="toc-conceptos-básicos" class="nav-link" data-scroll-target="#conceptos-básicos"><span class="header-section-number">8.3</span> Conceptos básicos</a></li>
-  <li><a href="#sec-principios" id="toc-sec-principios" class="nav-link" data-scroll-target="#sec-principios"><span class="header-section-number">8.4</span> Principios básicos del diseño experimental</a>
+  <li><a href="#objetivos-del-capítulo" id="toc-objetivos-del-capítulo" class="nav-link active" data-scroll-target="#objetivos-del-capítulo"><span class="header-section-number">9.1</span> Objetivos del capítulo</a></li>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link" data-scroll-target="#introducción"><span class="header-section-number">9.2</span> Introducción</a></li>
+  <li><a href="#conceptos-básicos" id="toc-conceptos-básicos" class="nav-link" data-scroll-target="#conceptos-básicos"><span class="header-section-number">9.3</span> Conceptos básicos</a></li>
+  <li><a href="#sec-principios" id="toc-sec-principios" class="nav-link" data-scroll-target="#sec-principios"><span class="header-section-number">9.4</span> Principios básicos del diseño experimental</a>
   <ul>
-  <li><a href="#aleatorización" id="toc-aleatorización" class="nav-link" data-scroll-target="#aleatorización"><span class="header-section-number">8.4.1</span> Aleatorización</a>
+  <li><a href="#aleatorización" id="toc-aleatorización" class="nav-link" data-scroll-target="#aleatorización"><span class="header-section-number">9.4.1</span> Aleatorización</a>
   <ul class="collapse">
   <li><a href="#demo-interactiva-aleatorización-de-tratamientos" id="toc-demo-interactiva-aleatorización-de-tratamientos" class="nav-link" data-scroll-target="#demo-interactiva-aleatorización-de-tratamientos">Demo interactiva: aleatorización de tratamientos</a></li>
   </ul></li>
-  <li><a href="#repetición" id="toc-repetición" class="nav-link" data-scroll-target="#repetición"><span class="header-section-number">8.4.2</span> Repetición</a></li>
-  <li><a href="#bloqueo" id="toc-bloqueo" class="nav-link" data-scroll-target="#bloqueo"><span class="header-section-number">8.4.3</span> Bloqueo</a></li>
+  <li><a href="#repetición" id="toc-repetición" class="nav-link" data-scroll-target="#repetición"><span class="header-section-number">9.4.2</span> Repetición</a></li>
+  <li><a href="#bloqueo" id="toc-bloqueo" class="nav-link" data-scroll-target="#bloqueo"><span class="header-section-number">9.4.3</span> Bloqueo</a></li>
   </ul></li>
-  <li><a href="#sec-dca" id="toc-sec-dca" class="nav-link" data-scroll-target="#sec-dca"><span class="header-section-number">8.5</span> Diseño completamente al azar (DCA)</a>
+  <li><a href="#sec-dca" id="toc-sec-dca" class="nav-link" data-scroll-target="#sec-dca"><span class="header-section-number">9.5</span> Diseño completamente al azar (DCA)</a>
   <ul>
-  <li><a href="#ventajas-y-limitaciones" id="toc-ventajas-y-limitaciones" class="nav-link" data-scroll-target="#ventajas-y-limitaciones"><span class="header-section-number">8.5.1</span> Ventajas y limitaciones</a></li>
-  <li><a href="#modelo-matemático" id="toc-modelo-matemático" class="nav-link" data-scroll-target="#modelo-matemático"><span class="header-section-number">8.5.2</span> Modelo matemático</a></li>
-  <li><a href="#generación-del-diseño-en-r-con-agricolae" id="toc-generación-del-diseño-en-r-con-agricolae" class="nav-link" data-scroll-target="#generación-del-diseño-en-r-con-agricolae"><span class="header-section-number">8.5.3</span> Generación del diseño en R con <code>agricolae</code></a></li>
+  <li><a href="#ventajas-y-limitaciones" id="toc-ventajas-y-limitaciones" class="nav-link" data-scroll-target="#ventajas-y-limitaciones"><span class="header-section-number">9.5.1</span> Ventajas y limitaciones</a></li>
+  <li><a href="#modelo-matemático" id="toc-modelo-matemático" class="nav-link" data-scroll-target="#modelo-matemático"><span class="header-section-number">9.5.2</span> Modelo matemático</a></li>
+  <li><a href="#generación-del-diseño-en-r-con-agricolae" id="toc-generación-del-diseño-en-r-con-agricolae" class="nav-link" data-scroll-target="#generación-del-diseño-en-r-con-agricolae"><span class="header-section-number">9.5.3</span> Generación del diseño en R con <code>agricolae</code></a></li>
   </ul></li>
-  <li><a href="#sec-anova" id="toc-sec-anova" class="nav-link" data-scroll-target="#sec-anova"><span class="header-section-number">8.6</span> Análisis de Varianza (ANOVA, ANDEVA)</a>
+  <li><a href="#sec-anova" id="toc-sec-anova" class="nav-link" data-scroll-target="#sec-anova"><span class="header-section-number">9.6</span> Análisis de Varianza (ANOVA, ANDEVA)</a>
   <ul>
-  <li><a href="#modelos-para-el-análisis-de-varianza" id="toc-modelos-para-el-análisis-de-varianza" class="nav-link" data-scroll-target="#modelos-para-el-análisis-de-varianza"><span class="header-section-number">8.6.1</span> Modelos para el análisis de varianza</a></li>
-  <li><a href="#tabla-anova" id="toc-tabla-anova" class="nav-link" data-scroll-target="#tabla-anova"><span class="header-section-number">8.6.2</span> Tabla ANOVA</a>
+  <li><a href="#modelos-para-el-análisis-de-varianza" id="toc-modelos-para-el-análisis-de-varianza" class="nav-link" data-scroll-target="#modelos-para-el-análisis-de-varianza"><span class="header-section-number">9.6.1</span> Modelos para el análisis de varianza</a></li>
+  <li><a href="#tabla-anova" id="toc-tabla-anova" class="nav-link" data-scroll-target="#tabla-anova"><span class="header-section-number">9.6.2</span> Tabla ANOVA</a>
   <ul class="collapse">
   <li><a href="#demo-interactiva-descomposición-de-la-varianza" id="toc-demo-interactiva-descomposición-de-la-varianza" class="nav-link" data-scroll-target="#demo-interactiva-descomposición-de-la-varianza">Demo interactiva: descomposición de la varianza</a></li>
   </ul></li>
-  <li><a href="#sec-supuestos-anova" id="toc-sec-supuestos-anova" class="nav-link" data-scroll-target="#sec-supuestos-anova"><span class="header-section-number">8.6.3</span> Supuestos del ANOVA</a></li>
-  <li><a href="#robustez-del-anova" id="toc-robustez-del-anova" class="nav-link" data-scroll-target="#robustez-del-anova"><span class="header-section-number">8.6.4</span> Robustez del ANOVA</a>
+  <li><a href="#sec-supuestos-anova" id="toc-sec-supuestos-anova" class="nav-link" data-scroll-target="#sec-supuestos-anova"><span class="header-section-number">9.6.3</span> Supuestos del ANOVA</a></li>
+  <li><a href="#robustez-del-anova" id="toc-robustez-del-anova" class="nav-link" data-scroll-target="#robustez-del-anova"><span class="header-section-number">9.6.4</span> Robustez del ANOVA</a>
   <ul class="collapse">
   <li><a href="#demo-interactiva-distribución-f-y-región-de-rechazo" id="toc-demo-interactiva-distribución-f-y-región-de-rechazo" class="nav-link" data-scroll-target="#demo-interactiva-distribución-f-y-región-de-rechazo">Demo interactiva: distribución F y región de rechazo</a></li>
   </ul></li>
-  <li><a href="#sec-transf" id="toc-sec-transf" class="nav-link" data-scroll-target="#sec-transf"><span class="header-section-number">8.6.5</span> Transformaciones de datos</a></li>
+  <li><a href="#sec-transf" id="toc-sec-transf" class="nav-link" data-scroll-target="#sec-transf"><span class="header-section-number">9.6.5</span> Transformaciones de datos</a></li>
   </ul></li>
-  <li><a href="#ejemplo-de-dca-desarrollado-en-r" id="toc-ejemplo-de-dca-desarrollado-en-r" class="nav-link" data-scroll-target="#ejemplo-de-dca-desarrollado-en-r"><span class="header-section-number">8.7</span> Ejemplo de DCA desarrollado en R</a>
+  <li><a href="#ejemplo-de-dca-desarrollado-en-r" id="toc-ejemplo-de-dca-desarrollado-en-r" class="nav-link" data-scroll-target="#ejemplo-de-dca-desarrollado-en-r"><span class="header-section-number">9.7</span> Ejemplo de DCA desarrollado en R</a>
   <ul>
-  <li><a href="#altura-a-los-56-días" id="toc-altura-a-los-56-días" class="nav-link" data-scroll-target="#altura-a-los-56-días"><span class="header-section-number">8.7.1</span> Altura a los 56 días</a></li>
-  <li><a href="#anova-del-rendimiento-por-parcela" id="toc-anova-del-rendimiento-por-parcela" class="nav-link" data-scroll-target="#anova-del-rendimiento-por-parcela"><span class="header-section-number">8.7.2</span> ANOVA del rendimiento por parcela</a></li>
+  <li><a href="#altura-a-los-56-días" id="toc-altura-a-los-56-días" class="nav-link" data-scroll-target="#altura-a-los-56-días"><span class="header-section-number">9.7.1</span> Altura a los 56 días</a></li>
+  <li><a href="#anova-del-rendimiento-por-parcela" id="toc-anova-del-rendimiento-por-parcela" class="nav-link" data-scroll-target="#anova-del-rendimiento-por-parcela"><span class="header-section-number">9.7.2</span> ANOVA del rendimiento por parcela</a></li>
   </ul></li>
-  <li><a href="#sec-pcm" id="toc-sec-pcm" class="nav-link" data-scroll-target="#sec-pcm"><span class="header-section-number">8.8</span> Pruebas de comparaciones múltiples de medias</a>
+  <li><a href="#sec-pcm" id="toc-sec-pcm" class="nav-link" data-scroll-target="#sec-pcm"><span class="header-section-number">9.8</span> Pruebas de comparaciones múltiples de medias</a>
   <ul>
-  <li><a href="#contrastes-a-priori" id="toc-contrastes-a-priori" class="nav-link" data-scroll-target="#contrastes-a-priori"><span class="header-section-number">8.8.1</span> Contrastes <em>a priori</em></a>
+  <li><a href="#contrastes-a-priori" id="toc-contrastes-a-priori" class="nav-link" data-scroll-target="#contrastes-a-priori"><span class="header-section-number">9.8.1</span> Contrastes <em>a priori</em></a>
   <ul class="collapse">
-  <li><a href="#comparaciones-con-un-control-dunnett" id="toc-comparaciones-con-un-control-dunnett" class="nav-link" data-scroll-target="#comparaciones-con-un-control-dunnett"><span class="header-section-number">8.8.1.1</span> Comparaciones con un control (Dunnett)</a></li>
-  <li><a href="#comparaciones-con-el-mejor-hsu" id="toc-comparaciones-con-el-mejor-hsu" class="nav-link" data-scroll-target="#comparaciones-con-el-mejor-hsu"><span class="header-section-number">8.8.1.2</span> Comparaciones con el mejor (Hsu)</a></li>
-  <li><a href="#contrastes-ortogonales" id="toc-contrastes-ortogonales" class="nav-link" data-scroll-target="#contrastes-ortogonales"><span class="header-section-number">8.8.1.3</span> Contrastes ortogonales</a></li>
-  <li><a href="#contrastes-polinomiales" id="toc-contrastes-polinomiales" class="nav-link" data-scroll-target="#contrastes-polinomiales"><span class="header-section-number">8.8.1.4</span> Contrastes polinomiales</a></li>
+  <li><a href="#comparaciones-con-un-control-dunnett" id="toc-comparaciones-con-un-control-dunnett" class="nav-link" data-scroll-target="#comparaciones-con-un-control-dunnett"><span class="header-section-number">9.8.1.1</span> Comparaciones con un control (Dunnett)</a></li>
+  <li><a href="#comparaciones-con-el-mejor-hsu" id="toc-comparaciones-con-el-mejor-hsu" class="nav-link" data-scroll-target="#comparaciones-con-el-mejor-hsu"><span class="header-section-number">9.8.1.2</span> Comparaciones con el mejor (Hsu)</a></li>
+  <li><a href="#contrastes-ortogonales" id="toc-contrastes-ortogonales" class="nav-link" data-scroll-target="#contrastes-ortogonales"><span class="header-section-number">9.8.1.3</span> Contrastes ortogonales</a></li>
+  <li><a href="#contrastes-polinomiales" id="toc-contrastes-polinomiales" class="nav-link" data-scroll-target="#contrastes-polinomiales"><span class="header-section-number">9.8.1.4</span> Contrastes polinomiales</a></li>
   </ul></li>
-  <li><a href="#contrastes-a-posteriori" id="toc-contrastes-a-posteriori" class="nav-link" data-scroll-target="#contrastes-a-posteriori"><span class="header-section-number">8.8.2</span> Contrastes <em>a posteriori</em></a>
+  <li><a href="#contrastes-a-posteriori" id="toc-contrastes-a-posteriori" class="nav-link" data-scroll-target="#contrastes-a-posteriori"><span class="header-section-number">9.8.2</span> Contrastes <em>a posteriori</em></a>
   <ul class="collapse">
-  <li><a href="#estrategia-general" id="toc-estrategia-general" class="nav-link" data-scroll-target="#estrategia-general"><span class="header-section-number">8.8.2.1</span> Estrategia general</a></li>
-  <li><a href="#mínima-diferencia-significativa-de-fisher-lsd" id="toc-mínima-diferencia-significativa-de-fisher-lsd" class="nav-link" data-scroll-target="#mínima-diferencia-significativa-de-fisher-lsd"><span class="header-section-number">8.8.2.2</span> Mínima Diferencia Significativa de Fisher (LSD)</a></li>
-  <li><a href="#tukey-hsd-honestly-significant-difference" id="toc-tukey-hsd-honestly-significant-difference" class="nav-link" data-scroll-target="#tukey-hsd-honestly-significant-difference"><span class="header-section-number">8.8.2.3</span> Tukey HSD (Honestly Significant Difference)</a></li>
-  <li><a href="#bonferroni-y-sidak" id="toc-bonferroni-y-sidak" class="nav-link" data-scroll-target="#bonferroni-y-sidak"><span class="header-section-number">8.8.2.4</span> Bonferroni y Sidak</a></li>
-  <li><a href="#procedimiento-de-scheffé" id="toc-procedimiento-de-scheffé" class="nav-link" data-scroll-target="#procedimiento-de-scheffé"><span class="header-section-number">8.8.2.5</span> Procedimiento de Scheffé</a></li>
-  <li><a href="#resumen-comparativo-de-métodos" id="toc-resumen-comparativo-de-métodos" class="nav-link" data-scroll-target="#resumen-comparativo-de-métodos"><span class="header-section-number">8.8.2.6</span> Resumen comparativo de métodos</a></li>
+  <li><a href="#estrategia-general" id="toc-estrategia-general" class="nav-link" data-scroll-target="#estrategia-general"><span class="header-section-number">9.8.2.1</span> Estrategia general</a></li>
+  <li><a href="#mínima-diferencia-significativa-de-fisher-lsd" id="toc-mínima-diferencia-significativa-de-fisher-lsd" class="nav-link" data-scroll-target="#mínima-diferencia-significativa-de-fisher-lsd"><span class="header-section-number">9.8.2.2</span> Mínima Diferencia Significativa de Fisher (LSD)</a></li>
+  <li><a href="#tukey-hsd-honestly-significant-difference" id="toc-tukey-hsd-honestly-significant-difference" class="nav-link" data-scroll-target="#tukey-hsd-honestly-significant-difference"><span class="header-section-number">9.8.2.3</span> Tukey HSD (Honestly Significant Difference)</a></li>
+  <li><a href="#bonferroni-y-sidak" id="toc-bonferroni-y-sidak" class="nav-link" data-scroll-target="#bonferroni-y-sidak"><span class="header-section-number">9.8.2.4</span> Bonferroni y Sidak</a></li>
+  <li><a href="#procedimiento-de-scheffé" id="toc-procedimiento-de-scheffé" class="nav-link" data-scroll-target="#procedimiento-de-scheffé"><span class="header-section-number">9.8.2.5</span> Procedimiento de Scheffé</a></li>
+  <li><a href="#resumen-comparativo-de-métodos" id="toc-resumen-comparativo-de-métodos" class="nav-link" data-scroll-target="#resumen-comparativo-de-métodos"><span class="header-section-number">9.8.2.6</span> Resumen comparativo de métodos</a></li>
   </ul></li>
-  <li><a href="#comparaciones-múltiples-en-r-con-agricolae" id="toc-comparaciones-múltiples-en-r-con-agricolae" class="nav-link" data-scroll-target="#comparaciones-múltiples-en-r-con-agricolae"><span class="header-section-number">8.8.3</span> Comparaciones múltiples en R con <code>agricolae</code></a></li>
-  <li><a href="#coeficiente-de-variación-cv" id="toc-coeficiente-de-variación-cv" class="nav-link" data-scroll-target="#coeficiente-de-variación-cv"><span class="header-section-number">8.8.4</span> Coeficiente de variación (CV)</a></li>
+  <li><a href="#comparaciones-múltiples-en-r-con-agricolae" id="toc-comparaciones-múltiples-en-r-con-agricolae" class="nav-link" data-scroll-target="#comparaciones-múltiples-en-r-con-agricolae"><span class="header-section-number">9.8.3</span> Comparaciones múltiples en R con <code>agricolae</code></a></li>
+  <li><a href="#coeficiente-de-variación-cv" id="toc-coeficiente-de-variación-cv" class="nav-link" data-scroll-target="#coeficiente-de-variación-cv"><span class="header-section-number">9.8.4</span> Coeficiente de variación (CV)</a></li>
   <li><a href="#demo-interactiva-potencia-del-anova-y-tamaño-de-muestra" id="toc-demo-interactiva-potencia-del-anova-y-tamaño-de-muestra" class="nav-link" data-scroll-target="#demo-interactiva-potencia-del-anova-y-tamaño-de-muestra">Demo interactiva: potencia del ANOVA y tamaño de muestra</a></li>
   </ul></li>
-  <li><a href="#sec-dbca" id="toc-sec-dbca" class="nav-link" data-scroll-target="#sec-dbca"><span class="header-section-number">8.9</span> Diseño de bloques completos al azar (DBCA)</a>
+  <li><a href="#sec-dbca" id="toc-sec-dbca" class="nav-link" data-scroll-target="#sec-dbca"><span class="header-section-number">9.9</span> Diseño de bloques completos al azar (DBCA)</a>
   <ul>
-  <li><a href="#cuándo-usar-el-dbca" id="toc-cuándo-usar-el-dbca" class="nav-link" data-scroll-target="#cuándo-usar-el-dbca"><span class="header-section-number">8.9.1</span> ¿Cuándo usar el DBCA?</a></li>
-  <li><a href="#estructura-del-diseño" id="toc-estructura-del-diseño" class="nav-link" data-scroll-target="#estructura-del-diseño"><span class="header-section-number">8.9.2</span> Estructura del diseño</a></li>
-  <li><a href="#modelo-matemático-1" id="toc-modelo-matemático-1" class="nav-link" data-scroll-target="#modelo-matemático-1"><span class="header-section-number">8.9.3</span> Modelo matemático</a></li>
-  <li><a href="#tabla-anova-para-el-dbca" id="toc-tabla-anova-para-el-dbca" class="nav-link" data-scroll-target="#tabla-anova-para-el-dbca"><span class="header-section-number">8.9.4</span> Tabla ANOVA para el DBCA</a></li>
-  <li><a href="#eficiencia-relativa-del-dbca-respecto-al-dca" id="toc-eficiencia-relativa-del-dbca-respecto-al-dca" class="nav-link" data-scroll-target="#eficiencia-relativa-del-dbca-respecto-al-dca"><span class="header-section-number">8.9.5</span> Eficiencia relativa del DBCA respecto al DCA</a></li>
-  <li><a href="#generación-del-diseño-y-análisis-en-r" id="toc-generación-del-diseño-y-análisis-en-r" class="nav-link" data-scroll-target="#generación-del-diseño-y-análisis-en-r"><span class="header-section-number">8.9.6</span> Generación del diseño y análisis en R</a></li>
-  <li><a href="#ejemplo-análisis-de-rendimiento-con-bloques" id="toc-ejemplo-análisis-de-rendimiento-con-bloques" class="nav-link" data-scroll-target="#ejemplo-análisis-de-rendimiento-con-bloques"><span class="header-section-number">8.9.7</span> Ejemplo: análisis de rendimiento con bloques</a>
+  <li><a href="#cuándo-usar-el-dbca" id="toc-cuándo-usar-el-dbca" class="nav-link" data-scroll-target="#cuándo-usar-el-dbca"><span class="header-section-number">9.9.1</span> ¿Cuándo usar el DBCA?</a></li>
+  <li><a href="#estructura-del-diseño" id="toc-estructura-del-diseño" class="nav-link" data-scroll-target="#estructura-del-diseño"><span class="header-section-number">9.9.2</span> Estructura del diseño</a></li>
+  <li><a href="#modelo-matemático-1" id="toc-modelo-matemático-1" class="nav-link" data-scroll-target="#modelo-matemático-1"><span class="header-section-number">9.9.3</span> Modelo matemático</a></li>
+  <li><a href="#tabla-anova-para-el-dbca" id="toc-tabla-anova-para-el-dbca" class="nav-link" data-scroll-target="#tabla-anova-para-el-dbca"><span class="header-section-number">9.9.4</span> Tabla ANOVA para el DBCA</a></li>
+  <li><a href="#eficiencia-relativa-del-dbca-respecto-al-dca" id="toc-eficiencia-relativa-del-dbca-respecto-al-dca" class="nav-link" data-scroll-target="#eficiencia-relativa-del-dbca-respecto-al-dca"><span class="header-section-number">9.9.5</span> Eficiencia relativa del DBCA respecto al DCA</a></li>
+  <li><a href="#generación-del-diseño-y-análisis-en-r" id="toc-generación-del-diseño-y-análisis-en-r" class="nav-link" data-scroll-target="#generación-del-diseño-y-análisis-en-r"><span class="header-section-number">9.9.6</span> Generación del diseño y análisis en R</a></li>
+  <li><a href="#ejemplo-análisis-de-rendimiento-con-bloques" id="toc-ejemplo-análisis-de-rendimiento-con-bloques" class="nav-link" data-scroll-target="#ejemplo-análisis-de-rendimiento-con-bloques"><span class="header-section-number">9.9.7</span> Ejemplo: análisis de rendimiento con bloques</a>
   <ul class="collapse">
-  <li><a href="#practica-arroz" id="toc-practica-arroz" class="nav-link" data-scroll-target="#practica-arroz"><span class="header-section-number">8.9.7.1</span> Práctica guiada. Comparar variedades de arroz</a></li>
+  <li><a href="#practica-arroz" id="toc-practica-arroz" class="nav-link" data-scroll-target="#practica-arroz"><span class="header-section-number">9.9.7.1</span> Práctica guiada. Comparar variedades de arroz</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#sec-cl" id="toc-sec-cl" class="nav-link" data-scroll-target="#sec-cl"><span class="header-section-number">8.10</span> Diseño de cuadrado latino (CL)</a>
+  <li><a href="#sec-cl" id="toc-sec-cl" class="nav-link" data-scroll-target="#sec-cl"><span class="header-section-number">9.10</span> Diseño de cuadrado latino (CL)</a>
   <ul>
-  <li><a href="#estructura-del-diseño-1" id="toc-estructura-del-diseño-1" class="nav-link" data-scroll-target="#estructura-del-diseño-1"><span class="header-section-number">8.10.1</span> Estructura del diseño</a></li>
-  <li><a href="#modelo-matemático-2" id="toc-modelo-matemático-2" class="nav-link" data-scroll-target="#modelo-matemático-2"><span class="header-section-number">8.10.2</span> Modelo matemático</a></li>
-  <li><a href="#tabla-anova-para-el-cuadrado-latino" id="toc-tabla-anova-para-el-cuadrado-latino" class="nav-link" data-scroll-target="#tabla-anova-para-el-cuadrado-latino"><span class="header-section-number">8.10.3</span> Tabla ANOVA para el cuadrado latino</a></li>
-  <li><a href="#generación-en-r-con-agricolae" id="toc-generación-en-r-con-agricolae" class="nav-link" data-scroll-target="#generación-en-r-con-agricolae"><span class="header-section-number">8.10.4</span> Generación en R con <code>agricolae</code></a></li>
+  <li><a href="#estructura-del-diseño-1" id="toc-estructura-del-diseño-1" class="nav-link" data-scroll-target="#estructura-del-diseño-1"><span class="header-section-number">9.10.1</span> Estructura del diseño</a></li>
+  <li><a href="#modelo-matemático-2" id="toc-modelo-matemático-2" class="nav-link" data-scroll-target="#modelo-matemático-2"><span class="header-section-number">9.10.2</span> Modelo matemático</a></li>
+  <li><a href="#tabla-anova-para-el-cuadrado-latino" id="toc-tabla-anova-para-el-cuadrado-latino" class="nav-link" data-scroll-target="#tabla-anova-para-el-cuadrado-latino"><span class="header-section-number">9.10.3</span> Tabla ANOVA para el cuadrado latino</a></li>
+  <li><a href="#generación-en-r-con-agricolae" id="toc-generación-en-r-con-agricolae" class="nav-link" data-scroll-target="#generación-en-r-con-agricolae"><span class="header-section-number">9.10.4</span> Generación en R con <code>agricolae</code></a></li>
   <li><a href="#demo-interactiva-distribución-de-tratamientos-según-diseño" id="toc-demo-interactiva-distribución-de-tratamientos-según-diseño" class="nav-link" data-scroll-target="#demo-interactiva-distribución-de-tratamientos-según-diseño">Demo interactiva: distribución de tratamientos según diseño</a></li>
   </ul></li>
-  <li><a href="#sec-factorial" id="toc-sec-factorial" class="nav-link" data-scroll-target="#sec-factorial"><span class="header-section-number">8.11</span> Diseño factorial</a>
+  <li><a href="#sec-factorial" id="toc-sec-factorial" class="nav-link" data-scroll-target="#sec-factorial"><span class="header-section-number">9.11</span> Diseño factorial</a>
   <ul>
-  <li><a href="#notación-y-estructura" id="toc-notación-y-estructura" class="nav-link" data-scroll-target="#notación-y-estructura"><span class="header-section-number">8.11.1</span> Notación y estructura</a></li>
-  <li><a href="#modelo-matemático-3" id="toc-modelo-matemático-3" class="nav-link" data-scroll-target="#modelo-matemático-3"><span class="header-section-number">8.11.2</span> Modelo matemático</a></li>
-  <li><a href="#tabla-anova-para-el-factorial" id="toc-tabla-anova-para-el-factorial" class="nav-link" data-scroll-target="#tabla-anova-para-el-factorial"><span class="header-section-number">8.11.3</span> Tabla ANOVA para el factorial</a></li>
-  <li><a href="#análisis-factorial-en-r" id="toc-análisis-factorial-en-r" class="nav-link" data-scroll-target="#análisis-factorial-en-r"><span class="header-section-number">8.11.4</span> Análisis factorial en R</a></li>
-  <li><a href="#gráfico-de-interacción" id="toc-gráfico-de-interacción" class="nav-link" data-scroll-target="#gráfico-de-interacción"><span class="header-section-number">8.11.5</span> Gráfico de interacción</a></li>
+  <li><a href="#notación-y-estructura" id="toc-notación-y-estructura" class="nav-link" data-scroll-target="#notación-y-estructura"><span class="header-section-number">9.11.1</span> Notación y estructura</a></li>
+  <li><a href="#modelo-matemático-3" id="toc-modelo-matemático-3" class="nav-link" data-scroll-target="#modelo-matemático-3"><span class="header-section-number">9.11.2</span> Modelo matemático</a></li>
+  <li><a href="#tabla-anova-para-el-factorial" id="toc-tabla-anova-para-el-factorial" class="nav-link" data-scroll-target="#tabla-anova-para-el-factorial"><span class="header-section-number">9.11.3</span> Tabla ANOVA para el factorial</a></li>
+  <li><a href="#análisis-factorial-en-r" id="toc-análisis-factorial-en-r" class="nav-link" data-scroll-target="#análisis-factorial-en-r"><span class="header-section-number">9.11.4</span> Análisis factorial en R</a></li>
+  <li><a href="#gráfico-de-interacción" id="toc-gráfico-de-interacción" class="nav-link" data-scroll-target="#gráfico-de-interacción"><span class="header-section-number">9.11.5</span> Gráfico de interacción</a></li>
   </ul></li>
-  <li><a href="#sec-dpd" id="toc-sec-dpd" class="nav-link" data-scroll-target="#sec-dpd"><span class="header-section-number">8.12</span> Diseño en parcelas divididas (DPD)</a>
+  <li><a href="#sec-dpd" id="toc-sec-dpd" class="nav-link" data-scroll-target="#sec-dpd"><span class="header-section-number">9.12</span> Diseño en parcelas divididas (DPD)</a>
   <ul>
-  <li><a href="#motivación-por-qué-parcelas-divididas" id="toc-motivación-por-qué-parcelas-divididas" class="nav-link" data-scroll-target="#motivación-por-qué-parcelas-divididas"><span class="header-section-number">8.12.1</span> Motivación: ¿por qué parcelas divididas?</a></li>
-  <li><a href="#terminología-del-dpd" id="toc-terminología-del-dpd" class="nav-link" data-scroll-target="#terminología-del-dpd"><span class="header-section-number">8.12.2</span> Terminología del DPD</a></li>
-  <li><a href="#modelo-matemático-4" id="toc-modelo-matemático-4" class="nav-link" data-scroll-target="#modelo-matemático-4"><span class="header-section-number">8.12.3</span> Modelo matemático</a></li>
-  <li><a href="#tabla-anova-para-el-dpd" id="toc-tabla-anova-para-el-dpd" class="nav-link" data-scroll-target="#tabla-anova-para-el-dpd"><span class="header-section-number">8.12.4</span> Tabla ANOVA para el DPD</a></li>
-  <li><a href="#generación-del-diseño-con-agricolae" id="toc-generación-del-diseño-con-agricolae" class="nav-link" data-scroll-target="#generación-del-diseño-con-agricolae"><span class="header-section-number">8.12.5</span> Generación del diseño con <code>agricolae</code></a></li>
-  <li><a href="#análisis-del-dpd-en-r" id="toc-análisis-del-dpd-en-r" class="nav-link" data-scroll-target="#análisis-del-dpd-en-r"><span class="header-section-number">8.12.6</span> Análisis del DPD en R</a></li>
-  <li><a href="#interpretación-de-la-tabla-anova-del-dpd" id="toc-interpretación-de-la-tabla-anova-del-dpd" class="nav-link" data-scroll-target="#interpretación-de-la-tabla-anova-del-dpd"><span class="header-section-number">8.12.7</span> Interpretación de la tabla ANOVA del DPD</a></li>
-  <li><a href="#comparaciones-múltiples-en-el-dpd" id="toc-comparaciones-múltiples-en-el-dpd" class="nav-link" data-scroll-target="#comparaciones-múltiples-en-el-dpd"><span class="header-section-number">8.12.8</span> Comparaciones múltiples en el DPD</a></li>
-  <li><a href="#visualización-del-dpd" id="toc-visualización-del-dpd" class="nav-link" data-scroll-target="#visualización-del-dpd"><span class="header-section-number">8.12.9</span> Visualización del DPD</a></li>
-  <li><a href="#ventajas-y-limitaciones-del-dpd" id="toc-ventajas-y-limitaciones-del-dpd" class="nav-link" data-scroll-target="#ventajas-y-limitaciones-del-dpd"><span class="header-section-number">8.12.10</span> Ventajas y limitaciones del DPD</a></li>
+  <li><a href="#motivación-por-qué-parcelas-divididas" id="toc-motivación-por-qué-parcelas-divididas" class="nav-link" data-scroll-target="#motivación-por-qué-parcelas-divididas"><span class="header-section-number">9.12.1</span> Motivación: ¿por qué parcelas divididas?</a></li>
+  <li><a href="#terminología-del-dpd" id="toc-terminología-del-dpd" class="nav-link" data-scroll-target="#terminología-del-dpd"><span class="header-section-number">9.12.2</span> Terminología del DPD</a></li>
+  <li><a href="#modelo-matemático-4" id="toc-modelo-matemático-4" class="nav-link" data-scroll-target="#modelo-matemático-4"><span class="header-section-number">9.12.3</span> Modelo matemático</a></li>
+  <li><a href="#tabla-anova-para-el-dpd" id="toc-tabla-anova-para-el-dpd" class="nav-link" data-scroll-target="#tabla-anova-para-el-dpd"><span class="header-section-number">9.12.4</span> Tabla ANOVA para el DPD</a></li>
+  <li><a href="#generación-del-diseño-con-agricolae" id="toc-generación-del-diseño-con-agricolae" class="nav-link" data-scroll-target="#generación-del-diseño-con-agricolae"><span class="header-section-number">9.12.5</span> Generación del diseño con <code>agricolae</code></a></li>
+  <li><a href="#análisis-del-dpd-en-r" id="toc-análisis-del-dpd-en-r" class="nav-link" data-scroll-target="#análisis-del-dpd-en-r"><span class="header-section-number">9.12.6</span> Análisis del DPD en R</a></li>
+  <li><a href="#interpretación-de-la-tabla-anova-del-dpd" id="toc-interpretación-de-la-tabla-anova-del-dpd" class="nav-link" data-scroll-target="#interpretación-de-la-tabla-anova-del-dpd"><span class="header-section-number">9.12.7</span> Interpretación de la tabla ANOVA del DPD</a></li>
+  <li><a href="#comparaciones-múltiples-en-el-dpd" id="toc-comparaciones-múltiples-en-el-dpd" class="nav-link" data-scroll-target="#comparaciones-múltiples-en-el-dpd"><span class="header-section-number">9.12.8</span> Comparaciones múltiples en el DPD</a></li>
+  <li><a href="#visualización-del-dpd" id="toc-visualización-del-dpd" class="nav-link" data-scroll-target="#visualización-del-dpd"><span class="header-section-number">9.12.9</span> Visualización del DPD</a></li>
+  <li><a href="#ventajas-y-limitaciones-del-dpd" id="toc-ventajas-y-limitaciones-del-dpd" class="nav-link" data-scroll-target="#ventajas-y-limitaciones-del-dpd"><span class="header-section-number">9.12.10</span> Ventajas y limitaciones del DPD</a></li>
   </ul></li>
-  <li><a href="#sec-verificacion" id="toc-sec-verificacion" class="nav-link" data-scroll-target="#sec-verificacion"><span class="header-section-number">8.13</span> Supuestos del ANOVA: verificación y alternativas</a></li>
-  <li><a href="#sec-nonpar" id="toc-sec-nonpar" class="nav-link" data-scroll-target="#sec-nonpar"><span class="header-section-number">8.14</span> Pruebas no paramétricas equivalentes al ANOVA</a>
+  <li><a href="#sec-verificacion" id="toc-sec-verificacion" class="nav-link" data-scroll-target="#sec-verificacion"><span class="header-section-number">9.13</span> Supuestos del ANOVA: verificación y alternativas</a></li>
+  <li><a href="#sec-nonpar" id="toc-sec-nonpar" class="nav-link" data-scroll-target="#sec-nonpar"><span class="header-section-number">9.14</span> Pruebas no paramétricas equivalentes al ANOVA</a>
   <ul>
-  <li><a href="#cuándo-usar-pruebas-no-paramétricas" id="toc-cuándo-usar-pruebas-no-paramétricas" class="nav-link" data-scroll-target="#cuándo-usar-pruebas-no-paramétricas"><span class="header-section-number">8.14.1</span> ¿Cuándo usar pruebas no paramétricas?</a></li>
-  <li><a href="#equivalencias-paramétricas-y-no-paramétricas" id="toc-equivalencias-paramétricas-y-no-paramétricas" class="nav-link" data-scroll-target="#equivalencias-paramétricas-y-no-paramétricas"><span class="header-section-number">8.14.2</span> Equivalencias paramétricas y no paramétricas</a></li>
-  <li><a href="#prueba-de-kruskal-wallis" id="toc-prueba-de-kruskal-wallis" class="nav-link" data-scroll-target="#prueba-de-kruskal-wallis"><span class="header-section-number">8.14.3</span> Prueba de Kruskal-Wallis</a></li>
-  <li><a href="#prueba-de-friedman" id="toc-prueba-de-friedman" class="nav-link" data-scroll-target="#prueba-de-friedman"><span class="header-section-number">8.14.4</span> Prueba de Friedman</a></li>
-  <li><a href="#sec-posthoc-np" id="toc-sec-posthoc-np" class="nav-link" data-scroll-target="#sec-posthoc-np"><span class="header-section-number">8.14.5</span> Pruebas post hoc no paramétricas</a>
+  <li><a href="#cuándo-usar-pruebas-no-paramétricas" id="toc-cuándo-usar-pruebas-no-paramétricas" class="nav-link" data-scroll-target="#cuándo-usar-pruebas-no-paramétricas"><span class="header-section-number">9.14.1</span> ¿Cuándo usar pruebas no paramétricas?</a></li>
+  <li><a href="#equivalencias-paramétricas-y-no-paramétricas" id="toc-equivalencias-paramétricas-y-no-paramétricas" class="nav-link" data-scroll-target="#equivalencias-paramétricas-y-no-paramétricas"><span class="header-section-number">9.14.2</span> Equivalencias paramétricas y no paramétricas</a></li>
+  <li><a href="#prueba-de-kruskal-wallis" id="toc-prueba-de-kruskal-wallis" class="nav-link" data-scroll-target="#prueba-de-kruskal-wallis"><span class="header-section-number">9.14.3</span> Prueba de Kruskal-Wallis</a></li>
+  <li><a href="#prueba-de-friedman" id="toc-prueba-de-friedman" class="nav-link" data-scroll-target="#prueba-de-friedman"><span class="header-section-number">9.14.4</span> Prueba de Friedman</a></li>
+  <li><a href="#sec-posthoc-np" id="toc-sec-posthoc-np" class="nav-link" data-scroll-target="#sec-posthoc-np"><span class="header-section-number">9.14.5</span> Pruebas post hoc no paramétricas</a>
   <ul class="collapse">
-  <li><a href="#prueba-de-dunn" id="toc-prueba-de-dunn" class="nav-link" data-scroll-target="#prueba-de-dunn"><span class="header-section-number">8.14.5.1</span> Prueba de Dunn</a></li>
+  <li><a href="#prueba-de-dunn" id="toc-prueba-de-dunn" class="nav-link" data-scroll-target="#prueba-de-dunn"><span class="header-section-number">9.14.5.1</span> Prueba de Dunn</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#sec-resumen-doe" id="toc-sec-resumen-doe" class="nav-link" data-scroll-target="#sec-resumen-doe"><span class="header-section-number">8.15</span> Resumen comparativo de diseños</a>
+  <li><a href="#sec-resumen-doe" id="toc-sec-resumen-doe" class="nav-link" data-scroll-target="#sec-resumen-doe"><span class="header-section-number">9.15</span> Resumen comparativo de diseños</a>
   <ul>
   <li><a href="#demo-interactiva.-del-diseño-a-la-conclusión" id="toc-demo-interactiva.-del-diseño-a-la-conclusión" class="nav-link" data-scroll-target="#demo-interactiva.-del-diseño-a-la-conclusión">Demo interactiva. Del diseño a la conclusión</a></li>
   </ul></li>
@@ -384,7 +407,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="doe" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span></h1>
+<h1 class="title"><span id="doe" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diseño de experimentos</span></span></h1>
 </div>
 
 
@@ -401,8 +424,8 @@ window.Quarto = {
 </header>
 
 
-<section id="objetivos-del-capítulo" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="objetivos-del-capítulo"><span class="header-section-number">8.1</span> Objetivos del capítulo</h2>
+<section id="objetivos-del-capítulo" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="objetivos-del-capítulo"><span class="header-section-number">9.1</span> Objetivos del capítulo</h2>
 <p>Al finalizar este capítulo, el estudiante será capaz de:</p>
 <ol type="1">
 <li>Explicar la importancia del diseño experimental en la investigación agrícola y su papel en el control de la variabilidad.</li>
@@ -416,8 +439,8 @@ window.Quarto = {
 </ol>
 <hr>
 </section>
-<section id="introducción" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="introducción"><span class="header-section-number">8.2</span> Introducción</h2>
+<section id="introducción" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="introducción"><span class="header-section-number">9.2</span> Introducción</h2>
 <p>En investigación agrícola, las diferencias observadas entre tratamientos no siempre se deben exclusivamente al tratamiento que se desea evaluar. En un experimento de campo, variables como la fertilidad del suelo, la humedad, la sombra, la presencia de malezas, la presión de plagas o pequeñas variaciones en el manejo agronómico pueden influir sobre la respuesta observada. Por esta razón, para obtener conclusiones válidas no basta con aplicar tratamientos y comparar resultados: es necesario planificar cuidadosamente cómo se asignarán los tratamientos a las unidades experimentales y cómo se controlará la variabilidad natural del ambiente.</p>
 <p>Supongamos que se desea comparar dos variedades de maíz: una variedad estándar ya conocida, a la que llamaremos V1, y una variedad nueva, a la que llamaremos V2. Una posibilidad aparentemente sencilla sería sembrar la mitad de un campo con V1 y la otra mitad con V2, manejar ambas zonas de la misma manera durante todo el ciclo y, al final, comparar el rendimiento obtenido. Si la variedad nueva produce un 20 % más que la variedad estándar, podría pensarse que V2 es superior. Sin embargo, esta conclusión no sería necesariamente correcta. La diferencia observada podría deberse, total o parcialmente, a otras causas:</p>
 <ul>
@@ -434,8 +457,8 @@ window.Quarto = {
 <p>En la <a href="01-concepts.html#sec-tipest" class="quarto-xref"><span>Sección 2.6</span></a> se presentaron los tipos de estudio. En este capítulo se desarrollan los principios básicos del diseño experimental y los principales diseños utilizados en agricultura, así como su relación con el análisis de varianza y la comparación de tratamientos.</p>
 <hr>
 </section>
-<section id="conceptos-básicos" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="conceptos-básicos"><span class="header-section-number">8.3</span> Conceptos básicos</h2>
+<section id="conceptos-básicos" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="conceptos-básicos"><span class="header-section-number">9.3</span> Conceptos básicos</h2>
 <p>Antes de estudiar los distintos diseños experimentales, es necesario definir algunos conceptos fundamentales que aparecen con frecuencia en la planificación y análisis de experimentos agrícolas.</p>
 <p><strong>1. Unidad experimental</strong></p>
 <p>La unidad experimental es el objeto o espacio al cual se aplica un tratamiento de manera independiente y sobre el cual se evalúa la respuesta del experimento. Dependiendo del tipo de estudio, la unidad experimental puede ser un animal, un árbol, una planta individual o una parcela de terreno. En experimentos de campo es común que la unidad experimental sea una parcela.</p>
@@ -526,18 +549,18 @@ window.Quarto = {
 <p>En muchos experimentos agrícolas se utilizan al menos tres o cuatro repeticiones por tratamiento, aunque en algunos casos pueden requerirse más.</p>
 <hr>
 </section>
-<section id="sec-principios" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="sec-principios"><span class="header-section-number">8.4</span> Principios básicos del diseño experimental</h2>
+<section id="sec-principios" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="sec-principios"><span class="header-section-number">9.4</span> Principios básicos del diseño experimental</h2>
 <p>En el diseño de experimentos, el <strong>control del error experimental</strong> consiste en reducir, en la mayor medida posible, la variabilidad de la respuesta que no se debe a los tratamientos estudiados. Para lograrlo, el diseño experimental se apoya en tres principios fundamentales: <strong>aleatorización, repetición y bloqueo</strong>.</p>
-<section id="aleatorización" class="level3" data-number="8.4.1">
-<h3 data-number="8.4.1" class="anchored" data-anchor-id="aleatorización"><span class="header-section-number">8.4.1</span> Aleatorización</h3>
+<section id="aleatorización" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="aleatorización"><span class="header-section-number">9.4.1</span> Aleatorización</h3>
 <p>La aleatorización consiste en asignar los tratamientos al azar a las unidades experimentales. Su propósito principal es evitar sesgos sistemáticos y distribuir, de la forma más equilibrada posible, las fuentes desconocidas de variación entre los tratamientos.</p>
 <p>En R, una asignación aleatoria simple puede realizarse con la función <code>sample()</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tratamientos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(tratamientos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "A" "C" "B"</code></pre>
+<pre><code>[1] "C" "A" "B"</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -680,8 +703,8 @@ window.Quarto = {
 </div>
 </section>
 </section>
-<section id="repetición" class="level3" data-number="8.4.2">
-<h3 data-number="8.4.2" class="anchored" data-anchor-id="repetición"><span class="header-section-number">8.4.2</span> Repetición</h3>
+<section id="repetición" class="level3" data-number="9.4.2">
+<h3 data-number="9.4.2" class="anchored" data-anchor-id="repetición"><span class="header-section-number">9.4.2</span> Repetición</h3>
 <p>La repetición consiste en aplicar cada tratamiento a varias unidades experimentales independientes. Gracias a la repetición es posible estimar el error experimental y aumentar la precisión de las comparaciones entre tratamientos.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -703,8 +726,8 @@ window.Quarto = {
 </div>
 <p><strong>Ejemplo:</strong> si se desea comparar cuatro variedades de maíz, no es suficiente sembrar una sola parcela por variedad. Se necesitan varias parcelas para cada variedad.</p>
 </section>
-<section id="bloqueo" class="level3" data-number="8.4.3">
-<h3 data-number="8.4.3" class="anchored" data-anchor-id="bloqueo"><span class="header-section-number">8.4.3</span> Bloqueo</h3>
+<section id="bloqueo" class="level3" data-number="9.4.3">
+<h3 data-number="9.4.3" class="anchored" data-anchor-id="bloqueo"><span class="header-section-number">9.4.3</span> Bloqueo</h3>
 <p>El bloqueo o control local consiste en agrupar unidades experimentales similares en bloques y asignar los tratamientos dentro de cada bloque. Su objetivo es controlar fuentes <strong>conocidas</strong> de variación que podrían afectar la respuesta del experimento.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -728,12 +751,12 @@ window.Quarto = {
 <hr>
 </section>
 </section>
-<section id="sec-dca" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="sec-dca"><span class="header-section-number">8.5</span> Diseño completamente al azar (DCA)</h2>
+<section id="sec-dca" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="sec-dca"><span class="header-section-number">9.5</span> Diseño completamente al azar (DCA)</h2>
 <p>El diseño completamente al azar (DCA) es el diseño experimental más simple. En este diseño, los tratamientos se asignan aleatoriamente a las unidades experimentales, de manera que cada unidad tenga la misma probabilidad de recibir cualquiera de los tratamientos.</p>
 <p>El DCA funciona mejor cuando las unidades experimentales son relativamente homogéneas. Por esta razón, suele utilizarse en condiciones muy controladas: ensayos en invernadero, cámaras de crecimiento, laboratorios, o experimentos de campo realizados en áreas muy uniformes.</p>
-<section id="ventajas-y-limitaciones" class="level3" data-number="8.5.1">
-<h3 data-number="8.5.1" class="anchored" data-anchor-id="ventajas-y-limitaciones"><span class="header-section-number">8.5.1</span> Ventajas y limitaciones</h3>
+<section id="ventajas-y-limitaciones" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="ventajas-y-limitaciones"><span class="header-section-number">9.5.1</span> Ventajas y limitaciones</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 40%">
@@ -769,12 +792,12 @@ window.Quarto = {
 </tbody>
 </table>
 </section>
-<section id="modelo-matemático" class="level3" data-number="8.5.2">
-<h3 data-number="8.5.2" class="anchored" data-anchor-id="modelo-matemático"><span class="header-section-number">8.5.2</span> Modelo matemático</h3>
+<section id="modelo-matemático" class="level3" data-number="9.5.2">
+<h3 data-number="9.5.2" class="anchored" data-anchor-id="modelo-matemático"><span class="header-section-number">9.5.2</span> Modelo matemático</h3>
 <p>El modelo matemático del DCA es:</p>
 <p><span id="eq-dca"><span class="math display">\[
 y_{ij} = \mu + \alpha_i + \epsilon_{ij}
-\tag{8.1}\]</span></span></p>
+\tag{9.1}\]</span></span></p>
 <p>donde:</p>
 <ul>
 <li><span class="math inline">\(y_{ij}\)</span> es la respuesta observada en la <span class="math inline">\(j\)</span>-ésima repetición del tratamiento <span class="math inline">\(i\)</span>,</li>
@@ -783,8 +806,8 @@ y_{ij} = \mu + \alpha_i + \epsilon_{ij}
 <li><span class="math inline">\(\epsilon_{ij}\)</span> es el error aleatorio, con <span class="math inline">\(\epsilon_{ij} \sim N(0, \sigma^2)\)</span>.</li>
 </ul>
 </section>
-<section id="generación-del-diseño-en-r-con-agricolae" class="level3" data-number="8.5.3">
-<h3 data-number="8.5.3" class="anchored" data-anchor-id="generación-del-diseño-en-r-con-agricolae"><span class="header-section-number">8.5.3</span> Generación del diseño en R con <code>agricolae</code></h3>
+<section id="generación-del-diseño-en-r-con-agricolae" class="level3" data-number="9.5.3">
+<h3 data-number="9.5.3" class="anchored" data-anchor-id="generación-del-diseño-en-r-con-agricolae"><span class="header-section-number">9.5.3</span> Generación del diseño en R con <code>agricolae</code></h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(agricolae)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -828,8 +851,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 <hr>
 </section>
 </section>
-<section id="sec-anova" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="sec-anova"><span class="header-section-number">8.6</span> Análisis de Varianza (ANOVA, ANDEVA)</h2>
+<section id="sec-anova" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="sec-anova"><span class="header-section-number">9.6</span> Análisis de Varianza (ANOVA, ANDEVA)</h2>
 <p>El <strong>An</strong>álisis <strong>De</strong> <strong>Va</strong>rianza o prueba ANOVA es una técnica utilizada para comparar las medias de más de dos grupos o tratamientos. Su lógica consiste en descomponer la variabilidad total observada en los datos en componentes atribuibles a distintas fuentes:</p>
 <ul>
 <li>la variabilidad <strong>entre tratamientos</strong>, y</li>
@@ -843,13 +866,13 @@ H_1: \exists \; i, \; j \; \text{tal que} \; \mu_i \neq \mu_j
 \end{cases}
 \]</span></p>
 <p>El ANOVA no indica directamente entre cuáles tratamientos existen diferencias, sino únicamente si hay evidencia estadística de que al menos una media es distinta.</p>
-<section id="modelos-para-el-análisis-de-varianza" class="level3" data-number="8.6.1">
-<h3 data-number="8.6.1" class="anchored" data-anchor-id="modelos-para-el-análisis-de-varianza"><span class="header-section-number">8.6.1</span> Modelos para el análisis de varianza</h3>
-<p>Los datos de un experimento de un factor único con <span class="math inline">\(k\)</span> tratamientos y <span class="math inline">\(r\)</span> repeticiones se representan como en la <a href="#tbl-datosanova" class="quarto-xref">Tabla&nbsp;<span>8.1</span></a>:</p>
+<section id="modelos-para-el-análisis-de-varianza" class="level3" data-number="9.6.1">
+<h3 data-number="9.6.1" class="anchored" data-anchor-id="modelos-para-el-análisis-de-varianza"><span class="header-section-number">9.6.1</span> Modelos para el análisis de varianza</h3>
+<p>Los datos de un experimento de un factor único con <span class="math inline">\(k\)</span> tratamientos y <span class="math inline">\(r\)</span> repeticiones se representan como en la <a href="#tbl-datosanova" class="quarto-xref">Tabla&nbsp;<span>9.1</span></a>:</p>
 <div id="tbl-datosanova" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-datosanova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.1: Datos de un experimento de un factor único
+Tabla&nbsp;9.1: Datos de un experimento de un factor único
 </figcaption>
 <div aria-describedby="tbl-datosanova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -899,7 +922,7 @@ Tabla&nbsp;8.1: Datos de un experimento de un factor único
 <p>El <strong>modelo de efectos</strong> es:</p>
 <p><span id="eq-modeff"><span class="math display">\[
 y_{ij} = \mu + \alpha_i + \epsilon_{ij} \quad \forall \; i,j
-\tag{8.2}\]</span></span></p>
+\tag{9.2}\]</span></span></p>
 <p>donde <span class="math inline">\(\mu\)</span> es la media general y <span class="math inline">\(\alpha_i\)</span> es el efecto del tratamiento <span class="math inline">\(i\)</span>.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -918,22 +941,22 @@ y_{ij} = \mu + \alpha_i + \epsilon_{ij} \quad \forall \; i,j
 </div>
 </div>
 </section>
-<section id="tabla-anova" class="level3" data-number="8.6.2">
-<h3 data-number="8.6.2" class="anchored" data-anchor-id="tabla-anova"><span class="header-section-number">8.6.2</span> Tabla ANOVA</h3>
+<section id="tabla-anova" class="level3" data-number="9.6.2">
+<h3 data-number="9.6.2" class="anchored" data-anchor-id="tabla-anova"><span class="header-section-number">9.6.2</span> Tabla ANOVA</h3>
 <p>La variabilidad total se descompone como:</p>
 <p><span id="eq-sct3"><span class="math display">\[
 SCT = SCTr + SCE
-\tag{8.3}\]</span></span></p>
+\tag{9.3}\]</span></span></p>
 <p>donde <span class="math inline">\(SCTr\)</span> es la suma de cuadrados de tratamientos y <span class="math inline">\(SCE\)</span> es la suma de cuadrados del error.</p>
 <p>El estadístico de prueba es:</p>
 <p><span id="eq-fstat"><span class="math display">\[
 F = \frac{MCTr}{MCE} = \frac{SCTr / (k-1)}{SCE / (n-k)}
-\tag{8.4}\]</span></span></p>
-<p>La <a href="#tbl-anova" class="quarto-xref">Tabla&nbsp;<span>8.2</span></a> resume el procedimiento:</p>
+\tag{9.4}\]</span></span></p>
+<p>La <a href="#tbl-anova" class="quarto-xref">Tabla&nbsp;<span>9.2</span></a> resume el procedimiento:</p>
 <div id="tbl-anova" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-anova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.2: Tabla del Análisis de Varianza para un factor único
+Tabla&nbsp;9.2: Tabla del Análisis de Varianza para un factor único
 </figcaption>
 <div aria-describedby="tbl-anova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1123,8 +1146,8 @@ Tip
 <hr>
 </section>
 </section>
-<section id="sec-supuestos-anova" class="level3" data-number="8.6.3">
-<h3 data-number="8.6.3" class="anchored" data-anchor-id="sec-supuestos-anova"><span class="header-section-number">8.6.3</span> Supuestos del ANOVA</h3>
+<section id="sec-supuestos-anova" class="level3" data-number="9.6.3">
+<h3 data-number="9.6.3" class="anchored" data-anchor-id="sec-supuestos-anova"><span class="header-section-number">9.6.3</span> Supuestos del ANOVA</h3>
 <p>Para que las conclusiones del ANOVA sean válidas, deben cumplirse los siguientes supuestos sobre los errores <span class="math inline">\(\epsilon_{ij}\)</span>:</p>
 <ol type="1">
 <li><strong>Independencia</strong>. Los errores correspondientes a unidades experimentales independientes deben ser independientes. Las submuestras y las mediciones repetidas requieren identificar la unidad a la que pertenecen.</li>
@@ -1187,8 +1210,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="robustez-del-anova" class="level3" data-number="8.6.4">
-<h3 data-number="8.6.4" class="anchored" data-anchor-id="robustez-del-anova"><span class="header-section-number">8.6.4</span> Robustez del ANOVA</h3>
+<section id="robustez-del-anova" class="level3" data-number="9.6.4">
+<h3 data-number="9.6.4" class="anchored" data-anchor-id="robustez-del-anova"><span class="header-section-number">9.6.4</span> Robustez del ANOVA</h3>
 <p>La prueba ANOVA es bastante robusta a la violación del supuesto de normalidad cuando los tamaños de los grupos son idénticos y los grados de libertad del error son mayores a 20. Sin embargo, la heterogeneidad de varianzas es un problema importante cuando los tamaños de los grupos son distintos y los grupos son pequeños.</p>
 <section id="demo-interactiva-distribución-f-y-región-de-rechazo" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="demo-interactiva-distribución-f-y-región-de-rechazo">Demo interactiva: distribución F y región de rechazo</h4>
@@ -1313,13 +1336,13 @@ Tip
 <hr>
 </section>
 </section>
-<section id="sec-transf" class="level3" data-number="8.6.5">
-<h3 data-number="8.6.5" class="anchored" data-anchor-id="sec-transf"><span class="header-section-number">8.6.5</span> Transformaciones de datos</h3>
-<p>Cuando los supuestos no se cumplen, una alternativa previa a las pruebas no paramétricas es transformar los datos. La <a href="#tbl-transf" class="quarto-xref">Tabla&nbsp;<span>8.3</span></a> resume las transformaciones más utilizadas.</p>
+<section id="sec-transf" class="level3" data-number="9.6.5">
+<h3 data-number="9.6.5" class="anchored" data-anchor-id="sec-transf"><span class="header-section-number">9.6.5</span> Transformaciones de datos</h3>
+<p>Cuando los supuestos no se cumplen, una alternativa previa a las pruebas no paramétricas es transformar los datos. La <a href="#tbl-transf" class="quarto-xref">Tabla&nbsp;<span>9.3</span></a> resume las transformaciones más utilizadas.</p>
 <div id="tbl-transf" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.3: Transformaciones recomendadas según el tipo de datos
+Tabla&nbsp;9.3: Transformaciones recomendadas según el tipo de datos
 </figcaption>
 <div aria-describedby="tbl-transf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1377,11 +1400,11 @@ Tip
 <hr>
 </section>
 </section>
-<section id="ejemplo-de-dca-desarrollado-en-r" class="level2" data-number="8.7">
-<h2 data-number="8.7" class="anchored" data-anchor-id="ejemplo-de-dca-desarrollado-en-r"><span class="header-section-number">8.7</span> Ejemplo de DCA desarrollado en R</h2>
+<section id="ejemplo-de-dca-desarrollado-en-r" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="ejemplo-de-dca-desarrollado-en-r"><span class="header-section-number">9.7</span> Ejemplo de DCA desarrollado en R</h2>
 <p>Este ejemplo usa el proyecto de Alfredo Aguilar y José C. Flores. Primero describimos la altura a los 56 días después de la siembra. Después analizamos el rendimiento, que está registrado por parcela.</p>
-<section id="altura-a-los-56-días" class="level3" data-number="8.7.1">
-<h3 data-number="8.7.1" class="anchored" data-anchor-id="altura-a-los-56-días"><span class="header-section-number">8.7.1</span> Altura a los 56 días</h3>
+<section id="altura-a-los-56-días" class="level3" data-number="9.7.1">
+<h3 data-number="9.7.1" class="anchored" data-anchor-id="altura-a-los-56-días"><span class="header-section-number">9.7.1</span> Altura a los 56 días</h3>
 <p>La hoja de altura contiene el identificador de planta, pero carece de un código que permita agrupar plantas de la misma parcela. La tabla resume las <strong>plantas medidas</strong>. Para comparar tratamientos mediante ANOVA sería necesario confirmar cómo se asignaron e identificar las unidades experimentales.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
@@ -1459,8 +1482,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="anova-del-rendimiento-por-parcela" class="level3" data-number="8.7.2">
-<h3 data-number="8.7.2" class="anchored" data-anchor-id="anova-del-rendimiento-por-parcela"><span class="header-section-number">8.7.2</span> ANOVA del rendimiento por parcela</h3>
+<section id="anova-del-rendimiento-por-parcela" class="level3" data-number="9.7.2">
+<h3 data-number="9.7.2" class="anchored" data-anchor-id="anova-del-rendimiento-por-parcela"><span class="header-section-number">9.7.2</span> ANOVA del rendimiento por parcela</h3>
 <p>La variable respuesta es el rendimiento en toneladas por hectárea. Para el análisis, cada parcela aporta un valor y cada tratamiento tiene seis registros. El ANOVA de un factor supone que las parcelas recibieron los tratamientos de forma independiente. Antes de interpretar el resultado, revise los gráficos de residuos y contraste la independencia con la asignación de campo.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>rend24004 <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"datos/rend_24004.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"rendimiento_ha"</span>)</span>
@@ -1476,7 +1499,7 @@ Tip
 <div id="tbl-rendaj" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rendaj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.4: Estadística descriptiva del rendimiento
+Tabla&nbsp;9.4: Estadística descriptiva del rendimiento
 </figcaption>
 <div aria-describedby="tbl-rendaj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1539,7 +1562,7 @@ Tabla&nbsp;8.4: Estadística descriptiva del rendimiento
 <img src="07-DOE_files/figure-html/fig-rendaj-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rendaj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;8.1: Rendimiento por tratamiento
+Figura&nbsp;9.1: Rendimiento por tratamiento
 </figcaption>
 </figure>
 </div>
@@ -1573,26 +1596,26 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <hr>
 </section>
 </section>
-<section id="sec-pcm" class="level2" data-number="8.8">
-<h2 data-number="8.8" class="anchored" data-anchor-id="sec-pcm"><span class="header-section-number">8.8</span> Pruebas de comparaciones múltiples de medias</h2>
+<section id="sec-pcm" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="sec-pcm"><span class="header-section-number">9.8</span> Pruebas de comparaciones múltiples de medias</h2>
 <p>Elija las comparaciones que respondan a la pregunta del estudio. Los <strong>contrastes planificados</strong> se definen antes de revisar los resultados y se analizan según el plan del estudio. Para explorar pares después de la prueba global, use un procedimiento con control de multiplicidad que corresponda al objetivo, como Tukey para todos los pares o Dunnett para comparar con un control.</p>
-<section id="contrastes-a-priori" class="level3" data-number="8.8.1">
-<h3 data-number="8.8.1" class="anchored" data-anchor-id="contrastes-a-priori"><span class="header-section-number">8.8.1</span> Contrastes <em>a priori</em></h3>
+<section id="contrastes-a-priori" class="level3" data-number="9.8.1">
+<h3 data-number="9.8.1" class="anchored" data-anchor-id="contrastes-a-priori"><span class="header-section-number">9.8.1</span> Contrastes <em>a priori</em></h3>
 <p>Los <strong>contrastes planificados</strong> se definen antes de observar los datos, con base en hipótesis sustentadas teóricamente.</p>
-<section id="comparaciones-con-un-control-dunnett" class="level4" data-number="8.8.1.1">
-<h4 data-number="8.8.1.1" class="anchored" data-anchor-id="comparaciones-con-un-control-dunnett"><span class="header-section-number">8.8.1.1</span> Comparaciones con un control (Dunnett)</h4>
+<section id="comparaciones-con-un-control-dunnett" class="level4" data-number="9.8.1.1">
+<h4 data-number="9.8.1.1" class="anchored" data-anchor-id="comparaciones-con-un-control-dunnett"><span class="header-section-number">9.8.1.1</span> Comparaciones con un control (Dunnett)</h4>
 <p>Cuando se desea comparar un conjunto de medias, una a una, contra un único tratamiento control, se utiliza el <strong>test de Dunnett</strong>. Es la prueba más potente para este propósito específico. El valor crítico se establece para que la tasa de error experimental sea <span class="math inline">\(\alpha\)</span>:</p>
 <p><span class="math display">\[
 C = d_{(\alpha_e, \, a-1, \, \gamma)} \times S_{\bar{D}}
 \]</span></p>
 <p>donde <span class="math inline">\(S_{\bar{D}}\)</span> es el error estándar de la diferencia entre dos medias, <span class="math inline">\(d\)</span> es el estadístico de Dunnett con <span class="math inline">\(\gamma\)</span> grados de libertad del error y <span class="math inline">\(a\)</span> medias.</p>
 </section>
-<section id="comparaciones-con-el-mejor-hsu" class="level4" data-number="8.8.1.2">
-<h4 data-number="8.8.1.2" class="anchored" data-anchor-id="comparaciones-con-el-mejor-hsu"><span class="header-section-number">8.8.1.2</span> Comparaciones con el mejor (Hsu)</h4>
+<section id="comparaciones-con-el-mejor-hsu" class="level4" data-number="9.8.1.2">
+<h4 data-number="9.8.1.2" class="anchored" data-anchor-id="comparaciones-con-el-mejor-hsu"><span class="header-section-number">9.8.1.2</span> Comparaciones con el mejor (Hsu)</h4>
 <p>El test de Hsu se usa cuando, en lugar de comparar con la media del control, se busca el mejor tratamiento (mayor o menor media). Es un método conservador, pero al reducir el número de comparaciones, aumenta la protección contra el error tipo II.</p>
 </section>
-<section id="contrastes-ortogonales" class="level4" data-number="8.8.1.3">
-<h4 data-number="8.8.1.3" class="anchored" data-anchor-id="contrastes-ortogonales"><span class="header-section-number">8.8.1.3</span> Contrastes ortogonales</h4>
+<section id="contrastes-ortogonales" class="level4" data-number="9.8.1.3">
+<h4 data-number="9.8.1.3" class="anchored" data-anchor-id="contrastes-ortogonales"><span class="header-section-number">9.8.1.3</span> Contrastes ortogonales</h4>
 <p>Dos contrastes <span class="math inline">\(C_1\)</span> y <span class="math inline">\(C_2\)</span> con coeficientes <span class="math inline">\(c_{1i}\)</span> y <span class="math inline">\(c_{2i}\)</span> son <strong>ortogonales</strong> (independientes) si:</p>
 <p><span class="math display">\[
 \sum_{i=1}^k c_{1i} \cdot c_{2i} = 0
@@ -1604,8 +1627,8 @@ C = d_{(\alpha_e, \, a-1, \, \gamma)} \times S_{\bar{D}}
 <li>Se pueden definir máximo <span class="math inline">\(k-1\)</span> contrastes ortogonales si hay <span class="math inline">\(k\)</span> grupos.</li>
 </ol>
 </section>
-<section id="contrastes-polinomiales" class="level4" data-number="8.8.1.4">
-<h4 data-number="8.8.1.4" class="anchored" data-anchor-id="contrastes-polinomiales"><span class="header-section-number">8.8.1.4</span> Contrastes polinomiales</h4>
+<section id="contrastes-polinomiales" class="level4" data-number="9.8.1.4">
+<h4 data-number="9.8.1.4" class="anchored" data-anchor-id="contrastes-polinomiales"><span class="header-section-number">9.8.1.4</span> Contrastes polinomiales</h4>
 <p>Los <strong>contrastes polinomiales</strong> se utilizan cuando los niveles del factor están ordenados cuantitativamente (por ejemplo, dosis de un fertilizante). Sirven para detectar tendencias lineales, cuadráticas o cúbicas.</p>
 <ul>
 <li><strong>Lineal</strong>: verifica si hay un aumento o disminución constante.</li>
@@ -1636,8 +1659,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBQcnVlYmEgYXF1w60gbG9z
 </div>
 </section>
 </section>
-<section id="contrastes-a-posteriori" class="level3" data-number="8.8.2">
-<h3 data-number="8.8.2" class="anchored" data-anchor-id="contrastes-a-posteriori"><span class="header-section-number">8.8.2</span> Contrastes <em>a posteriori</em></h3>
+<section id="contrastes-a-posteriori" class="level3" data-number="9.8.2">
+<h3 data-number="9.8.2" class="anchored" data-anchor-id="contrastes-a-posteriori"><span class="header-section-number">9.8.2</span> Contrastes <em>a posteriori</em></h3>
 <p>Los contrastes <em>a posteriori</em> (también llamados <em>post hoc</em>) son comparaciones que se realizan después del ANOVA, cuando no se tenían hipótesis predefinidas. Se pueden clasificar en dos grandes categorías:</p>
 <ul>
 <li><strong>Liberales</strong>: mayor protección contra errores de tipo II (mayor potencia), menor protección contra errores de tipo I. Ejemplos: Fisher LSD, Walker-Duncan-Bayes.</li>
@@ -1645,8 +1668,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBQcnVlYmEgYXF1w60gbG9z
 </ul>
 <p>El orden de protección frente al error de tipo I, de menor a mayor, es:</p>
 <p><span class="math display">\[\text{LSD} \leq \text{BLSD} &lt; \text{Duncan} &lt; \text{SNK} &lt; \text{Tukey} &lt; \text{Sidak} &lt; \text{Bonferroni} &lt; \text{Scheffé}\]</span></p>
-<section id="estrategia-general" class="level4" data-number="8.8.2.1">
-<h4 data-number="8.8.2.1" class="anchored" data-anchor-id="estrategia-general"><span class="header-section-number">8.8.2.1</span> Estrategia general</h4>
+<section id="estrategia-general" class="level4" data-number="9.8.2.1">
+<h4 data-number="9.8.2.1" class="anchored" data-anchor-id="estrategia-general"><span class="header-section-number">9.8.2.1</span> Estrategia general</h4>
 <p>Para todos los métodos <em>a posteriori</em>:</p>
 <ol type="1">
 <li>Se establece un valor crítico <span class="math inline">\(C\)</span>.</li>
@@ -1655,8 +1678,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBQcnVlYmEgYXF1w60gbG9z
 <li>Los intervalos de confianza se calculan como <span class="math inline">\(\bar{X}_1 - \bar{X}_2 \pm C\)</span>.</li>
 </ol>
 </section>
-<section id="mínima-diferencia-significativa-de-fisher-lsd" class="level4" data-number="8.8.2.2">
-<h4 data-number="8.8.2.2" class="anchored" data-anchor-id="mínima-diferencia-significativa-de-fisher-lsd"><span class="header-section-number">8.8.2.2</span> Mínima Diferencia Significativa de Fisher (LSD)</h4>
+<section id="mínima-diferencia-significativa-de-fisher-lsd" class="level4" data-number="9.8.2.2">
+<h4 data-number="9.8.2.2" class="anchored" data-anchor-id="mínima-diferencia-significativa-de-fisher-lsd"><span class="header-section-number">9.8.2.2</span> Mínima Diferencia Significativa de Fisher (LSD)</h4>
 <p>Es el valor crítico más bajo; el método menos conservador. Se calcula como:</p>
 <p><span class="math display">\[
 \text{MDS} = t_{(\alpha, \, \gamma)} \sqrt{MCE \left(\frac{1}{r_1} + \frac{1}{r_2}\right)} = t\sqrt{\frac{2 \cdot MCE}{r}}
@@ -1676,16 +1699,16 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBQcnVlYmEgYXF1w60gbG9z
 </div>
 </div>
 </section>
-<section id="tukey-hsd-honestly-significant-difference" class="level4" data-number="8.8.2.3">
-<h4 data-number="8.8.2.3" class="anchored" data-anchor-id="tukey-hsd-honestly-significant-difference"><span class="header-section-number">8.8.2.3</span> Tukey HSD (Honestly Significant Difference)</h4>
+<section id="tukey-hsd-honestly-significant-difference" class="level4" data-number="9.8.2.3">
+<h4 data-number="9.8.2.3" class="anchored" data-anchor-id="tukey-hsd-honestly-significant-difference"><span class="header-section-number">9.8.2.3</span> Tukey HSD (Honestly Significant Difference)</h4>
 <p>Hace uso del estadístico <span class="math inline">\(q\)</span> (rango estudentizado):</p>
 <p><span class="math display">\[
 Q = \frac{\bar{X}_i - \bar{X}_k}{\sqrt{MCE / n}}
 \]</span></p>
 <p>El valor crítico se calcula tomando en cuenta el número de tratamientos, lo que lo hace más conservador que el LSD. Es aplicable a comparaciones por pares de medias y puede dar diferencias significativas aunque el valor <span class="math inline">\(F\)</span> en el ANOVA no sea significativo. Requiere el mismo número de observaciones en las medias; la variante <strong>Tukey-Kramer</strong> resuelve el caso de muestras desiguales.</p>
 </section>
-<section id="bonferroni-y-sidak" class="level4" data-number="8.8.2.4">
-<h4 data-number="8.8.2.4" class="anchored" data-anchor-id="bonferroni-y-sidak"><span class="header-section-number">8.8.2.4</span> Bonferroni y Sidak</h4>
+<section id="bonferroni-y-sidak" class="level4" data-number="9.8.2.4">
+<h4 data-number="9.8.2.4" class="anchored" data-anchor-id="bonferroni-y-sidak"><span class="header-section-number">9.8.2.4</span> Bonferroni y Sidak</h4>
 <p>Estos métodos penalizan el valor de significancia <span class="math inline">\(p\)</span> para controlar el error de tipo I por comparaciones múltiples:</p>
 <ul>
 <li><strong>Bonferroni</strong>: <span class="math inline">\(p^* = \dfrac{\alpha}{m}\)</span>, donde <span class="math inline">\(m\)</span> es el número de comparaciones.</li>
@@ -1693,21 +1716,21 @@ Q = \frac{\bar{X}_i - \bar{X}_k}{\sqrt{MCE / n}}
 </ul>
 <p>Bonferroni es más conservador que Sidak. Ambos son útiles para un número bajo de comparaciones. El valor crítico se calcula como en el LSD, pero usando <span class="math inline">\(p^*\)</span>: <span class="math inline">\(t_{(p^*, \gamma)} \sqrt{\dfrac{2 \cdot MCE}{n}}\)</span>.</p>
 </section>
-<section id="procedimiento-de-scheffé" class="level4" data-number="8.8.2.5">
-<h4 data-number="8.8.2.5" class="anchored" data-anchor-id="procedimiento-de-scheffé"><span class="header-section-number">8.8.2.5</span> Procedimiento de Scheffé</h4>
+<section id="procedimiento-de-scheffé" class="level4" data-number="9.8.2.5">
+<h4 data-number="9.8.2.5" class="anchored" data-anchor-id="procedimiento-de-scheffé"><span class="header-section-number">9.8.2.5</span> Procedimiento de Scheffé</h4>
 <p>Es el método más conservador (valor crítico más elevado). Depende del valor <span class="math inline">\(F\)</span> de la ANOVA:</p>
 <p><span class="math display">\[
 C = \sqrt{(k-1) \cdot F_{0.05}} \cdot \sqrt{\left(\frac{1}{n_1}+\frac{1}{n_2}\right) MCE}
 \]</span></p>
 <p>Se recomienda cuando: - Cometer un error de tipo I tiene consecuencias graves. - Se desea comparar contrastes sugeridos por los datos. - El número de comparaciones es grande.</p>
 </section>
-<section id="resumen-comparativo-de-métodos" class="level4" data-number="8.8.2.6">
-<h4 data-number="8.8.2.6" class="anchored" data-anchor-id="resumen-comparativo-de-métodos"><span class="header-section-number">8.8.2.6</span> Resumen comparativo de métodos</h4>
-<p>La <a href="#tbl-mcm" class="quarto-xref">Tabla&nbsp;<span>8.5</span></a> resume las principales características de cada método:</p>
+<section id="resumen-comparativo-de-métodos" class="level4" data-number="9.8.2.6">
+<h4 data-number="9.8.2.6" class="anchored" data-anchor-id="resumen-comparativo-de-métodos"><span class="header-section-number">9.8.2.6</span> Resumen comparativo de métodos</h4>
+<p>La <a href="#tbl-mcm" class="quarto-xref">Tabla&nbsp;<span>9.5</span></a> resume las principales características de cada método:</p>
 <div id="tbl-mcm" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mcm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.5: Resumen de los principales métodos de comparaciones múltiples
+Tabla&nbsp;9.5: Resumen de los principales métodos de comparaciones múltiples
 </figcaption>
 <div aria-describedby="tbl-mcm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1829,8 +1852,8 @@ Tabla&nbsp;8.5: Resumen de los principales métodos de comparaciones múltiples
 </div>
 </section>
 </section>
-<section id="comparaciones-múltiples-en-r-con-agricolae" class="level3" data-number="8.8.3">
-<h3 data-number="8.8.3" class="anchored" data-anchor-id="comparaciones-múltiples-en-r-con-agricolae"><span class="header-section-number">8.8.3</span> Comparaciones múltiples en R con <code>agricolae</code></h3>
+<section id="comparaciones-múltiples-en-r-con-agricolae" class="level3" data-number="9.8.3">
+<h3 data-number="9.8.3" class="anchored" data-anchor-id="comparaciones-múltiples-en-r-con-agricolae"><span class="header-section-number">9.8.3</span> Comparaciones múltiples en R con <code>agricolae</code></h3>
 <p>Las pruebas de comparaciones múltiples en R se pueden realizar con las funciones del paquete <code>agricolae</code>:</p>
 <table class="caption-top table">
 <thead>
@@ -1897,7 +1920,7 @@ T7       6.650138      b</code></pre>
 <img src="07-DOE_files/figure-html/fig-tukey-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tukey-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;8.2: Comparación de medias por prueba de Tukey — Rendimiento (t/ha)
+Figura&nbsp;9.2: Comparación de medias por prueba de Tukey — Rendimiento (t/ha)
 </figcaption>
 </figure>
 </div>
@@ -1914,8 +1937,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBDb21wYXJhIGxvcyByZXN1
 </div>
 </div>
 </section>
-<section id="coeficiente-de-variación-cv" class="level3" data-number="8.8.4">
-<h3 data-number="8.8.4" class="anchored" data-anchor-id="coeficiente-de-variación-cv"><span class="header-section-number">8.8.4</span> Coeficiente de variación (CV)</h3>
+<section id="coeficiente-de-variación-cv" class="level3" data-number="9.8.4">
+<h3 data-number="9.8.4" class="anchored" data-anchor-id="coeficiente-de-variación-cv"><span class="header-section-number">9.8.4</span> Coeficiente de variación (CV)</h3>
 <p>El coeficiente de variación es una medida de precisión del experimento. Se calcula como:</p>
 <p><span class="math display">\[
 CV = \frac{\sqrt{MCE}}{\bar{y}_{..}} \times 100
@@ -2150,11 +2173,11 @@ Tip
 <hr>
 </section>
 </section>
-<section id="sec-dbca" class="level2" data-number="8.9">
-<h2 data-number="8.9" class="anchored" data-anchor-id="sec-dbca"><span class="header-section-number">8.9</span> Diseño de bloques completos al azar (DBCA)</h2>
+<section id="sec-dbca" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="sec-dbca"><span class="header-section-number">9.9</span> Diseño de bloques completos al azar (DBCA)</h2>
 <p>El diseño de bloques completos al azar (DBCA) incorpora el principio de <strong>bloqueo</strong> para controlar una fuente de variación conocida. Este diseño es el más utilizado en experimentación agrícola de campo cuando existe heterogeneidad en el terreno.</p>
-<section id="cuándo-usar-el-dbca" class="level3" data-number="8.9.1">
-<h3 data-number="8.9.1" class="anchored" data-anchor-id="cuándo-usar-el-dbca"><span class="header-section-number">8.9.1</span> ¿Cuándo usar el DBCA?</h3>
+<section id="cuándo-usar-el-dbca" class="level3" data-number="9.9.1">
+<h3 data-number="9.9.1" class="anchored" data-anchor-id="cuándo-usar-el-dbca"><span class="header-section-number">9.9.1</span> ¿Cuándo usar el DBCA?</h3>
 <p>Se usa el DBCA cuando:</p>
 <ul>
 <li>Existe un <strong>gradiente</strong> de fertilidad, humedad, pendiente o sombra en el terreno.</li>
@@ -2162,19 +2185,19 @@ Tip
 <li>Se desea controlar el efecto de una variable que no es de interés (el bloque).</li>
 </ul>
 </section>
-<section id="estructura-del-diseño" class="level3" data-number="8.9.2">
-<h3 data-number="8.9.2" class="anchored" data-anchor-id="estructura-del-diseño"><span class="header-section-number">8.9.2</span> Estructura del diseño</h3>
+<section id="estructura-del-diseño" class="level3" data-number="9.9.2">
+<h3 data-number="9.9.2" class="anchored" data-anchor-id="estructura-del-diseño"><span class="header-section-number">9.9.2</span> Estructura del diseño</h3>
 <p>En el DBCA, el campo experimental se divide en <strong>bloques</strong> lo más homogéneos posible. Dentro de cada bloque, todos los tratamientos aparecen exactamente una vez, asignados de manera <strong>aleatoria</strong>.</p>
 <pre><code>Bloque 1: [T3] [T1] [T4] [T2]
 Bloque 2: [T2] [T4] [T1] [T3]
 Bloque 3: [T1] [T3] [T2] [T4]
 Bloque 4: [T4] [T2] [T3] [T1]</code></pre>
 </section>
-<section id="modelo-matemático-1" class="level3" data-number="8.9.3">
-<h3 data-number="8.9.3" class="anchored" data-anchor-id="modelo-matemático-1"><span class="header-section-number">8.9.3</span> Modelo matemático</h3>
+<section id="modelo-matemático-1" class="level3" data-number="9.9.3">
+<h3 data-number="9.9.3" class="anchored" data-anchor-id="modelo-matemático-1"><span class="header-section-number">9.9.3</span> Modelo matemático</h3>
 <p><span id="eq-dbca"><span class="math display">\[
 y_{ij} = \mu + \alpha_i + \beta_j + \epsilon_{ij}
-\tag{8.5}\]</span></span></p>
+\tag{9.5}\]</span></span></p>
 <p>donde:</p>
 <ul>
 <li><span class="math inline">\(y_{ij}\)</span> es la respuesta del tratamiento <span class="math inline">\(i\)</span> en el bloque <span class="math inline">\(j\)</span>,</li>
@@ -2184,12 +2207,12 @@ y_{ij} = \mu + \alpha_i + \beta_j + \epsilon_{ij}
 <li><span class="math inline">\(\epsilon_{ij}\)</span> es el error aleatorio.</li>
 </ul>
 </section>
-<section id="tabla-anova-para-el-dbca" class="level3" data-number="8.9.4">
-<h3 data-number="8.9.4" class="anchored" data-anchor-id="tabla-anova-para-el-dbca"><span class="header-section-number">8.9.4</span> Tabla ANOVA para el DBCA</h3>
+<section id="tabla-anova-para-el-dbca" class="level3" data-number="9.9.4">
+<h3 data-number="9.9.4" class="anchored" data-anchor-id="tabla-anova-para-el-dbca"><span class="header-section-number">9.9.4</span> Tabla ANOVA para el DBCA</h3>
 <div id="tbl-anova-dbca" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-anova-dbca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.6: Tabla ANOVA para el DBCA
+Tabla&nbsp;9.6: Tabla ANOVA para el DBCA
 </figcaption>
 <div aria-describedby="tbl-anova-dbca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2245,8 +2268,8 @@ Tabla&nbsp;8.6: Tabla ANOVA para el DBCA
 </div>
 <p>donde <span class="math inline">\(b\)</span> es el número de bloques y <span class="math inline">\(k\)</span> el número de tratamientos.</p>
 </section>
-<section id="eficiencia-relativa-del-dbca-respecto-al-dca" class="level3" data-number="8.9.5">
-<h3 data-number="8.9.5" class="anchored" data-anchor-id="eficiencia-relativa-del-dbca-respecto-al-dca"><span class="header-section-number">8.9.5</span> Eficiencia relativa del DBCA respecto al DCA</h3>
+<section id="eficiencia-relativa-del-dbca-respecto-al-dca" class="level3" data-number="9.9.5">
+<h3 data-number="9.9.5" class="anchored" data-anchor-id="eficiencia-relativa-del-dbca-respecto-al-dca"><span class="header-section-number">9.9.5</span> Eficiencia relativa del DBCA respecto al DCA</h3>
 <p>Cuando se aplica un DBCA, es útil calcular la <strong>eficiencia relativa</strong> (ER) para cuantificar cuánto más preciso es el DBCA respecto al DCA. Si la ER &gt; 1, el bloqueo fue beneficioso.</p>
 <p><span class="math display">\[
 ER = \frac{(b-1) \cdot MCB + b(k-1) \cdot MCE}{(bk-1) \cdot MCE_{DCA}}
@@ -2270,8 +2293,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="generación-del-diseño-y-análisis-en-r" class="level3" data-number="8.9.6">
-<h3 data-number="8.9.6" class="anchored" data-anchor-id="generación-del-diseño-y-análisis-en-r"><span class="header-section-number">8.9.6</span> Generación del diseño y análisis en R</h3>
+<section id="generación-del-diseño-y-análisis-en-r" class="level3" data-number="9.9.6">
+<h3 data-number="9.9.6" class="anchored" data-anchor-id="generación-del-diseño-y-análisis-en-r"><span class="header-section-number">9.9.6</span> Generación del diseño y análisis en R</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(agricolae)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2365,10 +2388,10 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 </div>
 </div>
 </section>
-<section id="ejemplo-análisis-de-rendimiento-con-bloques" class="level3" data-number="8.9.7">
-<h3 data-number="8.9.7" class="anchored" data-anchor-id="ejemplo-análisis-de-rendimiento-con-bloques"><span class="header-section-number">8.9.7</span> Ejemplo: análisis de rendimiento con bloques</h3>
-<section id="practica-arroz" class="level4" data-number="8.9.7.1">
-<h4 data-number="8.9.7.1" class="anchored" data-anchor-id="practica-arroz"><span class="header-section-number">8.9.7.1</span> Práctica guiada. Comparar variedades de arroz</h4>
+<section id="ejemplo-análisis-de-rendimiento-con-bloques" class="level3" data-number="9.9.7">
+<h3 data-number="9.9.7" class="anchored" data-anchor-id="ejemplo-análisis-de-rendimiento-con-bloques"><span class="header-section-number">9.9.7</span> Ejemplo: análisis de rendimiento con bloques</h3>
+<section id="practica-arroz" class="level4" data-number="9.9.7.1">
+<h4 data-number="9.9.7.1" class="anchored" data-anchor-id="practica-arroz"><span class="header-section-number">9.9.7.1</span> Práctica guiada. Comparar variedades de arroz</h4>
 <p>Se quiere determinar si el rendimiento promedio difiere entre cuatro variedades de arroz. El lote se divide en tres bloques según la disponibilidad de agua. Cada bloque tiene cuatro parcelas y las variedades se asignan al azar dentro de cada bloque, una vez por variedad.</p>
 <p><a href="datos/arroz_dbca.csv">Descargar los datos de arroz (CSV)</a>. Son datos simulados de 12 parcelas. Las columnas <code>Bloque</code> y <code>Variedad</code> identifican el bloque y la variedad de cada parcela. <code>Rendimiento</code> se expresa en toneladas por hectárea (t/ha). Si trabaja en RStudio, guarde el archivo en la carpeta <code>datos</code> de su proyecto.</p>
 <p><strong>Diseño y exploración</strong></p>
@@ -2492,11 +2515,11 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 </section>
 </section>
-<section id="sec-cl" class="level2" data-number="8.10">
-<h2 data-number="8.10" class="anchored" data-anchor-id="sec-cl"><span class="header-section-number">8.10</span> Diseño de cuadrado latino (CL)</h2>
+<section id="sec-cl" class="level2" data-number="9.10">
+<h2 data-number="9.10" class="anchored" data-anchor-id="sec-cl"><span class="header-section-number">9.10</span> Diseño de cuadrado latino (CL)</h2>
 <p>El diseño de cuadrado latino permite controlar simultáneamente <strong>dos fuentes de variación conocidas</strong>, organizadas en filas y columnas. Es especialmente útil cuando existen dos gradientes perpendiculares en el terreno (por ejemplo, fertilidad en dirección norte-sur y humedad en dirección este-oeste).</p>
-<section id="estructura-del-diseño-1" class="level3" data-number="8.10.1">
-<h3 data-number="8.10.1" class="anchored" data-anchor-id="estructura-del-diseño-1"><span class="header-section-number">8.10.1</span> Estructura del diseño</h3>
+<section id="estructura-del-diseño-1" class="level3" data-number="9.10.1">
+<h3 data-number="9.10.1" class="anchored" data-anchor-id="estructura-del-diseño-1"><span class="header-section-number">9.10.1</span> Estructura del diseño</h3>
 <p>En un cuadrado latino con <span class="math inline">\(k\)</span> tratamientos:</p>
 <ul>
 <li>Hay <span class="math inline">\(k\)</span> filas y <span class="math inline">\(k\)</span> columnas.</li>
@@ -2510,15 +2533,15 @@ Fila 2   B      C      D      A
 Fila 3   C      D      A      B
 Fila 4   D      A      B      C</code></pre>
 </section>
-<section id="modelo-matemático-2" class="level3" data-number="8.10.2">
-<h3 data-number="8.10.2" class="anchored" data-anchor-id="modelo-matemático-2"><span class="header-section-number">8.10.2</span> Modelo matemático</h3>
+<section id="modelo-matemático-2" class="level3" data-number="9.10.2">
+<h3 data-number="9.10.2" class="anchored" data-anchor-id="modelo-matemático-2"><span class="header-section-number">9.10.2</span> Modelo matemático</h3>
 <p><span id="eq-cl"><span class="math display">\[
 y_{ijk} = \mu + \alpha_i + \beta_j + \gamma_k + \epsilon_{ijk}
-\tag{8.6}\]</span></span></p>
+\tag{9.6}\]</span></span></p>
 <p>donde <span class="math inline">\(\alpha_i\)</span> es el efecto del tratamiento <span class="math inline">\(i\)</span>, <span class="math inline">\(\beta_j\)</span> es el efecto de la fila <span class="math inline">\(j\)</span>, <span class="math inline">\(\gamma_k\)</span> es el efecto de la columna <span class="math inline">\(k\)</span>.</p>
 </section>
-<section id="tabla-anova-para-el-cuadrado-latino" class="level3" data-number="8.10.3">
-<h3 data-number="8.10.3" class="anchored" data-anchor-id="tabla-anova-para-el-cuadrado-latino"><span class="header-section-number">8.10.3</span> Tabla ANOVA para el cuadrado latino</h3>
+<section id="tabla-anova-para-el-cuadrado-latino" class="level3" data-number="9.10.3">
+<h3 data-number="9.10.3" class="anchored" data-anchor-id="tabla-anova-para-el-cuadrado-latino"><span class="header-section-number">9.10.3</span> Tabla ANOVA para el cuadrado latino</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 30%">
@@ -2575,8 +2598,8 @@ y_{ijk} = \mu + \alpha_i + \beta_j + \gamma_k + \epsilon_{ijk}
 </tbody>
 </table>
 </section>
-<section id="generación-en-r-con-agricolae" class="level3" data-number="8.10.4">
-<h3 data-number="8.10.4" class="anchored" data-anchor-id="generación-en-r-con-agricolae"><span class="header-section-number">8.10.4</span> Generación en R con <code>agricolae</code></h3>
+<section id="generación-en-r-con-agricolae" class="level3" data-number="9.10.4">
+<h3 data-number="9.10.4" class="anchored" data-anchor-id="generación-en-r-con-agricolae"><span class="header-section-number">9.10.4</span> Generación en R con <code>agricolae</code></h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">design.lsd</span>(</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">trt =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>),</span>
@@ -2752,11 +2775,11 @@ Tip
 <hr>
 </section>
 </section>
-<section id="sec-factorial" class="level2" data-number="8.11">
-<h2 data-number="8.11" class="anchored" data-anchor-id="sec-factorial"><span class="header-section-number">8.11</span> Diseño factorial</h2>
+<section id="sec-factorial" class="level2" data-number="9.11">
+<h2 data-number="9.11" class="anchored" data-anchor-id="sec-factorial"><span class="header-section-number">9.11</span> Diseño factorial</h2>
 <p>El diseño factorial evalúa simultáneamente el efecto de <strong>dos o más factores</strong> y, lo que es más importante, permite estudiar la <strong>interacción</strong> entre ellos. La interacción ocurre cuando el efecto de un factor depende del nivel del otro factor.</p>
-<section id="notación-y-estructura" class="level3" data-number="8.11.1">
-<h3 data-number="8.11.1" class="anchored" data-anchor-id="notación-y-estructura"><span class="header-section-number">8.11.1</span> Notación y estructura</h3>
+<section id="notación-y-estructura" class="level3" data-number="9.11.1">
+<h3 data-number="9.11.1" class="anchored" data-anchor-id="notación-y-estructura"><span class="header-section-number">9.11.1</span> Notación y estructura</h3>
 <p>Un diseño factorial <span class="math inline">\(a \times b\)</span> tiene:</p>
 <ul>
 <li>Factor A con <span class="math inline">\(a\)</span> niveles,</li>
@@ -2766,20 +2789,20 @@ Tip
 </ul>
 <p><strong>Ejemplo</strong>: un experimento factorial <span class="math inline">\(3 \times 2\)</span> con el factor Variedad (V1, V2, V3) y el factor Riego (R0, R1) produce <span class="math inline">\(3 \times 2 = 6\)</span> combinaciones de tratamientos.</p>
 </section>
-<section id="modelo-matemático-3" class="level3" data-number="8.11.2">
-<h3 data-number="8.11.2" class="anchored" data-anchor-id="modelo-matemático-3"><span class="header-section-number">8.11.2</span> Modelo matemático</h3>
+<section id="modelo-matemático-3" class="level3" data-number="9.11.2">
+<h3 data-number="9.11.2" class="anchored" data-anchor-id="modelo-matemático-3"><span class="header-section-number">9.11.2</span> Modelo matemático</h3>
 <p><span id="eq-factorial"><span class="math display">\[
 y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \epsilon_{ijk}
-\tag{8.7}\]</span></span></p>
+\tag{9.7}\]</span></span></p>
 <p>donde <span class="math inline">\((\alpha\beta)_{ij}\)</span> es el término de interacción entre los factores A y B.</p>
 <p>Para <strong>tres factores</strong> (A, B, C), el modelo se extiende a:</p>
 <p><span id="eq-factorial3"><span class="math display">\[
 y_{ijlk} = \mu + \alpha_i + \beta_j + \tau_l + (\alpha\beta)_{ij} + (\alpha\tau)_{il} + (\beta\tau)_{jl} + (\alpha\beta\tau)_{ijl} + \epsilon_{ijlk}
-\tag{8.8}\]</span></span></p>
+\tag{9.8}\]</span></span></p>
 <p>donde se incluyen todas las posibles interacciones de dos y tres factores.</p>
 </section>
-<section id="tabla-anova-para-el-factorial" class="level3" data-number="8.11.3">
-<h3 data-number="8.11.3" class="anchored" data-anchor-id="tabla-anova-para-el-factorial"><span class="header-section-number">8.11.3</span> Tabla ANOVA para el factorial</h3>
+<section id="tabla-anova-para-el-factorial" class="level3" data-number="9.11.3">
+<h3 data-number="9.11.3" class="anchored" data-anchor-id="tabla-anova-para-el-factorial"><span class="header-section-number">9.11.3</span> Tabla ANOVA para el factorial</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -2811,8 +2834,8 @@ y_{ijlk} = \mu + \alpha_i + \beta_j + \tau_l + (\alpha\beta)_{ij} + (\alpha\tau)
 </tbody>
 </table>
 </section>
-<section id="análisis-factorial-en-r" class="level3" data-number="8.11.4">
-<h3 data-number="8.11.4" class="anchored" data-anchor-id="análisis-factorial-en-r"><span class="header-section-number">8.11.4</span> Análisis factorial en R</h3>
+<section id="análisis-factorial-en-r" class="level3" data-number="9.11.4">
+<h3 data-number="9.11.4" class="anchored" data-anchor-id="análisis-factorial-en-r"><span class="header-section-number">9.11.4</span> Análisis factorial en R</h3>
 <p>En R, el diseño factorial se especifica con el operador <code>*</code> (efectos principales + interacción) o <code>:</code> (solo interacción):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Factorial: efectos principales de Variedad y Riego + su interacción</span></span>
@@ -2857,8 +2880,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic2V0LnNlZWQoMTAxKVxuZGF0
 </div>
 </div>
 </section>
-<section id="gráfico-de-interacción" class="level3" data-number="8.11.5">
-<h3 data-number="8.11.5" class="anchored" data-anchor-id="gráfico-de-interacción"><span class="header-section-number">8.11.5</span> Gráfico de interacción</h3>
+<section id="gráfico-de-interacción" class="level3" data-number="9.11.5">
+<h3 data-number="9.11.5" class="anchored" data-anchor-id="gráfico-de-interacción"><span class="header-section-number">9.11.5</span> Gráfico de interacción</h3>
 <p>El gráfico de interacción es fundamental para interpretar el efecto conjunto de dos factores:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>medias_fact <span class="ot">&lt;-</span> datos_fact <span class="sc">|&gt;</span></span>
@@ -2880,7 +2903,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic2V0LnNlZWQoMTAxKVxuZGF0
 <img src="07-DOE_files/figure-html/fig-interact-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-interact-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;8.3: Gráfico de interacción Variedad × Riego
+Figura&nbsp;9.3: Gráfico de interacción Variedad × Riego
 </figcaption>
 </figure>
 </div>
@@ -2916,11 +2939,11 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNb2RpZmljYSBsb3MgdmFs
 <hr>
 </section>
 </section>
-<section id="sec-dpd" class="level2" data-number="8.12">
-<h2 data-number="8.12" class="anchored" data-anchor-id="sec-dpd"><span class="header-section-number">8.12</span> Diseño en parcelas divididas (DPD)</h2>
+<section id="sec-dpd" class="level2" data-number="9.12">
+<h2 data-number="9.12" class="anchored" data-anchor-id="sec-dpd"><span class="header-section-number">9.12</span> Diseño en parcelas divididas (DPD)</h2>
 <p>El diseño en parcelas divididas (DPD), conocido en inglés como <em>Split-Plot Design</em>, es uno de los diseños más utilizados en investigación agrícola cuando uno de los factores es difícil de aleatorizar a nivel de unidad experimental pequeña, o cuando las unidades experimentales para los dos factores tienen tamaños distintos.</p>
-<section id="motivación-por-qué-parcelas-divididas" class="level3" data-number="8.12.1">
-<h3 data-number="8.12.1" class="anchored" data-anchor-id="motivación-por-qué-parcelas-divididas"><span class="header-section-number">8.12.1</span> Motivación: ¿por qué parcelas divididas?</h3>
+<section id="motivación-por-qué-parcelas-divididas" class="level3" data-number="9.12.1">
+<h3 data-number="9.12.1" class="anchored" data-anchor-id="motivación-por-qué-parcelas-divididas"><span class="header-section-number">9.12.1</span> Motivación: ¿por qué parcelas divididas?</h3>
 <p>Considere un experimento con dos factores:</p>
 <ul>
 <li><strong>Factor A</strong>: Sistema de labranza (labranza cero vs.&nbsp;labranza convencional). Este factor requiere maquinaria pesada y es difícil de aplicar en parcelas pequeñas.</li>
@@ -2943,7 +2966,7 @@ Nota
 <img src="imagenes/DPD.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-popsample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;8.4: Estructura Jerárquica del DPD
+Figura&nbsp;9.4: Estructura Jerárquica del DPD
 </figcaption>
 </figure>
 </div>
@@ -2951,8 +2974,8 @@ Figura&nbsp;8.4: Estructura Jerárquica del DPD
 </div>
 </div>
 </section>
-<section id="terminología-del-dpd" class="level3" data-number="8.12.2">
-<h3 data-number="8.12.2" class="anchored" data-anchor-id="terminología-del-dpd"><span class="header-section-number">8.12.2</span> Terminología del DPD</h3>
+<section id="terminología-del-dpd" class="level3" data-number="9.12.2">
+<h3 data-number="9.12.2" class="anchored" data-anchor-id="terminología-del-dpd"><span class="header-section-number">9.12.2</span> Terminología del DPD</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 40%">
@@ -2984,11 +3007,11 @@ Figura&nbsp;8.4: Estructura Jerárquica del DPD
 </tbody>
 </table>
 </section>
-<section id="modelo-matemático-4" class="level3" data-number="8.12.3">
-<h3 data-number="8.12.3" class="anchored" data-anchor-id="modelo-matemático-4"><span class="header-section-number">8.12.3</span> Modelo matemático</h3>
+<section id="modelo-matemático-4" class="level3" data-number="9.12.3">
+<h3 data-number="9.12.3" class="anchored" data-anchor-id="modelo-matemático-4"><span class="header-section-number">9.12.3</span> Modelo matemático</h3>
 <p><span id="eq-dpd"><span class="math display">\[
 y_{ijk} = \mu + \rho_k + \alpha_i + \delta_{ik} + \beta_j + (\alpha\beta)_{ij} + \epsilon_{ijk}
-\tag{8.9}\]</span></span></p>
+\tag{9.9}\]</span></span></p>
 <p>donde:</p>
 <ul>
 <li><span class="math inline">\(\mu\)</span> es la media general,</li>
@@ -3000,12 +3023,12 @@ y_{ijk} = \mu + \rho_k + \alpha_i + \delta_{ik} + \beta_j + (\alpha\beta)_{ij} +
 <li><span class="math inline">\(\epsilon_{ijk}\)</span> es el error de subparcela (Error b).</li>
 </ul>
 </section>
-<section id="tabla-anova-para-el-dpd" class="level3" data-number="8.12.4">
-<h3 data-number="8.12.4" class="anchored" data-anchor-id="tabla-anova-para-el-dpd"><span class="header-section-number">8.12.4</span> Tabla ANOVA para el DPD</h3>
+<section id="tabla-anova-para-el-dpd" class="level3" data-number="9.12.4">
+<h3 data-number="9.12.4" class="anchored" data-anchor-id="tabla-anova-para-el-dpd"><span class="header-section-number">9.12.4</span> Tabla ANOVA para el DPD</h3>
 <div id="tbl-anova-dpd" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-anova-dpd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.7: Tabla ANOVA para el diseño en parcelas divididas
+Tabla&nbsp;9.7: Tabla ANOVA para el diseño en parcelas divididas
 </figcaption>
 <div aria-describedby="tbl-anova-dpd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -3068,8 +3091,8 @@ Tabla&nbsp;8.7: Tabla ANOVA para el diseño en parcelas divididas
 </div>
 </div>
 </section>
-<section id="generación-del-diseño-con-agricolae" class="level3" data-number="8.12.5">
-<h3 data-number="8.12.5" class="anchored" data-anchor-id="generación-del-diseño-con-agricolae"><span class="header-section-number">8.12.5</span> Generación del diseño con <code>agricolae</code></h3>
+<section id="generación-del-diseño-con-agricolae" class="level3" data-number="9.12.5">
+<h3 data-number="9.12.5" class="anchored" data-anchor-id="generación-del-diseño-con-agricolae"><span class="header-section-number">9.12.5</span> Generación del diseño con <code>agricolae</code></h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(agricolae)</span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -3122,8 +3145,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 </div>
 </div>
 </section>
-<section id="análisis-del-dpd-en-r" class="level3" data-number="8.12.6">
-<h3 data-number="8.12.6" class="anchored" data-anchor-id="análisis-del-dpd-en-r"><span class="header-section-number">8.12.6</span> Análisis del DPD en R</h3>
+<section id="análisis-del-dpd-en-r" class="level3" data-number="9.12.6">
+<h3 data-number="9.12.6" class="anchored" data-anchor-id="análisis-del-dpd-en-r"><span class="header-section-number">9.12.6</span> Análisis del DPD en R</h3>
 <p>El análisis del DPD en R se puede realizar con la función <code>sp.plot()</code> de <code>agricolae</code>, que produce directamente la tabla ANOVA correcta con los dos errores separados:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejemplo con datos simulados de un DPD</span></span>
@@ -3217,8 +3240,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 </div>
 </div>
 </section>
-<section id="interpretación-de-la-tabla-anova-del-dpd" class="level3" data-number="8.12.7">
-<h3 data-number="8.12.7" class="anchored" data-anchor-id="interpretación-de-la-tabla-anova-del-dpd"><span class="header-section-number">8.12.7</span> Interpretación de la tabla ANOVA del DPD</h3>
+<section id="interpretación-de-la-tabla-anova-del-dpd" class="level3" data-number="9.12.7">
+<h3 data-number="9.12.7" class="anchored" data-anchor-id="interpretación-de-la-tabla-anova-del-dpd"><span class="header-section-number">9.12.7</span> Interpretación de la tabla ANOVA del DPD</h3>
 <p>Al ejecutar <code>sp.plot()</code>, la salida muestra tres bloques de pruebas F:</p>
 <ol type="1">
 <li><strong>Prueba para el Factor A</strong> (Labranza): usa el Error (a). Si <span class="math inline">\(p &lt; 0.05\)</span>, los sistemas de labranza difieren en promedio.</li>
@@ -3242,8 +3265,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 </div>
 </div>
 </section>
-<section id="comparaciones-múltiples-en-el-dpd" class="level3" data-number="8.12.8">
-<h3 data-number="8.12.8" class="anchored" data-anchor-id="comparaciones-múltiples-en-el-dpd"><span class="header-section-number">8.12.8</span> Comparaciones múltiples en el DPD</h3>
+<section id="comparaciones-múltiples-en-el-dpd" class="level3" data-number="9.12.8">
+<h3 data-number="9.12.8" class="anchored" data-anchor-id="comparaciones-múltiples-en-el-dpd"><span class="header-section-number">9.12.8</span> Comparaciones múltiples en el DPD</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajuste alternativo con aov() para mayor flexibilidad</span></span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>mod_dpd <span class="ot">&lt;-</span> <span class="fu">aov</span>(</span>
@@ -3269,8 +3292,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBVc2FuZG8gYW92KCkgY29u
 </div>
 </div>
 </section>
-<section id="visualización-del-dpd" class="level3" data-number="8.12.9">
-<h3 data-number="8.12.9" class="anchored" data-anchor-id="visualización-del-dpd"><span class="header-section-number">8.12.9</span> Visualización del DPD</h3>
+<section id="visualización-del-dpd" class="level3" data-number="9.12.9">
+<h3 data-number="9.12.9" class="anchored" data-anchor-id="visualización-del-dpd"><span class="header-section-number">9.12.9</span> Visualización del DPD</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>medias_dpd <span class="ot">&lt;-</span> datos_dpd <span class="sc">|&gt;</span></span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Labranza, Variedad) <span class="sc">|&gt;</span></span>
@@ -3302,15 +3325,15 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBVc2FuZG8gYW92KCkgY29u
 <img src="07-DOE_files/figure-html/fig-dpd-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dpd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;8.5: Rendimiento por sistema de labranza y variedad (DPD)
+Figura&nbsp;9.5: Rendimiento por sistema de labranza y variedad (DPD)
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="ventajas-y-limitaciones-del-dpd" class="level3" data-number="8.12.10">
-<h3 data-number="8.12.10" class="anchored" data-anchor-id="ventajas-y-limitaciones-del-dpd"><span class="header-section-number">8.12.10</span> Ventajas y limitaciones del DPD</h3>
+<section id="ventajas-y-limitaciones-del-dpd" class="level3" data-number="9.12.10">
+<h3 data-number="9.12.10" class="anchored" data-anchor-id="ventajas-y-limitaciones-del-dpd"><span class="header-section-number">9.12.10</span> Ventajas y limitaciones del DPD</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 40%">
@@ -3352,8 +3375,8 @@ Figura&nbsp;8.5: Rendimiento por sistema de labranza y variedad (DPD)
 <hr>
 </section>
 </section>
-<section id="sec-verificacion" class="level2" data-number="8.13">
-<h2 data-number="8.13" class="anchored" data-anchor-id="sec-verificacion"><span class="header-section-number">8.13</span> Supuestos del ANOVA: verificación y alternativas</h2>
+<section id="sec-verificacion" class="level2" data-number="9.13">
+<h2 data-number="9.13" class="anchored" data-anchor-id="sec-verificacion"><span class="header-section-number">9.13</span> Supuestos del ANOVA: verificación y alternativas</h2>
 <p>Antes de interpretar el ANOVA, siga este orden:</p>
 <ol type="1">
 <li>Identifique la unidad experimental y cómo se asignaron los tratamientos. Reconozca los bloques, las submuestras y las mediciones repetidas.</li>
@@ -3387,11 +3410,11 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBTaW11bGEgZGF0b3MgeSB2
 </div>
 <hr>
 </section>
-<section id="sec-nonpar" class="level2" data-number="8.14">
-<h2 data-number="8.14" class="anchored" data-anchor-id="sec-nonpar"><span class="header-section-number">8.14</span> Pruebas no paramétricas equivalentes al ANOVA</h2>
+<section id="sec-nonpar" class="level2" data-number="9.14">
+<h2 data-number="9.14" class="anchored" data-anchor-id="sec-nonpar"><span class="header-section-number">9.14</span> Pruebas no paramétricas equivalentes al ANOVA</h2>
 <p>Las pruebas por rangos son una opción cuando el orden de las observaciones responde a la pregunta. Kruskal–Wallis requiere grupos independientes y Friedman conserva el emparejamiento dentro de bloques completos. Un cambio de método también puede cambiar la hipótesis que se está evaluando.</p>
-<section id="cuándo-usar-pruebas-no-paramétricas" class="level3" data-number="8.14.1">
-<h3 data-number="8.14.1" class="anchored" data-anchor-id="cuándo-usar-pruebas-no-paramétricas"><span class="header-section-number">8.14.1</span> ¿Cuándo usar pruebas no paramétricas?</h3>
+<section id="cuándo-usar-pruebas-no-paramétricas" class="level3" data-number="9.14.1">
+<h3 data-number="9.14.1" class="anchored" data-anchor-id="cuándo-usar-pruebas-no-paramétricas"><span class="header-section-number">9.14.1</span> ¿Cuándo usar pruebas no paramétricas?</h3>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3412,8 +3435,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="equivalencias-paramétricas-y-no-paramétricas" class="level3" data-number="8.14.2">
-<h3 data-number="8.14.2" class="anchored" data-anchor-id="equivalencias-paramétricas-y-no-paramétricas"><span class="header-section-number">8.14.2</span> Equivalencias paramétricas y no paramétricas</h3>
+<section id="equivalencias-paramétricas-y-no-paramétricas" class="level3" data-number="9.14.2">
+<h3 data-number="9.14.2" class="anchored" data-anchor-id="equivalencias-paramétricas-y-no-paramétricas"><span class="header-section-number">9.14.2</span> Equivalencias paramétricas y no paramétricas</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 11%">
@@ -3445,12 +3468,12 @@ Tip
 </tbody>
 </table>
 </section>
-<section id="prueba-de-kruskal-wallis" class="level3" data-number="8.14.3">
-<h3 data-number="8.14.3" class="anchored" data-anchor-id="prueba-de-kruskal-wallis"><span class="header-section-number">8.14.3</span> Prueba de Kruskal-Wallis</h3>
+<section id="prueba-de-kruskal-wallis" class="level3" data-number="9.14.3">
+<h3 data-number="9.14.3" class="anchored" data-anchor-id="prueba-de-kruskal-wallis"><span class="header-section-number">9.14.3</span> Prueba de Kruskal-Wallis</h3>
 <p>La prueba de Kruskal-Wallis es el equivalente no paramétrico del ANOVA de una vía. Se aplica cuando existen <span class="math inline">\(k\)</span> muestras independientes y el supuesto de normalidad no se cumple. La prueba se basa en la asignación de rangos a todos los datos conjuntamente y se calcula el estadístico:</p>
 <p><span id="eq-kw"><span class="math display">\[
 H = \frac{12}{n(n+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(n+1)
-\tag{8.10}\]</span></span></p>
+\tag{9.10}\]</span></span></p>
 <p>donde:</p>
 <ul>
 <li><span class="math inline">\(n_i\)</span> es el número de observaciones del <span class="math inline">\(i\)</span>-ésimo tratamiento,</li>
@@ -3478,12 +3501,12 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFamVtcGxvIGNvbiBkYXRv
 </div>
 </div>
 </section>
-<section id="prueba-de-friedman" class="level3" data-number="8.14.4">
-<h3 data-number="8.14.4" class="anchored" data-anchor-id="prueba-de-friedman"><span class="header-section-number">8.14.4</span> Prueba de Friedman</h3>
+<section id="prueba-de-friedman" class="level3" data-number="9.14.4">
+<h3 data-number="9.14.4" class="anchored" data-anchor-id="prueba-de-friedman"><span class="header-section-number">9.14.4</span> Prueba de Friedman</h3>
 <p>La prueba de Friedman es el equivalente no paramétrico del ANOVA de dos vías con bloques (DBCA). Se basa en asignar rangos a los datos dentro de cada bloque:</p>
 <p><span id="eq-friedman"><span class="math display">\[
 \chi^2_R = \frac{12}{bt(t+1)} \sum_{i=1}^{t} R_{i.}^2 - 3b(t+1)
-\tag{8.11}\]</span></span></p>
+\tag{9.11}\]</span></span></p>
 <p>donde:</p>
 <ul>
 <li><span class="math inline">\(t\)</span> es el número de tratamientos,</li>
@@ -3510,8 +3533,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFamVtcGxvIGNvbiBlc3Ry
 </div>
 </div>
 </section>
-<section id="sec-posthoc-np" class="level3" data-number="8.14.5">
-<h3 data-number="8.14.5" class="anchored" data-anchor-id="sec-posthoc-np"><span class="header-section-number">8.14.5</span> Pruebas post hoc no paramétricas</h3>
+<section id="sec-posthoc-np" class="level3" data-number="9.14.5">
+<h3 data-number="9.14.5" class="anchored" data-anchor-id="sec-posthoc-np"><span class="header-section-number">9.14.5</span> Pruebas post hoc no paramétricas</h3>
 <p>Si la prueba de Kruskal-Wallis resulta significativa, el paso siguiente es determinar entre qué grupos existen diferencias. Las opciones más comunes son:</p>
 <table class="caption-top table">
 <colgroup>
@@ -3554,8 +3577,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFamVtcGxvIGNvbiBlc3Ry
 </tr>
 </tbody>
 </table>
-<section id="prueba-de-dunn" class="level4" data-number="8.14.5.1">
-<h4 data-number="8.14.5.1" class="anchored" data-anchor-id="prueba-de-dunn"><span class="header-section-number">8.14.5.1</span> Prueba de Dunn</h4>
+<section id="prueba-de-dunn" class="level4" data-number="9.14.5.1">
+<h4 data-number="9.14.5.1" class="anchored" data-anchor-id="prueba-de-dunn"><span class="header-section-number">9.14.5.1</span> Prueba de Dunn</h4>
 <p>La prueba de Dunn es la más utilizada como post hoc al Kruskal-Wallis. Permite ajustar el valor <span class="math inline">\(p\)</span> por múltiples comparaciones usando los métodos de Bonferroni, Holm, Benjamini-Hochberg, entre otros.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(FSA)</span>
@@ -3594,13 +3617,13 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBTaSB0aWVuZSBlbCBwYXF1
 </section>
 </section>
 </section>
-<section id="sec-resumen-doe" class="level2" data-number="8.15">
-<h2 data-number="8.15" class="anchored" data-anchor-id="sec-resumen-doe"><span class="header-section-number">8.15</span> Resumen comparativo de diseños</h2>
-<p>La <a href="#tbl-resumen-doe" class="quarto-xref">Tabla&nbsp;<span>8.8</span></a> resume las características principales de los diseños vistos en este capítulo.</p>
+<section id="sec-resumen-doe" class="level2" data-number="9.15">
+<h2 data-number="9.15" class="anchored" data-anchor-id="sec-resumen-doe"><span class="header-section-number">9.15</span> Resumen comparativo de diseños</h2>
+<p>La <a href="#tbl-resumen-doe" class="quarto-xref">Tabla&nbsp;<span>9.8</span></a> resume las características principales de los diseños vistos en este capítulo.</p>
 <div id="tbl-resumen-doe" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resumen-doe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.8: Comparación de los principales diseños experimentales
+Tabla&nbsp;9.8: Comparación de los principales diseños experimentales
 </figcaption>
 <div aria-describedby="tbl-resumen-doe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -3752,17 +3775,17 @@ Tabla&nbsp;8.8: Comparación de los principales diseños experimentales
 <h2 class="unnumbered anchored" data-anchor-id="ejercicios">Ejercicios</h2>
 <p>Para practicar el análisis de un diseño en bloques con datos descargables, resuelva el <a href="#practica-arroz">caso de las variedades de arroz</a>.</p>
 <div id="exr-doe1" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 8.1</strong></span> <strong>Comparación de híbridos de maíz</strong></p>
+<p><span class="theorem-title"><strong>Ejercicio 9.1</strong></span> <strong>Comparación de híbridos de maíz</strong></p>
 <p>Retome las bases del <a href="02-estdesc.html#exr-seis" class="quarto-xref">Ejercicio&nbsp;<span>3.12</span></a>. El híbrido se asignó a la parcela y se midieron varias plantas dentro de cada una. Para el ANOVA, use una media por parcela en cada momento. Si todas las parcelas tienen datos válidos, habrá cuatro repeticiones por híbrido en cada análisis.</p>
 </div>
 <ol type="a">
 <li>Prepare una base con <code>Medición</code>, <code>DDS</code>, <code>Variedad</code>, <code>Parcela</code>, <code>Altura</code> y <code>Diámetro</code>. Las mediciones 1, 2 y 3 corresponden a los días 15, 30 y 45. La cosecha es la medición 4 y corresponde al día 91. Antes de unir los datos por filas, convierta <code>Parcela</code> a texto y armonice los nombres de las variables. Promedie las plantas por <code>Medición</code>, <code>DDS</code>, <code>Variedad</code> y <code>Parcela</code> y guarde el resultado como <code>basetotal</code>.</li>
 <li>Compruebe que <code>basetotal</code> tenga una fila por híbrido, parcela y momento. Cuente las parcelas con datos válidos por híbrido y variable. Explique por qué las plantas de una misma parcela son submuestras.</li>
 <li>Para cada momento y variable, ajuste un ANOVA de un factor con <code>Variedad</code> como factor. Revise los gráficos de residuos y resuma los resultados en una tabla con la variable, los DDS, los grados de libertad, el estadístico <em>F</em> y el valor <em>p</em>. Al comparar resultados en varias fechas, indique cómo se tuvo en cuenta la multiplicidad. Por ejemplo, presente los valores <em>p</em> crudos y los ajustados por Holm dentro de cada variable.</li>
-<li>Interprete la comparación de alturas en los días 15 y 30, y la de diámetros en el día 45 y en la cosecha. Entregue un gráfico con las medias de parcela por híbrido y momento y una conclusión que distinga lo que se observó en cada fecha. Los ANOVA por fecha responden a comparaciones puntuales. Si incorpora la cosecha a una comparación de trayectorias, verifique primero la correspondencia de los códigos de parcela entre el CSV y el Excel. El <a href="08-medidas-repetidas.html" class="quarto-xref"><span>Capítulo 9</span></a> muestra cómo comparar las trayectorias de las tres mediciones previas a la cosecha.</li>
+<li>Interprete la comparación de alturas en los días 15 y 30, y la de diámetros en el día 45 y en la cosecha. Entregue un gráfico con las medias de parcela por híbrido y momento y una conclusión que distinga lo que se observó en cada fecha. Los ANOVA por fecha responden a comparaciones puntuales. Si incorpora la cosecha a una comparación de trayectorias, verifique primero la correspondencia de los códigos de parcela entre el CSV y el Excel. El <a href="08-medidas-repetidas.html" class="quarto-xref"><span>Capítulo 10</span></a> muestra cómo comparar las trayectorias de las tres mediciones previas a la cosecha.</li>
 </ol>
 <div id="exr-doe2" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 8.2</strong></span> Con los datos y el proyecto del <a href="02-estdesc.html#exr-quin3" class="quarto-xref">Ejercicio&nbsp;<span>3.10</span></a>, resolver las siguientes cuestiones.</p>
+<p><span class="theorem-title"><strong>Ejercicio 9.2</strong></span> Con los datos y el proyecto del <a href="02-estdesc.html#exr-quin3" class="quarto-xref">Ejercicio&nbsp;<span>3.10</span></a>, resolver las siguientes cuestiones.</p>
 </div>
 <ol type="a">
 <li>Crear un archivo llamado <em>reporte_GAGS.qmd</em>, puede continuar trabajando con el script creado en el <a href="02-estdesc.html#exr-quin3" class="quarto-xref">Ejercicio&nbsp;<span>3.10</span></a>.</li>
@@ -3790,12 +3813,12 @@ Tabla&nbsp;8.8: Comparación de los principales diseños experimentales
 </ol>
 <ul>
 <li>Realizar la prueba ANOVA por semana para la comparación de la altura promedio por tratamiento, en una tabla llamada <em>valsp_aov_alt</em> guardar los valores <span class="math inline">\(p\)</span> de cada prueba ANOVA.</li>
-<li>Modificar la tabla <em>stats_alt</em> para que quede como se muestra en la <a href="#tbl-doe2" class="quarto-xref">Tabla&nbsp;<span>8.9</span></a>, el resultado guardarlo en una variable llamada <em>stats_alt2</em>:</li>
+<li>Modificar la tabla <em>stats_alt</em> para que quede como se muestra en la <a href="#tbl-doe2" class="quarto-xref">Tabla&nbsp;<span>9.9</span></a>, el resultado guardarlo en una variable llamada <em>stats_alt2</em>:</li>
 </ul>
 <div id="tbl-doe2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-doe2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.9: Tabla modelo 1.
+Tabla&nbsp;9.9: Tabla modelo 1.
 </figcaption>
 <div aria-describedby="tbl-doe2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -3868,12 +3891,12 @@ Tabla&nbsp;8.9: Tabla modelo 1.
 </figure>
 </div>
 <ul>
-<li>Utilizar la función <em>left_join()</em> para unir las tablas <em>stats_alt2</em> y <em>valsp_aov_alt</em>, el resultado guardarlo en una tabla llamada <em>stats_alt3</em>, un ejemplo de la tabla se muestra en la <a href="#tbl-doe2_1" class="quarto-xref">Tabla&nbsp;<span>8.10</span></a> .En el reporte se debe incluir esta última tabla.</li>
+<li>Utilizar la función <em>left_join()</em> para unir las tablas <em>stats_alt2</em> y <em>valsp_aov_alt</em>, el resultado guardarlo en una tabla llamada <em>stats_alt3</em>, un ejemplo de la tabla se muestra en la <a href="#tbl-doe2_1" class="quarto-xref">Tabla&nbsp;<span>9.10</span></a> .En el reporte se debe incluir esta última tabla.</li>
 </ul>
 <div id="tbl-doe2_1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-doe2_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.10: Tabla modelo 2.
+Tabla&nbsp;9.10: Tabla modelo 2.
 </figcaption>
 <div aria-describedby="tbl-doe2_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -3960,8 +3983,8 @@ Tabla&nbsp;8.10: Tabla modelo 2.
 <li>Escribir las conclusiones de esta última tabla.</li>
 </ol>
 <div id="exr-doe3" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 8.3</strong></span> <strong>Comparaciones entre híbridos</strong></p>
-<p>Use <code>basetotal</code> del <a href="#exr-doe1" class="quarto-xref">Ejercicio&nbsp;<span>8.1</span></a>. Cada punto del análisis representa la altura media de una parcela.</p>
+<p><span class="theorem-title"><strong>Ejercicio 9.3</strong></span> <strong>Comparaciones entre híbridos</strong></p>
+<p>Use <code>basetotal</code> del <a href="#exr-doe1" class="quarto-xref">Ejercicio&nbsp;<span>9.1</span></a>. Cada punto del análisis representa la altura media de una parcela.</p>
 </div>
 <ol type="a">
 <li>Aplique Tukey a la altura en la segunda medición a partir del ANOVA de esa fecha. Presente las diferencias estimadas entre híbridos, sus intervalos de confianza y los valores <em>p</em> ajustados.</li>
@@ -3969,7 +3992,7 @@ Tabla&nbsp;8.10: Tabla modelo 2.
 <li>Escriba una conclusión sobre las diferencias detectadas y su magnitud. Como ampliación, compare Tukey con Fisher, Bonferroni o Scheffé para esta misma medición y explique por qué pueden producir conclusiones distintas.</li>
 </ol>
 <div id="exr-doe4" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 8.4</strong></span> Con los datos y el proyecto del ejercicio <a href="#exr-doe2" class="quarto-xref">Ejercicio&nbsp;<span>8.2</span></a> resolver las siguientes cuestiones. Puede continuar trabajando en el script y en el proyecto anteriores. En el script puede crear una sección llamada <strong>Comparaciones</strong> y en el reporte con un título de nivel 2, cree una sección llamada <strong>Comparaciones múltiples de medias</strong></p>
+<p><span class="theorem-title"><strong>Ejercicio 9.4</strong></span> Con los datos y el proyecto del ejercicio <a href="#exr-doe2" class="quarto-xref">Ejercicio&nbsp;<span>9.2</span></a> resolver las siguientes cuestiones. Puede continuar trabajando en el script y en el proyecto anteriores. En el script puede crear una sección llamada <strong>Comparaciones</strong> y en el reporte con un título de nivel 2, cree una sección llamada <strong>Comparaciones múltiples de medias</strong></p>
 </div>
 <ol type="a">
 <li>Para la semana 1, utilizando la prueba de Fisher ¿dónde se encuentran las diferencias significativas?</li>
@@ -3984,7 +4007,7 @@ Tabla&nbsp;8.10: Tabla modelo 2.
 <li>Utilizando la prueba de Tukey, determine dónde se encuentran las diferencias significativas desde la semana 1 hasta la semana 8. Presente estos resultados en una tabla adecuada.</li>
 </ol>
 <div id="exr-doe5" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 8.5</strong></span> El proyecto de Mark Norman y Daniel Kasawa tenía como objetivo desarrollar un producto herbicida preemergente con la doble funcionalidad del biochar y la pendimetalina. El producto se administró en forma de pellets y en polvo para evaluar su eficacia relativa, la eficacia en el control de las malezas y su impacto en el crecimiento del maíz. El experimento abarcó seis tratamientos distribuidos aleatoriamente en parcelas en dos bloques, uno con aplicación previa de biochar (A) y otro sin aplicación previa (B). La base contiene cuatro repeticiones de cada tratamiento dentro de cada bloque antes del filtrado. Los tratamientos usados fueron:</p>
+<p><span class="theorem-title"><strong>Ejercicio 9.5</strong></span> El proyecto de Mark Norman y Daniel Kasawa tenía como objetivo desarrollar un producto herbicida preemergente con la doble funcionalidad del biochar y la pendimetalina. El producto se administró en forma de pellets y en polvo para evaluar su eficacia relativa, la eficacia en el control de las malezas y su impacto en el crecimiento del maíz. El experimento abarcó seis tratamientos distribuidos aleatoriamente en parcelas en dos bloques, uno con aplicación previa de biochar (A) y otro sin aplicación previa (B). La base contiene cuatro repeticiones de cada tratamiento dentro de cada bloque antes del filtrado. Los tratamientos usados fueron:</p>
 <ul>
 <li><strong>T1</strong>: NPK (10-30-10)</li>
 <li><strong>T2</strong>: NPK (10-30-10) + Pendimetalina</li>
@@ -4011,12 +4034,12 @@ Tabla&nbsp;8.10: Tabla modelo 2.
 <li>Ordene las cuatro fechas y cree <code>Measurement</code> con valores del 1 al 4 para identificarlas. Defina <code>Week</code> como el doble de <code>Measurement</code>. Use <code>pivot_longer()</code> para llevar <code>Height</code> y <code>Diameter</code> a las columnas <code>Variable</code> y <code>Value</code>. El análisis y la tabla final abarcan altura y diámetro.</li>
 <li>Resuma ambas variables por semana y tratamiento. Calcule el número de repeticiones válidas, la media y la desviación estándar. Para explorar la variación entre bloques, prepare también un resumen por semana, tratamiento y bloque.</li>
 <li>Para cada fecha y variable, ajuste el modelo aditivo <code>Value ~ Block + Treatment</code> para evaluar el tratamiento una vez incluido el bloque. Compare las medias de tratamiento del modelo ajustado mediante Bonferroni y registre los grupos de esa fecha y variable. Distinga las medias descriptivas de la tabla de las comparaciones ajustadas por bloque.</li>
-<li>Entregue una tabla como la <a href="#tbl-mod2dkmn" class="quarto-xref">Tabla&nbsp;<span>8.11</span></a>, con <strong>8 filas y 8 columnas</strong>. Presente también un gráfico de la evolución por tratamiento con paneles para altura y diámetro, y una conclusión apoyada en el análisis. Como práctica adicional, puede exportar la tabla a Excel o graficar las variables por bloque.</li>
+<li>Entregue una tabla como la <a href="#tbl-mod2dkmn" class="quarto-xref">Tabla&nbsp;<span>9.11</span></a>, con <strong>8 filas y 8 columnas</strong>. Presente también un gráfico de la evolución por tratamiento con paneles para altura y diámetro, y una conclusión apoyada en el análisis. Como práctica adicional, puede exportar la tabla a Excel o graficar las variables por bloque.</li>
 </ol>
 <div id="tbl-mod2dkmn" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mod2dkmn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;8.11: Resumen por semana, variable y tratamiento. DE significa desviación estándar.
+Tabla&nbsp;9.11: Resumen por semana, variable y tratamiento. DE significa desviación estándar.
 </figcaption>
 <div aria-describedby="tbl-mod2dkmn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -4089,7 +4112,7 @@ Tabla&nbsp;8.11: Resumen por semana, variable y tratamiento. DE significa desvia
 </figure>
 </div>
 <div id="exr-doe6" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 8.6</strong></span> Adnise Samanta Christophe y Meriche Nayeder Toussaint evaluaron el valor nutricional del fruto del árbol de pan (<em>Artocarpus altilis</em>) para su uso en la alimentación de rumiantes. El ejercicio considera dos factores. El componente del fruto tiene cuatro niveles (exocarpio, mesocarpio, endocarpio y fruto entero) y la madurez tiene dos (inmaduro y maduro).</p>
+<p><span class="theorem-title"><strong>Ejercicio 9.6</strong></span> Adnise Samanta Christophe y Meriche Nayeder Toussaint evaluaron el valor nutricional del fruto del árbol de pan (<em>Artocarpus altilis</em>) para su uso en la alimentación de rumiantes. El ejercicio considera dos factores. El componente del fruto tiene cuatro niveles (exocarpio, mesocarpio, endocarpio y fruto entero) y la madurez tiene dos (inmaduro y maduro).</p>
 <p>En la hoja <code>nutricional</code> del archivo <a href="DATOS_EPAR/nutricional_24017.xlsx" download="nutricional_24017.xlsx">nutricional_24017.xlsx</a> hay cinco registros por combinación de componente y madurez. Las variables son:</p>
 <ul>
 <li><strong>Madurez</strong>. Grado de madurez del fruto.</li>
@@ -4109,8 +4132,29 @@ Tabla&nbsp;8.11: Resumen por semana, variable y tratamiento. DE significa desvia
 <li>Elija una variable de respuesta, como materia seca o proteína cruda. Prepare una tabla con media y desviación estándar, y grafique la interacción entre madurez y componente.</li>
 <li>Si se confirma que las observaciones son independientes, ajuste el ANOVA factorial e interprete la interacción antes de comparar las medias. Si hay mediciones vinculadas, identifique qué agrupación debe representar el modelo. Cuando falte la clave necesaria para comprobar la agrupación, presente los resultados descriptivos y explique qué información permitiría completar el análisis inferencial.</li>
 </ol>
+<div id="exr-factorial-riego" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 9.7</strong></span> <strong>¿Depende el efecto de la cobertura del nivel de riego?</strong></p>
+<p>En un ensayo simulado de maíz se asignaron al azar cuatro combinaciones de riego y cobertura a 16 parcelas comparables. Se aplicó una combinación a cada parcela, con cuatro parcelas por combinación. El rendimiento de grano se expresa en toneladas por hectárea.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>ensayo_riego <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Parcela =</span> <span class="fu">sprintf</span>(<span class="st">"P%02d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">16</span>),</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Riego =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Bajo"</span>, <span class="st">"Suficiente"</span>), <span class="at">each =</span> <span class="dv">8</span>),</span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Bajo"</span>, <span class="st">"Suficiente"</span>)),</span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cobertura =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Sin"</span>, <span class="st">"Con"</span>), <span class="at">each =</span> <span class="dv">4</span>), <span class="at">times =</span> <span class="dv">2</span>),</span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>                     <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Sin"</span>, <span class="st">"Con"</span>)),</span>
+<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rendimiento =</span> <span class="fu">c</span>(<span class="fl">4.1</span>, <span class="fl">4.4</span>, <span class="fl">4.7</span>, <span class="fl">4.8</span>, <span class="fl">4.8</span>, <span class="fl">5.0</span>, <span class="fl">5.2</span>, <span class="fl">5.4</span>,</span>
+<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a>                  <span class="fl">4.4</span>, <span class="fl">4.6</span>, <span class="fl">4.8</span>, <span class="fl">5.0</span>, <span class="fl">5.8</span>, <span class="fl">6.1</span>, <span class="fl">6.3</span>, <span class="fl">6.6</span>)</span>
+<span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li>Identifique la unidad experimental y los niveles de cada factor. Verifique cuántas parcelas hay por combinación.</li>
+<li>Muestre los rendimientos por combinación y grafique las medias con un gráfico de interacción. Estime el efecto de la cobertura (con menos sin) por separado para cada nivel de riego.</li>
+<li>Ajuste el modelo <code>Rendimiento ~ Riego * Cobertura</code> y revise los gráficos de residuos. Calcule cuánto cambia el efecto de la cobertura al pasar de riego bajo a suficiente. Con la codificación de referencia de la base, obtenga el intervalo de confianza del 95 % de esa diferencia con <code>confint()</code>.</li>
+<li>Entregue el gráfico, la diferencia con su intervalo y una conclusión en unidades de rendimiento. Explique qué aporta el gráfico para entender la interacción.</li>
+</ol>
+</div>
 <div id="exr-doe7" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 8.7</strong></span> <strong>Diseño en parcelas divididas en cacao</strong></p>
+<p><span class="theorem-title"><strong>Ejercicio 9.8</strong></span> <strong>Diseño en parcelas divididas en cacao</strong></p>
 <p>Este ejercicio usa datos simulados de rendimiento de cacao seco. En cada uno de tres bloques se asignaron al azar tres densidades de siembra (800, 1 100 y 1 400 plantas/ha) a las parcelas principales. Dentro de cada parcela principal se asignaron al azar cuatro variedades (V1 a V4) a las subparcelas. El archivo <a href="DATOS_EPAR/cacao_dpd.xlsx" download="cacao_dpd.xlsx">cacao_dpd.xlsx</a> contiene una fila por subparcela en la hoja <code>Datos</code>. El rendimiento está en kg/ha.</p>
 </div>
 <ol type="a">
@@ -4121,7 +4165,7 @@ Tabla&nbsp;8.11: Resumen por semana, variable y tratamiento. DE significa desvia
 <li>Entregue la tabla ANOVA, un gráfico de interacción y una conclusión. En el gráfico muestre el rendimiento promedio por combinación, con la densidad en el eje horizontal y una línea por variedad. Si incluye barras de error, indique qué representan.</li>
 </ol>
 <div id="exr-doe9" class="theorem exercise">
-<p><span class="theorem-title"><strong>Ejercicio 8.8</strong></span> El crecimiento de cultivos durante todo el año es posible gracias a la producción hidropónica de plantas, una técnica de cultivo sostenible sin suelo que se distingue por el uso eficaz del agua y los nutrientes. La investigación de Achieng Akuak y Melissa Moyo utiliza la hidroponía Deep Water Culture (DWC) para comparar los efectos de varias soluciones nutritivas en la producción de lechuga (Lactuca sativa). Se probaron cuatro tratamientos: dos mezclas suplementadas con efluente de biodigestor, una formulación institucional de la Universidad EARTH y un fertilizante comercial (Ever Green). Durante 21 días, se midieron parámetros de crecimiento de las plantas como altura, número de hojas, biomasa de raíces y brotes, absorción de nutrientes, pH y fluctuaciones de conductividad eléctrica (CE). Este estudio proporciona información sobre opciones de fertilización a largo plazo y de bajo costo para la agricultura hidropónica, lo cual es especialmente importante en zonas con tierras agrícolas limitadas. En la hoja <strong>data</strong> del archivo <a href="DATOS_EPAR/data25002.xlsx" download="data25002.xlsx"><strong>data25002.xlsx</strong></a>, se encuentran los datos recolectados por Melissa y Achieng para 3 de los 4 tratamientos. En la hoja <strong>labels</strong> se encuentran las etiquetas. El documento completo del proyecto de graduación se encuentra en este <a href="https://bsi.earth.ac.cr/ProyectosDeGraduacion/pdf/2025/25002.pdf">enlace</a> Se pide analizar las variables:</p>
+<p><span class="theorem-title"><strong>Ejercicio 9.9</strong></span> El crecimiento de cultivos durante todo el año es posible gracias a la producción hidropónica de plantas, una técnica de cultivo sostenible sin suelo que se distingue por el uso eficaz del agua y los nutrientes. La investigación de Achieng Akuak y Melissa Moyo utiliza la hidroponía Deep Water Culture (DWC) para comparar los efectos de varias soluciones nutritivas en la producción de lechuga (Lactuca sativa). Se probaron cuatro tratamientos: dos mezclas suplementadas con efluente de biodigestor, una formulación institucional de la Universidad EARTH y un fertilizante comercial (Ever Green). Durante 21 días, se midieron parámetros de crecimiento de las plantas como altura, número de hojas, biomasa de raíces y brotes, absorción de nutrientes, pH y fluctuaciones de conductividad eléctrica (CE). Este estudio proporciona información sobre opciones de fertilización a largo plazo y de bajo costo para la agricultura hidropónica, lo cual es especialmente importante en zonas con tierras agrícolas limitadas. En la hoja <strong>data</strong> del archivo <a href="DATOS_EPAR/data25002.xlsx" download="data25002.xlsx"><strong>data25002.xlsx</strong></a>, se encuentran los datos recolectados por Melissa y Achieng para 3 de los 4 tratamientos. En la hoja <strong>labels</strong> se encuentran las etiquetas. El documento completo del proyecto de graduación se encuentra en este <a href="https://bsi.earth.ac.cr/ProyectosDeGraduacion/pdf/2025/25002.pdf">enlace</a> Se pide analizar las variables:</p>
 <ul>
 <li>Wet root weight.</li>
 <li>Wet shoot weight.</li>
@@ -4142,6 +4186,16 @@ Tabla&nbsp;8.11: Resumen por semana, variable y tratamiento. DE significa desvia
 <li>Crear gráficos adecuados o tablas para el reporte.</li>
 <li>Escribir sus conclusiones en el archivo <em>.qmd</em></li>
 </ol>
+<div id="exr-rangos-arroz" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 9.10</strong></span> <strong>Comparar variedades de arroz cuando importa el orden dentro del bloque</strong></p>
+<p>Retome los <a href="datos/arroz_dbca.csv">datos simulados de arroz</a> de la <a href="#practica-arroz">práctica de bloques</a>. Cada bloque contiene una parcela de cada variedad. En esta actividad se quiere establecer si alguna variedad tiende a ocupar posiciones distintas de las demás al ordenar los rendimientos dentro de cada bloque.</p>
+<ol type="a">
+<li>Verifique que cada bloque contiene una observación por variedad. Ordene el rendimiento dentro de cada bloque y muestre los rangos en una sola tabla. Use 1 para el menor rendimiento.</li>
+<li>Aplique <code>friedman.test(Rendimiento ~ Variedad | Bloque, data = arroz)</code>, usando un objeto <code>arroz</code> con <code>Bloque</code> y <code>Variedad</code> como factores. Reporte el estadístico y el valor <span class="math inline">\(p\)</span>. Justifique por qué la estructura del ensayo orienta hacia Friedman.</li>
+<li>Suponga que, antes del análisis, se decidió contrastar V2 frente a V1. Use el bloque para emparejar sus rendimientos y calcule las tres diferencias V2 menos V1. Aplique la prueba de Wilcoxon de rangos con signo a ese vector de diferencias. Explique qué representa cada prueba y cómo influye contar con solo tres pares. Reporte las diferencias en t/ha junto con el valor <span class="math inline">\(p\)</span>.</li>
+<li>Suponga que las variedades se hubieran asignado a parcelas independientes, sin bloques. Indique qué prueba por rangos correspondería para la comparación global y qué ajuste podría usarse en comparaciones posteriores por pares.</li>
+</ol>
+</div>
 
 
 
@@ -4991,12 +5045,12 @@ window._ojs.runtime.interpretFromScriptTags();
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./06-regresion.html" class="pagination-link" aria-label="Correlación y Regresión">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlación y Regresión</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./08-medidas-repetidas.html" class="pagination-link" aria-label="Medidas repetidas y modelos lineales mixtos">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Medidas repetidas y modelos lineales mixtos</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

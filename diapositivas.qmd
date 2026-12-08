@@ -1,0 +1,7 @@
+# Diapositivas {#sec-diapositivas}
+
+Consulta las diapositivas por semana. La versión interactiva se abre en el navegador y el PDF permite leer todas las láminas en orden.
+
+| Semana | Tema | Diapositivas | Lecturas |
+|:--|:--|:--|:--|
+| 1 | Introducción a la estadística, tipos de variables y práctica en RStudio | [Presentación interactiva](materiales/diapositivas/semana-01.html) · [PDF](materiales/diapositivas/semana-01.pdf) | [R y RStudio](intro.qmd) y [Estadística. Conceptos básicos](01-concepts.qmd) |
