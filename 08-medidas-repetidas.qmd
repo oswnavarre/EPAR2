@@ -2,15 +2,81 @@
 
 En el @exr-doe1 se compararon los híbridos de maíz en fechas específicas. En este capítulo retomamos el mismo ensayo para preguntar **si los híbridos difieren en su evolución de altura**. Para responder, debemos reconocer que las tres mediciones de una parcela están relacionadas.
 
-Al terminar, podrá identificar la unidad que se sigue en el tiempo, ajustar un modelo mixto con intercepto aleatorio y comparar cambios entre tratamientos con intervalos de confianza.
+Al terminar, podrá distinguir la unidad experimental, las submuestras y las medidas repetidas, explicar qué representan los efectos fijos y aleatorios, e interpretar la interacción entre el tratamiento y el tiempo. También podrá ajustar un modelo con intercepto aleatorio y comparar cambios entre tratamientos con intervalos de confianza.
 
-## Qué se repite y qué se compara
+## Qué implica medir varias veces la misma unidad {#sec-diseno-repetidas}
 
-La **parcela** es la unidad experimental a la que se asignó el híbrido. Cada parcela se evaluó en tres momentos. Las plantas medidas en una parcela son submuestras y se resumen en una media por parcela y momento. Hay 16 parcelas, cuatro por híbrido, y 48 medias de parcela. Las 48 medias incluyen mediciones sucesivas de las mismas 16 unidades.
+Hay **medidas repetidas** cuando una misma unidad aporta observaciones en distintos momentos o condiciones. En un ensayo longitudinal, las observaciones están ordenadas en el tiempo. Una parcela con mejor drenaje, por ejemplo, puede producir plantas más altas en varias fechas. Las alturas de esa parcela comparten condiciones de suelo y manejo, y por eso cabe esperar una relación entre ellas.
 
-La @sec-t-pareada resolvió una comparación entre dos momentos mediante una diferencia por unidad. Con tres momentos y cuatro híbridos interesa tanto el cambio entre fechas como la posibilidad de que el cambio difiera entre híbridos. Un modelo mixto permite estimar esas diferencias y representar la dependencia entre mediciones de la misma parcela.
+### Unidad experimental, submuestras y mediciones
 
-Los modelos mixtos también se usan con otros tipos de agrupación. Por ejemplo, un ensayo puede incluir parcelas en bloques o terneros en fincas. Los efectos fijos representan comparaciones de interés y los efectos aleatorios describen variación entre unidades agrupadas. La estructura se elige a partir de la asignación de tratamientos y el muestreo. [Introducción a las medidas repetidas](https://online.stat.psu.edu/stat502/Lesson11).
+| Elemento del diseño | En el ensayo de maíz | Consecuencia para el análisis |
+|---|---|---|
+| Unidad experimental | Parcela a la que se asignó un híbrido | El ensayo tiene 16 parcelas, cuatro por híbrido. |
+| Submuestra | Planta medida dentro de una parcela | Las plantas permiten estimar la altura media de su parcela en cada fecha. |
+| Factor entre parcelas | Híbrido | Para comparar híbridos se necesita replicación de parcelas dentro de cada híbrido. |
+| Factor dentro de parcelas | Momento de medición | Cada parcela aporta tres medias sucesivas y conserva su identificador. |
+
+El análisis del capítulo usa 48 medias, una por parcela y momento. Tratar esas 48 filas como unidades independientes da una representación incorrecta de la variabilidad y puede producir errores estándar inadecuados. Si se quisiera analizar las alturas individuales, habría que representar también la agrupación por parcela y, si se comprobó que se siguieron las mismas plantas, incorporar el identificador de planta dentro de parcela.
+
+En un muestreo destructivo, la planta extraída en una fecha solo puede medirse una vez. Aun así, hay medidas repetidas **a nivel de parcela** si en cada fecha se vuelve a muestrear la misma parcela. Si se destinan parcelas distintas e independientes a cada fecha, el momento se convierte en un factor entre parcelas. El protocolo determina cuál de estos diseños se tiene. [Introducción a las medidas repetidas](https://online.stat.psu.edu/stat502/Lesson11).
+
+### La pregunta del ensayo determina el análisis
+
+| Pregunta | Comparación que la responde |
+|---|---|
+| ¿Qué híbrido tiene mayor altura a los 45 días? | Diferencia de alturas entre híbridos en esa fecha. |
+| ¿Cuánto aumentó la altura de un híbrido de 15 a 45 días? | Cambio entre fechas dentro de ese híbrido. |
+| ¿Aumentó más la altura de un híbrido que la de otro? | Diferencia entre los cambios de ambos híbridos. |
+
+La última pregunta corresponde a la **interacción híbrido × momento**. Por ejemplo, si un híbrido gana 35 cm y otro gana 20 cm en el mismo intervalo, la diferencia entre sus aumentos es de 15 cm. Con tres fechas, la prueba global de interacción también considera los cambios que involucran la fecha intermedia. Los contrastes permiten examinar un intervalo de interés agronómico.
+
+La @sec-t-pareada aborda el caso de dos mediciones. Se calcula un cambio por unidad y se infiere sobre el cambio medio. Si el objetivo es comparar un único cambio entre tratamientos, también se pueden calcular los cambios por parcela y compararlos entre los grupos de parcelas. Para un perfil con varias fechas, el modelo mixto permite estimar la trayectoria completa y obtener contrastes de interés a partir del mismo ajuste.
+
+El ANOVA clásico de medidas repetidas también representa la pertenencia de las mediciones a una misma unidad. Con tres o más ocasiones, sus pruebas univariadas habituales para el tiempo y su interacción requieren **esfericidad**, es decir, que la varianza de la diferencia sea la misma para todos los pares de ocasiones. Los modelos mixtos permiten especificar directamente cómo varían y se relacionan las observaciones dentro de cada unidad. La inferencia depende de que esa estructura describa razonablemente los datos. [Estructuras de covarianza en medidas repetidas](https://online.stat.psu.edu/stat502/Lesson11).
+
+## Qué aporta un modelo lineal mixto {#sec-teoria-modelos-mixtos}
+
+Un modelo lineal mixto combina **efectos fijos**, que describen la respuesta media de interés, con **efectos aleatorios**, que describen cómo se apartan de ella las unidades de agrupación. Por ejemplo, en un ensayo con fertilizantes se puede estimar la diferencia media entre dosis como un efecto fijo y representar mediante un efecto aleatorio la variación de nivel entre fincas. Los modelos mixtos también se usan en diseños con agrupación que tienen una sola fecha de medición.
+
+En el ensayo de maíz, la parte fija contiene el híbrido, el momento y su interacción. La parte aleatoria inicial contiene un intercepto por parcela. Un intercepto aleatorio positivo desplaza hacia arriba la trayectoria media del híbrido para esa parcela. El residuo recoge la diferencia que queda en cada fecha después de considerar la trayectoria media y el desplazamiento de la parcela.
+
+$$
+Y_{pt} = \mu + \alpha_{h(p)} + \beta_t + (\alpha\beta)_{h(p)t} + b_p + \varepsilon_{pt},
+$$
+
+donde $Y_{pt}$ es la altura media de la parcela $p$ en el momento $t$, $h(p)$ identifica el híbrido y los cuatro primeros términos forman la media para ese híbrido y momento. $b_p$ es el desplazamiento de la parcela y $\varepsilon_{pt}$, el residuo en esa fecha. En el modelo inicial, los $b_p$ se suponen independientes, con distribución normal de media cero y varianza $\sigma_b^2$. Condicionalmente al efecto de parcela, los residuos se suponen independientes, con distribución normal de media cero y varianza común $\sigma_e^2$.
+
+### De dónde viene la correlación
+
+Las mediciones de una parcela comparten el mismo $b_p$. Por eso, en el modelo inicial, la covarianza de dos mediciones de la misma parcela es $\sigma_b^2$ y la varianza de cada medición es $\sigma_b^2 + \sigma_e^2$. De ahí se obtiene la **correlación intraclase** para este modelo.
+
+$$
+\rho = \frac{\sigma_b^2}{\sigma_b^2 + \sigma_e^2}.
+$$
+
+Por ejemplo, una varianza entre parcelas de $9\ \mathrm{cm}^2$ y una varianza residual de $16\ \mathrm{cm}^2$ dan una correlación de $9/(9+16)=0{,}36$. Una vez consideradas las medias por híbrido y momento, el modelo atribuye el 36 % de la varianza a diferencias de nivel entre parcelas. Con varianza residual constante, la correlación es igual para todos los pares de fechas de una parcela. A este patrón se le llama **simetría compuesta**. Si la varianza residual cambia por etapa, el intercepto sigue aportando la misma covarianza a cada par y las correlaciones pueden variar porque cambian las varianzas de las mediciones. [Estructuras de covarianza](https://online.stat.psu.edu/stat502/Lesson11).
+
+### Cómo elegir la estructura del modelo
+
+| Patrón que se quiere representar | Componente del modelo | Interpretación |
+|---|---|---|
+| Las parcelas difieren en su nivel de altura | Intercepto aleatorio | Las fechas de una misma parcela comparten un desplazamiento. |
+| Las parcelas difieren en su ritmo de crecimiento | Pendiente aleatoria para el tiempo numérico | Cada parcela tiene una desviación propia de la tasa media. |
+| Los residuos de fechas cercanas se parecen más | Correlación residual temporal | Queda una asociación entre errores de la misma parcela después de considerar los efectos aleatorios. |
+| La dispersión de los residuos aumenta hacia el final | Varianza residual por etapa | El tamaño típico del error depende de la etapa. |
+
+Si se agrega una pendiente aleatoria a un modelo con tiempo numérico centrado en la primera fecha, el desplazamiento de parcela pasa a ser $b_{0p}+b_{1p}x_t$. Aquí $b_{0p}$ representa la diferencia de altura en la primera fecha y $b_{1p}$, la diferencia en la tasa de cambio por unidad de tiempo. Con un tiempo medido en días, la pendiente se expresa en cm por día.
+
+Una correlación residual autorregresiva de orden 1, **AR(1)**, permite que, para un parámetro positivo, dos errores separados por un intervalo de seguimiento tengan correlación $\phi$, y dos separados por dos intervalos tengan correlación $\phi^2$. En R, `corAR1()` usa un índice entero de tiempo. Con visitas programadas a intervalos regulares, se conserva el índice original si falta una visita. Para intervalos irregulares puede usarse `corCAR1()`, que recibe el tiempo transcurrido y usa la distancia temporal entre visitas. Una pendiente aleatoria y una correlación residual representan mecanismos distintos, y el diseño y el número de observaciones disponibles orientan qué componentes pueden estimarse. [Manual de `nlme`](https://cran.r-project.org/web/packages/nlme/refman/nlme.html).
+
+La forma de introducir **el tiempo en la media** es otra decisión. Como factor, permite estimar una media por fecha y evita imponer una tasa constante. Como variable numérica en un modelo lineal, representa una tasa de cambio constante dentro del intervalo analizado. Para el maíz usaremos el tiempo como factor, un intercepto aleatorio por parcela y, tras revisar la dispersión, dos varianzas residuales por etapa. Con 16 parcelas y tres fechas, esa estructura permite estudiar las diferencias entre híbridos con pocos parámetros de covarianza.
+
+### Faltantes y elección entre modelos
+
+Organice los datos en formato largo, con un identificador de unidad, una columna de tiempo y una columna de respuesta. Un modelo mixto estimado por verosimilitud puede aprovechar las visitas observadas de una parcela aunque falte alguna, siempre que se ajuste con las filas de respuesta disponibles. La inferencia habitual supone que, dadas las observaciones y covariables incluidas, la probabilidad de que falte una medición es independiente de su valor ausente. Este supuesto se conoce como datos faltantes al azar (MAR). Si la probabilidad todavía depende del valor ausente, se necesita examinar la sensibilidad a ese mecanismo. Por ejemplo, una visita cancelada por logística y una altura ausente porque la planta se perdió tienen implicaciones distintas. La pérdida de plantas también puede cambiar la pregunta que responde el análisis. [Modelos mixtos con datos incompletos](https://pmc.ncbi.nlm.nih.gov/articles/PMC9325521/).
+
+Para comparar estructuras de varianza o correlación mediante AIC se puede usar **máxima verosimilitud restringida (REML)** si los modelos comparten los efectos fijos y usan las mismas observaciones. Si se comparan por verosimilitud modelos con distintos efectos fijos, se usa **máxima verosimilitud (ML)** y las mismas observaciones. Una vez definida la parte fija, se puede volver a ajustar por REML para estimar el modelo final. Cuando se prueba añadir un componente de varianza, su hipótesis nula puede quedar en el límite del espacio de parámetros. En ese caso, el valor $p$ usual de la razón de verosimilitudes requiere un método apropiado para esa situación. La decisión también considera el diseño, la convergencia y los residuos. [Comparaciones de modelos en `nlme`](https://search.r-project.org/CRAN/refmans/nlme/html/anova.lme.html).
 
 ## Preparar los datos del maíz
 
@@ -74,13 +140,7 @@ ggplot(parcelas, aes(x = DDS, y = Altura_cm)) +
 
 ## Ajustar un modelo con intercepto aleatorio
 
-Los **efectos fijos** del ejemplo son el híbrido (`Variedad`), el momento (`DDS`) y su interacción. La interacción pregunta si las diferencias entre híbridos cambian de un momento a otro. El **intercepto aleatorio por parcela** permite que cada parcela tenga un nivel de altura propio. Las mediciones de una misma parcela comparten ese efecto.
-
-$$
-Y_{pt} = \mu + \alpha_{h(p)} + \beta_t + (\alpha\beta)_{h(p)t} + b_p + \varepsilon_{pt},
-$$
-
-donde $Y_{pt}$ es la altura media de la parcela $p$ en el momento $t$, $h(p)$ es su híbrido, $b_p$ es el efecto aleatorio de la parcela y $\varepsilon_{pt}$ es el error residual. El intercepto aleatorio genera la correlación entre las mediciones de una misma parcela. Este modelo supone que los efectos de parcela son independientes y aproximadamente normales. También supone que los errores residuales son independientes y aproximadamente normales una vez considerados los efectos de parcela. Si el plano de campo documenta un bloqueo u otra estructura de asignación, hay que incorporarla antes de generalizar.
+La fórmula `Variedad * DDS` incluye el híbrido, el momento y su interacción. Con la codificación de referencia usual de R, el intercepto fijo estima la altura media del híbrido de referencia a los 15 DDS. La fórmula `~ 1 | Parcela` da a cada parcela un desplazamiento propio respecto de la trayectoria de su híbrido. Si el plano de campo documenta un bloqueo u otra estructura de asignación, hay que incorporarla antes de generalizar.
 
 ```{r mixtos-ajuste}
 modelo_base <- lme(
@@ -89,7 +149,11 @@ modelo_base <- lme(
   data = parcelas,
   method = "REML"
 )
+
+VarCorr(modelo_base)
 ```
+
+`VarCorr()` estima, para el modelo inicial, una varianza entre parcelas de aproximadamente 30,7 cm² y una varianza residual de 38,9 cm². La correlación intraclase estimada es 0,44. Este valor describe la asociación supuesta entre cualquier par de fechas de una parcela en el modelo inicial de varianza residual constante.
 
 ### Revisar la dispersión antes de interpretar
 
