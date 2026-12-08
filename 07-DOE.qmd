@@ -2302,6 +2302,31 @@ a. Consulte el protocolo del estudio e indique qué muestra aportó cada medici�
 b. Elija una variable de respuesta, como materia seca o proteína cruda. Prepare una tabla con media y desviación estándar, y grafique la interacción entre madurez y componente.
 c. Si se confirma que las observaciones son independientes, ajuste el ANOVA factorial e interprete la interacción antes de comparar las medias. Si hay mediciones vinculadas, identifique qué agrupación debe representar el modelo. Cuando falte la clave necesaria para comprobar la agrupación, presente los resultados descriptivos y explique qué información permitiría completar el análisis inferencial.
 
+::: {#exr-factorial-riego}
+
+**¿Depende el efecto de la cobertura del nivel de riego?**
+
+En un ensayo simulado de maíz se asignaron al azar cuatro combinaciones de riego y cobertura a 16 parcelas comparables. Se aplicó una combinación a cada parcela, con cuatro parcelas por combinación. El rendimiento de grano se expresa en toneladas por hectárea.
+
+```{r factorial-riego-datos}
+ensayo_riego <- data.frame(
+  Parcela = sprintf("P%02d", 1:16),
+  Riego = factor(rep(c("Bajo", "Suficiente"), each = 8),
+                 levels = c("Bajo", "Suficiente")),
+  Cobertura = factor(rep(rep(c("Sin", "Con"), each = 4), times = 2),
+                     levels = c("Sin", "Con")),
+  Rendimiento = c(4.1, 4.4, 4.7, 4.8, 4.8, 5.0, 5.2, 5.4,
+                  4.4, 4.6, 4.8, 5.0, 5.8, 6.1, 6.3, 6.6)
+)
+```
+
+a. Identifique la unidad experimental y los niveles de cada factor. Verifique cuántas parcelas hay por combinación.
+b. Muestre los rendimientos por combinación y grafique las medias con un gráfico de interacción. Estime el efecto de la cobertura (con menos sin) por separado para cada nivel de riego.
+c. Ajuste el modelo `Rendimiento ~ Riego * Cobertura` y revise los gráficos de residuos. Calcule cuánto cambia el efecto de la cobertura al pasar de riego bajo a suficiente. Con la codificación de referencia de la base, obtenga el intervalo de confianza del 95 % de esa diferencia con `confint()`.
+d. Entregue el gráfico, la diferencia con su intervalo y una conclusión en unidades de rendimiento. Explique qué aporta el gráfico para entender la interacción.
+
+:::
+
 ::: {#exr-doe7}
 **Diseño en parcelas divididas en cacao**
 
@@ -2334,3 +2359,16 @@ e. Realizar ANOVA y una prueba de comparación múltiple de medias para las vari
 f. Guardar los valores *p*. 
 g. Crear gráficos adecuados o tablas para el reporte. 
 h. Escribir sus conclusiones en el archivo *.qmd*
+
+::: {#exr-rangos-arroz}
+
+**Comparar variedades de arroz cuando importa el orden dentro del bloque**
+
+Retome los [datos simulados de arroz](datos/arroz_dbca.csv) de la [práctica de bloques](#practica-arroz). Cada bloque contiene una parcela de cada variedad. En esta actividad se quiere establecer si alguna variedad tiende a ocupar posiciones distintas de las demás al ordenar los rendimientos dentro de cada bloque.
+
+a. Verifique que cada bloque contiene una observación por variedad. Ordene el rendimiento dentro de cada bloque y muestre los rangos en una sola tabla. Use 1 para el menor rendimiento.
+b. Aplique `friedman.test(Rendimiento ~ Variedad | Bloque, data = arroz)`, usando un objeto `arroz` con `Bloque` y `Variedad` como factores. Reporte el estadístico y el valor $p$. Justifique por qué la estructura del ensayo orienta hacia Friedman.
+c. Suponga que, antes del análisis, se decidió contrastar V2 frente a V1. Use el bloque para emparejar sus rendimientos y calcule las tres diferencias V2 menos V1. Aplique la prueba de Wilcoxon de rangos con signo a ese vector de diferencias. Explique qué representa cada prueba y cómo influye contar con solo tres pares. Reporte las diferencias en t/ha junto con el valor $p$.
+d. Suponga que las variedades se hubieran asignado a parcelas independientes, sin bloques. Indique qué prueba por rangos correspondería para la comparación global y qué ajuste podría usarse en comparaciones posteriores por pares.
+
+:::
