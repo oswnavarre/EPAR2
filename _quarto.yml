@@ -20,6 +20,9 @@ project:
     - DATOS_EPAR/data25002.xlsx
     - materiales/diapositivas/semana-01.html
     - materiales/diapositivas/semana-01.pdf
+    - materiales/diapositivas/semana-02.html
+    - materiales/diapositivas/semana-02.pdf
+    - materiales/diapositivas/vivero-semana-02.csv
 
 lang: es 
 language: es.yml
