@@ -23,6 +23,19 @@ project:
     - materiales/diapositivas/semana-02.html
     - materiales/diapositivas/semana-02.pdf
     - materiales/diapositivas/vivero-semana-02.csv
+    - datos/rend_24004.xlsx
+    - materiales/diapositivas/semana-03.html
+    - materiales/diapositivas/semana-03.pdf
+    - materiales/diapositivas/semana-05.html
+    - materiales/diapositivas/semana-05.pdf
+    - materiales/diapositivas/semana-06.html
+    - materiales/diapositivas/semana-06.pdf
+    - materiales/diapositivas/semana-07.html
+    - materiales/diapositivas/semana-07.pdf
+    - materiales/diapositivas/semana-08.html
+    - materiales/diapositivas/semana-08.pdf
+    - materiales/diapositivas/semana-09.html
+    - materiales/diapositivas/semana-09.pdf
 
 lang: es 
 language: es.yml
