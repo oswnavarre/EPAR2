@@ -1085,3 +1085,18 @@ c. Comunique la estimación principal con sus unidades y, cuando el método lo p
 d. Reinicie R, renderice el archivo a HTML y compruebe que se obtiene el resultado desde los archivos entregados. Entregue el `.qmd` y su salida HTML junto con los insumos que necesita otra persona para reproducirlo.
 
 :::
+
+::: {#exr-prediccion-cacao}
+
+**¿Qué tan bien predice el modelo el rendimiento de parcelas nuevas?**
+
+Use las 60 parcelas simuladas del capítulo. Puede generarlas con el código de la sección «Datos del capítulo» o descargar el [CSV de cacao](materiales/diapositivas/cacao-regresion.csv). Suponga que conoce la fertilización y la precipitación para cada parcela al predecir el rendimiento.
+
+a. Use `set.seed(201)` y `sample.int(nrow(cacao), size = 45)` para seleccionar 45 parcelas de entrenamiento. Reserve las otras 15 para evaluar.
+b. Con las parcelas de entrenamiento, calcule el rendimiento medio y ajuste dos regresiones: una con fertilización y otra con fertilización y precipitación. Para cada parcela de evaluación, obtenga las tres predicciones: la media de referencia y las predicciones de ambos modelos.
+c. Compare las tres predicciones mediante la raíz del error cuadrático medio, calculada en R como `sqrt(mean((observado - predicho)^2))`. Exprese el error en kg/ha. Grafique lo observado frente a lo predicho para el modelo múltiple e incluya la línea de igualdad.
+d. Indique qué método tuvo menor error en las parcelas reservadas. Explique qué datos reuniría y cómo los separaría para evaluar la predicción en una finca distinta.
+
+Entregue un informe de Quarto con el código, el gráfico, los errores en kg/ha y una conclusión sobre el alcance de la comparación.
+
+:::

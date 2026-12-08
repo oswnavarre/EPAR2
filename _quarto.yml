@@ -36,6 +36,16 @@ project:
     - materiales/diapositivas/semana-08.pdf
     - materiales/diapositivas/semana-09.html
     - materiales/diapositivas/semana-09.pdf
+    - materiales/diapositivas/semana-11.html
+    - materiales/diapositivas/semana-11.pdf
+    - materiales/diapositivas/semana-12.html
+    - materiales/diapositivas/semana-12.pdf
+    - materiales/diapositivas/semana-13.html
+    - materiales/diapositivas/semana-13.pdf
+    - materiales/diapositivas/semana-14.html
+    - materiales/diapositivas/semana-14.pdf
+    - materiales/diapositivas/cacao-regresion.csv
+    - materiales/diapositivas/shiny-cacao.R
 
 lang: es 
 language: es.yml
