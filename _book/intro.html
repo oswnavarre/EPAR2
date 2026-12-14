@@ -2383,11 +2383,11 @@ La expresión <code>x |&gt; mean()</code> es equivalente a:
 <li>Cree una matriz de 3 filas y 4 columnas usando <code>matrix()</code> y luego usando <code>dim(m) &lt;- ...</code>.</li>
 <li>Cree una lista con elementos de diferentes clases y extraiga el primer elemento usando <code>[[ ]]</code>.</li>
 <li>Cree un <em>data frame</em> con dos columnas: nombre y rendimiento.</li>
-<li>Dado el vector <code>temp_c &lt;- c(28.5, 30.1, 27.8, 32.0, 29.4)</code> que representa temperaturas en °C:
+<li>En un vivero se registraron cinco temperaturas en grados Celsius. Use <code>temp_c &lt;- c(28.5, 30.1, 27.8, 32.0, 29.4)</code>.
 <ol type="a">
-<li>Convierta a Fahrenheit usando la fórmula (F = C + 32) con operadores aritméticos.</li>
-<li>Filtre solo las temperaturas mayores a 30°C.</li>
-<li>Verifique si alguna temperatura supera 35°C con un operador lógico.</li>
+<li>Convierta el vector a grados Fahrenheit con la fórmula <span class="math inline">\(F = 1.8\,C + 32\)</span>. Guarde el resultado en <code>temp_f</code>.</li>
+<li>Use una condición lógica con <code>&gt;</code> para extraer de <code>temp_c</code> los valores que superan los 30 °C. Muestre también sus equivalentes en <code>temp_f</code>.</li>
+<li>Use <code>any()</code> con <code>&gt;</code> para comprobar si alguna temperatura supera los 35 °C. Interprete el resultado.</li>
 </ol></li>
 <li>Cree el vector <code>rend &lt;- c(3200, NA, 2800, 3500, NA, 3100)</code>:
 <ol type="a">
@@ -2553,7 +2553,7 @@ WyJkYXRvcy9hcnJvel9kYmNhLmNzdiJd
 </script>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
 <div id="ref-agwu_using_2018" class="csl-entry" role="listitem">
-Agwu, N., y Bialas, P. (2018). <em>Using <span>R</span>/<span>R</span> <span>Studio</span> <span>In</span> <span>An</span> <span>Introductory</span> <span>Statistics</span> <span>Course</span></em>. <em>10</em>(3).
+Agwu, N., y Bialas, P. (2018). Using <span>R</span>/<span>R</span> <span>Studio</span> <span>In</span> <span>An</span> <span>Introductory</span> <span>Statistics</span> <span>Course</span>. <em>Mathematics Teaching-Research Journal</em>, <em>10</em>(3–4), 12-23. <a href="https://s3.amazonaws.com/files.commons.gc.cuny.edu/wp-content/blogs.dir/34462/files/2025/08/v10n34-Full.pdf#page=12">https://s3.amazonaws.com/files.commons.gc.cuny.edu/wp-content/blogs.dir/34462/files/2025/08/v10n34-Full.pdf#page=12</a>
 </div>
 <div id="ref-amaral2026mombasa" class="csl-entry" role="listitem">
 Amaral, R. M., Espino, B. E., Francisco, F. E. M., Navarrete, O., y Castro, C. S. (2026). Non-Destructive Estimation of Nitrogen and Crude Protein in <span>Mombasa</span> Grass Using Morphometry, Colorimetry, and Spectrophotometry. <em>Nitrogen</em>, <em>7</em>(1), 15. <a href="https://doi.org/10.3390/nitrogen7010015">https://doi.org/10.3390/nitrogen7010015</a>

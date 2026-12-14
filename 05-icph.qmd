@@ -815,9 +815,9 @@ e. Describa el patrón observado para la longitud y entregue la tabla, el gráfi
 Para estudiar si las dietas difieren en su evolución, las mediciones sucesivas de una misma pecera deben analizarse como medidas repetidas. El contraste de la medición 8 responde a una pregunta puntual. El @sec-medidas-repetidas muestra cómo formular una pregunta sobre la trayectoria.
 
 ::: {#exr-inf2}
-El proyecto de Katherine Jiménez se centró en la evaluación del efecto de la hormona GnRH (Hormona Liberadora de Gonadotropina) la cual se adicionó como parte de los protocolos a la hora de la inseminación artificial a tiempo fijo (IATF), además se evaluó su efectividad sobre la fertilidad, la inducción del celo y el porcentaje de preñez. La investigación se divide en tres grupos de estudio: hembras bovinas con ternero al pie, hembras que no tengan ternero y en novillas, las cuales se encuentran en un sistema de pastoreo. Este trabajo se realizó en el trópico húmedo dentro de la Universidad EARTH, Las Mercedes, Limón, Costa Rica. Los animales se separaron en dos grupos, $T_0$ fue el grupo control sin hormona ($n=33$) $T_1$ fue el grupo con hormona ($n=32$). Esta evaluación tuvo una duración de tres meses, tomando como día 0 el momento de comenzar el protocolo IATF, del cual se realizaron dos ultrasonidos uno al inicio antes de protocolar las vacas para evaluar la ciclicidad y conformación ovárica y otro a los 35 días de realizada la inseminación para la evaluación de la preñez de estas. Los resultados de este estudio revelan diferencias significativas en la fertilidad entre los grupos analizados del total de las hembras en estudio, las vacas con ternero al pie mostraron una respuesta reproductiva diferente en comparación con las vacas sin ternero y las novillas, esto sugiere que la presencia de un ternero al pie puede afectar el ciclo reproductivo de las vacas en el trópico húmedo. Con el uso del análogo de la hormona GnRH se demostró como una herramienta útil para mejorar la eficiencia reproductiva de todas las categorías de ganado estudiadas, cabe recalcar la importancia de adaptar las prácticas de manejo al entorno tropical, teniendo en cuenta factores como la nutrición y el estrés calórico, que pueden influir en la fertilidad.
+El proyecto de Katherine Jiménez evaluó el uso de una hormona liberadora de gonadotropinas (GnRH) en el protocolo de inseminación artificial a tiempo fijo (IATF) de hembras bovinas en pastoreo en la Universidad EARTH. Para este ejercicio se utiliza el diagnóstico de preñez a los 35 días de la inseminación.
 
-En la hoja _reglog_ del archivo [_DATOS_PG_KJ.xlsx_](DATOS_EPAR/DATOS_PG_KJ.xlsx){download="DATOS_PG_KJ.xlsx"} se almacenan los datos del proyecto de graduación de Katherine:
+En la hoja `reglog` del archivo [DATOS_PG_KJ.xlsx](DATOS_EPAR/DATOS_PG_KJ.xlsx){download="DATOS_PG_KJ.xlsx"}, cada fila corresponde a una de las 65 hembras bovinas. La base incluye 26 vacas con cría, 12 vacas sin cría y 27 novillas. Los grupos de tratamiento son `Control` (33 animales) y `Hormona` (32 animales). Las variables que utilizará son:
 
 - Animal: Número del animal
 - Grupo: Grupo al que pertenece el animal
@@ -828,13 +828,13 @@ En la hoja _reglog_ del archivo [_DATOS_PG_KJ.xlsx_](DATOS_EPAR/DATOS_PG_KJ.xlsx
 - Diagnóstico : Variable codificada como 1 si hubo preñez y 0 si no.
 :::
 
-a. Crear un proyecto llamado _PG_KJ_, en la carpeta _datos_ guarde el archivo _DATOS_PG_KJ.xlsx_.
-b. Crear un archivo de _Quarto_ llamado _informeKJ.qmd_.
-c. La variable _Diagnóstico_ se encuentra codificada con 0 y 1, recodifique la variable con No y Sí respectivamente. 
-d. Realice tablas y gráficos adecuados para mostrar el diagnóstico de acuerdo al tratamiento.
-e. Respecto a las vacas que no recibieron la hormona ¿la proporción con preñez es mayor al 50%?
-f. Respecto a las vacas que recibieron la hormona ¿la proporción con preñez es menor al 50%?
-g. ¿La proporción de vacas con preñez es diferente en las vacas que recibieron la hormona respecto de las que no la recibieron? 
+a. Cree un proyecto llamado `PG_KJ`, guarde el archivo `DATOS_PG_KJ.xlsx` en la carpeta `datos` y prepare un informe llamado `informeKJ.qmd`.
+b. Importe la hoja `reglog`, verifique que haya una fila por animal y compruebe los conteos por `Tratamiento` y `Grupo`. Recodifique `Diagnóstico` como «No» (0) y «Sí» (1).
+c. Para las 65 hembras, haga una tabla y un gráfico de la proporción de preñez por tratamiento. Muestre el número de preñadas y el total de cada tratamiento. Prepare también una tabla descriptiva por categoría de animal (`Grupo`) y tratamiento con el denominador de cada combinación.
+d. En el grupo `Control`, use las 33 hembras de las tres categorías. ¿Hay evidencia de que la proporción de preñez sea mayor al 50 %? Use `binom.test()` con una alternativa unilateral.
+e. En el grupo `Hormona`, use las 32 hembras de las tres categorías. ¿Hay evidencia de que la proporción de preñez sea menor al 50 %? Use `binom.test()` con una alternativa unilateral.
+f. Con las 65 hembras, ¿hay evidencia de una diferencia en la proporción de preñez entre `Hormona` y `Control`? Compare las dos proporciones con una prueba bilateral. Reporte la diferencia en puntos porcentuales, su intervalo de confianza y el valor $p$.
+g. Use la tabla del inciso c para describir las proporciones por categoría y tratamiento. Comente cómo cambia la precisión cuando cada proporción se calcula con menos animales.
 
 ::: {#exr-inf3}
 En el proyecto de graduación de Evelyn Sigcho y Marco Castro se busca dar a conocer estrategias que permitan mejorar los rendimientos actuales por hectárea del cultivo de plátano en el trópico húmedo, haciendo un uso eficiente del recurso hídrico y optimizando la utilización de fertilizantes. El objetivo fue analizar el efecto de la fertiirrigación, plasticultura y nutrición en el desarrollo y producción del cultivo de plátano en el trópico húmedo, basándose en la evaluación de variables morfológicas e índices de productividad como: altura de la planta, circunferencia del pseudotallo, peso del racimo, número de dedos, número de manos, peso del dedo medio superior e inferior, además aplicación de bioestimulantes y otros productos para evaluar el efecto en salud radical y conteo e identificación de nemátodos. El proyecto se conformó por dos tratamientos: con plástico y sin plástico.}

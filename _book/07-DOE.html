@@ -403,10 +403,10 @@ window.Quarto = {
   <li><a href="#ventajas-y-limitaciones-del-dpd" id="toc-ventajas-y-limitaciones-del-dpd" class="nav-link" data-scroll-target="#ventajas-y-limitaciones-del-dpd"><span class="header-section-number">9.12.10</span> Ventajas y limitaciones del DPD</a></li>
   </ul></li>
   <li><a href="#sec-verificacion" id="toc-sec-verificacion" class="nav-link" data-scroll-target="#sec-verificacion"><span class="header-section-number">9.13</span> Supuestos del ANOVA: verificación y alternativas</a></li>
-  <li><a href="#sec-nonpar" id="toc-sec-nonpar" class="nav-link" data-scroll-target="#sec-nonpar"><span class="header-section-number">9.14</span> Pruebas no paramétricas equivalentes al ANOVA</a>
+  <li><a href="#sec-nonpar" id="toc-sec-nonpar" class="nav-link" data-scroll-target="#sec-nonpar"><span class="header-section-number">9.14</span> Pruebas no paramétricas para comparar tratamientos</a>
   <ul>
   <li><a href="#cuándo-usar-pruebas-no-paramétricas" id="toc-cuándo-usar-pruebas-no-paramétricas" class="nav-link" data-scroll-target="#cuándo-usar-pruebas-no-paramétricas"><span class="header-section-number">9.14.1</span> ¿Cuándo usar pruebas no paramétricas?</a></li>
-  <li><a href="#equivalencias-paramétricas-y-no-paramétricas" id="toc-equivalencias-paramétricas-y-no-paramétricas" class="nav-link" data-scroll-target="#equivalencias-paramétricas-y-no-paramétricas"><span class="header-section-number">9.14.2</span> Equivalencias paramétricas y no paramétricas</a></li>
+  <li><a href="#equivalencias-paramétricas-y-no-paramétricas" id="toc-equivalencias-paramétricas-y-no-paramétricas" class="nav-link" data-scroll-target="#equivalencias-paramétricas-y-no-paramétricas"><span class="header-section-number">9.14.2</span> Opciones de análisis según el diseño</a></li>
   <li><a href="#prueba-de-kruskal-wallis" id="toc-prueba-de-kruskal-wallis" class="nav-link" data-scroll-target="#prueba-de-kruskal-wallis"><span class="header-section-number">9.14.3</span> Prueba de Kruskal-Wallis</a></li>
   <li><a href="#prueba-de-friedman" id="toc-prueba-de-friedman" class="nav-link" data-scroll-target="#prueba-de-friedman"><span class="header-section-number">9.14.4</span> Prueba de Friedman</a></li>
   <li><a href="#sec-posthoc-np" id="toc-sec-posthoc-np" class="nav-link" data-scroll-target="#sec-posthoc-np"><span class="header-section-number">9.14.5</span> Pruebas post hoc no paramétricas</a>
@@ -3451,7 +3451,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBTaW11bGEgZGF0b3MgeSB2
 <hr>
 </section>
 <section id="sec-nonpar" class="level2" data-number="9.14">
-<h2 data-number="9.14" class="anchored" data-anchor-id="sec-nonpar"><span class="header-section-number">9.14</span> Pruebas no paramétricas equivalentes al ANOVA</h2>
+<h2 data-number="9.14" class="anchored" data-anchor-id="sec-nonpar"><span class="header-section-number">9.14</span> Pruebas no paramétricas para comparar tratamientos</h2>
 <p>Las pruebas por rangos son una opción cuando el orden de las observaciones responde a la pregunta. Kruskal–Wallis requiere grupos independientes y Friedman conserva el emparejamiento dentro de bloques completos. Un cambio de método también puede cambiar la hipótesis que se está evaluando.</p>
 <section id="cuándo-usar-pruebas-no-paramétricas" class="level3" data-number="9.14.1">
 <h3 data-number="9.14.1" class="anchored" data-anchor-id="cuándo-usar-pruebas-no-paramétricas"><span class="header-section-number">9.14.1</span> ¿Cuándo usar pruebas no paramétricas?</h3>
@@ -3465,18 +3465,12 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Se recomienda optar por pruebas no paramétricas cuando:</p>
-<ul>
-<li><span class="math inline">\(n\)</span> es pequeño (menos de 5-6 observaciones por grupo) y los datos presentan asimetría marcada.</li>
-<li>La prueba de Shapiro-Wilk rechaza la normalidad y la transformación de datos no resuelve el problema.</li>
-<li>Existen valores atípicos influyentes que no pueden eliminarse.</li>
-</ul>
-<p><strong>Importante</strong>: las pruebas no paramétricas son menos potentes que las paramétricas cuando los supuestos del ANOVA sí se cumplen.</p>
+<p>Considere una prueba por rangos si la respuesta es ordinal o si comparar el orden de los valores responde a la pregunta. Revise el diseño, el tamaño de muestra y los empates antes de elegir el método. Si el objetivo es comparar medias, elija un análisis que estime diferencias de medias y represente la estructura del ensayo.</p>
 </div>
 </div>
 </section>
 <section id="equivalencias-paramétricas-y-no-paramétricas" class="level3" data-number="9.14.2">
-<h3 data-number="9.14.2" class="anchored" data-anchor-id="equivalencias-paramétricas-y-no-paramétricas"><span class="header-section-number">9.14.2</span> Equivalencias paramétricas y no paramétricas</h3>
+<h3 data-number="9.14.2" class="anchored" data-anchor-id="equivalencias-paramétricas-y-no-paramétricas"><span class="header-section-number">9.14.2</span> Opciones de análisis según el diseño</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 11%">
@@ -3510,7 +3504,7 @@ Tip
 </section>
 <section id="prueba-de-kruskal-wallis" class="level3" data-number="9.14.3">
 <h3 data-number="9.14.3" class="anchored" data-anchor-id="prueba-de-kruskal-wallis"><span class="header-section-number">9.14.3</span> Prueba de Kruskal-Wallis</h3>
-<p>La prueba de Kruskal-Wallis es el equivalente no paramétrico del ANOVA de una vía. Se aplica cuando existen <span class="math inline">\(k\)</span> muestras independientes y el supuesto de normalidad no se cumple. La prueba se basa en la asignación de rangos a todos los datos conjuntamente y se calcula el estadístico <span class="citation" data-cites="kruskal1952ranks">(<a href="references.html#ref-kruskal1952ranks" role="doc-biblioref">Kruskal y Wallis, 1952</a>)</span>:</p>
+<p>La prueba de Kruskal-Wallis compara <span class="math inline">\(k\)</span> grupos independientes usando rangos. La hipótesis nula establece que las distribuciones de los grupos son iguales. Cuando tienen formas y dispersiones semejantes, una diferencia puede interpretarse como un desplazamiento en la localización. Para calcular <span class="math inline">\(H\)</span>, se ordenan conjuntamente las observaciones de todos los grupos y se suman sus rangos por grupo <span class="citation" data-cites="kruskal1952ranks">(<a href="references.html#ref-kruskal1952ranks" role="doc-biblioref">Kruskal y Wallis, 1952</a>)</span>:</p>
 <p><span id="eq-kw"><span class="math display">\[
 H = \frac{12}{n(n+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(n+1)
 \tag{9.10}\]</span></span></p>
@@ -3520,8 +3514,8 @@ H = \frac{12}{n(n+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(n+1)
 <li><span class="math inline">\(n = \sum n_i\)</span> es el total de observaciones,</li>
 <li><span class="math inline">\(R_i\)</span> es la suma de rangos del <span class="math inline">\(i\)</span>-ésimo tratamiento.</li>
 </ul>
-<p>Bajo <span class="math inline">\(H_0\)</span>, el estadístico <span class="math inline">\(H\)</span> sigue una distribución <span class="math inline">\(\chi^2_{k-1}\)</span>.</p>
-<p><strong>Corrección por empates:</strong> cuando existen muchos datos coincidentes (empates), se corrige <span class="math inline">\(H\)</span> dividiendo por:</p>
+<p>Bajo <span class="math inline">\(H_0\)</span>, <code>kruskal.test()</code> aproxima la distribución de <span class="math inline">\(H\)</span> por una <span class="math inline">\(\chi^2\)</span> con <span class="math inline">\(k-1\)</span> grados de libertad. Con grupos muy pequeños, interprete el valor <span class="math inline">\(p\)</span> con cautela y considere una prueba por permutaciones que respete el diseño <span class="citation" data-cites="kruskal1952ranks">(<a href="references.html#ref-kruskal1952ranks" role="doc-biblioref">Kruskal y Wallis, 1952</a>)</span>.</p>
+<p><strong>Corrección por empates.</strong> Cuando dos o más observaciones tienen el mismo valor, se les asigna el rango promedio. Se corrige <span class="math inline">\(H\)</span> dividiéndolo por:</p>
 <p><span class="math display">\[
 1 - \frac{\sum (T^3 - T)}{n^3 - n}
 \]</span></p>

@@ -706,7 +706,9 @@ El estadístico $F$ al final del resumen evalúa la significancia global del mod
 
 #### Diagnósticos del modelo
 
-Los supuestos del modelo de regresión lineal son: **linealidad, normalidad de los residuos, homocedasticidad** (varianza constante) e **independencia** de los errores. En R estos se evalúan visualmente con `plot(modelo)` [@james2021isl]:
+El modelo lineal supone una relación lineal para la media de la respuesta, errores independientes y varianza constante. La inferencia clásica también se apoya en la normalidad de los errores. Como los errores son desconocidos, `plot(modelo1)` usa los residuos para examinar la forma de la relación, la dispersión, la normalidad aproximada y la influencia de observaciones individuales [@james2021isl].
+
+Evalúe la independencia a partir de cómo se seleccionaron y midieron las unidades. Si los datos siguen un orden temporal o espacial, grafique los residuos en ese orden para buscar patrones. Cuando la misma parcela aporta varias mediciones, considere un modelo que represente esa dependencia, como los del @sec-medidas-repetidas.
 
 ```{r diagnosticos}
 #| label: fig-diagnosticos
@@ -726,7 +728,7 @@ Los cuatro gráficos de diagnóstico son:
 | **Residuals vs Fitted** | Linealidad y homocedasticidad | Puntos dispersos aleatoriamente alrededor de cero |
 | **Normal Q-Q** | Normalidad de residuos | Puntos sobre la línea diagonal |
 | **Scale-Location** | Homocedasticidad | Banda horizontal sin pendiente |
-| **Residuals vs Leverage** | Valores influyentes | Sin puntos fuera de la distancia de Cook |
+| **Residuals vs Leverage** | Observaciones potencialmente influyentes | Revise los puntos con gran apalancamiento y residuos grandes. Las curvas de distancia de Cook orientan esa revisión. |
 
 ```{webr}
 # Diagnósticos del modelo

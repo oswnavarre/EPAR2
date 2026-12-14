@@ -1074,10 +1074,10 @@ cat(
 4. Cree una matriz de 3 filas y 4 columnas usando `matrix()` y luego usando `dim(m) <- ...`.
 5. Cree una lista con elementos de diferentes clases y extraiga el primer elemento usando `[[ ]]`.
 6. Cree un *data frame* con dos columnas: nombre y rendimiento.
-7. Dado el vector `temp_c <- c(28.5, 30.1, 27.8, 32.0, 29.4)` que representa temperaturas en °C:
-   a. Convierta a Fahrenheit usando la fórmula \(F = C \times 1.8 + 32\) con operadores aritméticos.
-   b. Filtre solo las temperaturas mayores a 30°C.
-   c. Verifique si alguna temperatura supera 35°C con un operador lógico.
+7. En un vivero se registraron cinco temperaturas en grados Celsius. Use `temp_c <- c(28.5, 30.1, 27.8, 32.0, 29.4)`.
+   a. Convierta el vector a grados Fahrenheit con la fórmula $F = 1.8\,C + 32$. Guarde el resultado en `temp_f`.
+   b. Use una condición lógica con `>` para extraer de `temp_c` los valores que superan los 30 °C. Muestre también sus equivalentes en `temp_f`.
+   c. Use `any()` con `>` para comprobar si alguna temperatura supera los 35 °C. Interprete el resultado.
 8. Cree el vector `rend <- c(3200, NA, 2800, 3500, NA, 3100)`:
    a. Calcule la media ignorando los `NA`.
    b. Cuente cuántos `NA` hay.

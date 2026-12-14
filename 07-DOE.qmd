@@ -1932,23 +1932,17 @@ bartlett.test(Respuesta ~ Tratamiento, data = datos_ex)
 
 ---
 
-## Pruebas no paramétricas equivalentes al ANOVA {#sec-nonpar}
+## Pruebas no paramétricas para comparar tratamientos {#sec-nonpar}
 
 Las pruebas por rangos son una opción cuando el orden de las observaciones responde a la pregunta. Kruskal–Wallis requiere grupos independientes y Friedman conserva el emparejamiento dentro de bloques completos. Un cambio de método también puede cambiar la hipótesis que se está evaluando.
 
 ### ¿Cuándo usar pruebas no paramétricas?
 
 ::: {.callout-tip}
-Se recomienda optar por pruebas no paramétricas cuando:
-
-- $n$ es pequeño (menos de 5-6 observaciones por grupo) y los datos presentan asimetría marcada.
-- La prueba de Shapiro-Wilk rechaza la normalidad y la transformación de datos no resuelve el problema.
-- Existen valores atípicos influyentes que no pueden eliminarse.
-
-**Importante**: las pruebas no paramétricas son menos potentes que las paramétricas cuando los supuestos del ANOVA sí se cumplen.
+Considere una prueba por rangos si la respuesta es ordinal o si comparar el orden de los valores responde a la pregunta. Revise el diseño, el tamaño de muestra y los empates antes de elegir el método. Si el objetivo es comparar medias, elija un análisis que estime diferencias de medias y represente la estructura del ensayo.
 :::
 
-### Equivalencias paramétricas y no paramétricas
+### Opciones de análisis según el diseño {#equivalencias-paramétricas-y-no-paramétricas}
 
 | Diseño | Prueba paramétrica | Alternativa no paramétrica | Función en R |
 |--------|-------------------|---------------------------|-------------|
@@ -1957,7 +1951,7 @@ Se recomienda optar por pruebas no paramétricas cuando:
 
 ### Prueba de Kruskal-Wallis
 
-La prueba de Kruskal-Wallis es el equivalente no paramétrico del ANOVA de una vía. Se aplica cuando existen $k$ muestras independientes y el supuesto de normalidad no se cumple. La prueba se basa en la asignación de rangos a todos los datos conjuntamente y se calcula el estadístico [@kruskal1952ranks]:
+La prueba de Kruskal-Wallis compara $k$ grupos independientes usando rangos. La hipótesis nula establece que las distribuciones de los grupos son iguales. Cuando tienen formas y dispersiones semejantes, una diferencia puede interpretarse como un desplazamiento en la localización. Para calcular $H$, se ordenan conjuntamente las observaciones de todos los grupos y se suman sus rangos por grupo [@kruskal1952ranks]:
 
 $$
 H = \frac{12}{n(n+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(n+1)
@@ -1969,9 +1963,9 @@ donde:
 - $n = \sum n_i$ es el total de observaciones,
 - $R_i$ es la suma de rangos del $i$-ésimo tratamiento.
 
-Bajo $H_0$, el estadístico $H$ sigue una distribución $\chi^2_{k-1}$.
+Bajo $H_0$, `kruskal.test()` aproxima la distribución de $H$ por una $\chi^2$ con $k-1$ grados de libertad. Con grupos muy pequeños, interprete el valor $p$ con cautela y considere una prueba por permutaciones que respete el diseño [@kruskal1952ranks].
 
-**Corrección por empates:** cuando existen muchos datos coincidentes (empates), se corrige $H$ dividiendo por:
+**Corrección por empates.** Cuando dos o más observaciones tienen el mismo valor, se les asigna el rango promedio. Se corrige $H$ dividiéndolo por:
 
 $$
 1 - \frac{\sum (T^3 - T)}{n^3 - n}

@@ -1167,7 +1167,8 @@ Tip
 </section>
 <section id="diagnósticos-del-modelo" class="level4" data-number="8.5.1.8">
 <h4 data-number="8.5.1.8" class="anchored" data-anchor-id="diagnósticos-del-modelo"><span class="header-section-number">8.5.1.8</span> Diagnósticos del modelo</h4>
-<p>Los supuestos del modelo de regresión lineal son: <strong>linealidad, normalidad de los residuos, homocedasticidad</strong> (varianza constante) e <strong>independencia</strong> de los errores. En R estos se evalúan visualmente con <code>plot(modelo)</code> <span class="citation" data-cites="james2021isl">(<a href="references.html#ref-james2021isl" role="doc-biblioref">James et&nbsp;al., 2021</a>)</span>:</p>
+<p>El modelo lineal supone una relación lineal para la media de la respuesta, errores independientes y varianza constante. La inferencia clásica también se apoya en la normalidad de los errores. Como los errores son desconocidos, <code>plot(modelo1)</code> usa los residuos para examinar la forma de la relación, la dispersión, la normalidad aproximada y la influencia de observaciones individuales <span class="citation" data-cites="james2021isl">(<a href="references.html#ref-james2021isl" role="doc-biblioref">James et&nbsp;al., 2021</a>)</span>.</p>
+<p>Evalúe la independencia a partir de cómo se seleccionaron y midieron las unidades. Si los datos siguen un orden temporal o espacial, grafique los residuos en ese orden para buscar patrones. Cuando la misma parcela aporta varias mediciones, considere un modelo que represente esa dependencia, como los del <a href="08-medidas-repetidas.html" class="quarto-xref"><span>Capítulo 10</span></a>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo1)</span>
@@ -1217,8 +1218,8 @@ Figura&nbsp;8.5: Gráficos de diagnóstico del modelo de regresión lineal simpl
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Residuals vs Leverage</strong></td>
-<td style="text-align: left;">Valores influyentes</td>
-<td style="text-align: left;">Sin puntos fuera de la distancia de Cook</td>
+<td style="text-align: left;">Observaciones potencialmente influyentes</td>
+<td style="text-align: left;">Revise los puntos con gran apalancamiento y residuos grandes. Las curvas de distancia de Cook orientan esa revisión.</td>
 </tr>
 </tbody>
 </table>
