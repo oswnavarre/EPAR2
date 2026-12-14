@@ -39,7 +39,7 @@ Un **experimento** es un procedimiento o proceso cuyos resultados son conocidos 
 :::
 
 ::: {#def-espmue}
-El **espacio muestral** es el conjunto de todos los posibles resultados de un experimento. Se representa con la letra griega $\Omega$.
+El **espacio muestral** es el conjunto de todos los posibles resultados de un experimento. Se representa con la letra griega $\Omega$ [@illowsky2023statistics].
 :::
 
 ::: {#def-event}
@@ -175,7 +175,7 @@ viewof op_conj = Inputs.radio(
 ## Definición de probabilidad
 
 ::: {#def-prob}
-Si un experimento tiene $n(\Omega)$ resultados posibles y un evento $E$ tiene $n(E)$ resultados, la probabilidad de $E$, denotada $P(E)$, se define como:
+Si un experimento tiene $n(\Omega)$ resultados posibles igualmente probables y un evento $E$ tiene $n(E)$ resultados, la probabilidad de $E$, denotada $P(E)$, se define como [@illowsky2023statistics]:
 
 $$P(E) = \dfrac{n(E)}{n(\Omega)} = \dfrac{\text{número de resultados en } E}{\text{número de resultados en } \Omega}$$
 :::
@@ -217,7 +217,7 @@ prob_monilia
 ### Variable aleatoria
 
 ::: {#def-var-aleatoria}
-Una **variable aleatoria** es una función que asigna un número a cada resultado de un experimento.
+Una **variable aleatoria** es una función que asigna un número a cada resultado de un experimento [@illowsky2023statistics].
 :::
 
 Existen dos tipos:
@@ -252,7 +252,7 @@ barplot(prob, names.arg = x,
 
 ### Funciones de Densidad de Probabilidad
 
-Para variables continuas, la distribución de probabilidad se describe mediante una **función de densidad de probabilidad** $f(x)$. Las propiedades de estas funciones son:
+Para variables continuas, la distribución de probabilidad se describe mediante una **función de densidad de probabilidad** $f(x)$. Las propiedades de estas funciones son [@nist-distributions]:
 
 - El área bajo la curva es igual a $1$: $\int_{-\infty}^{\infty} f(x)\,dx = 1$
 - La probabilidad de que $X$ se encuentre en el intervalo $(a, b)$ es el área bajo la curva entre $a$ y $b$: $P(a < X < b) = \int_a^b f(x)\,dx$
@@ -330,7 +330,7 @@ viewof n_densidad = Inputs.range([30, 2000], {
 
 ## Distribución binomial {#sec-binomial}
 
-La binomial modela el **número de éxitos** en un número fijo de ensayos. Se necesita un resultado binario por ensayo, independencia entre ensayos y una probabilidad de éxito $p$ común. Si $X$ cuenta los éxitos en $n$ ensayos, escribimos $X\sim\operatorname{Binomial}(n,p)$.
+La binomial modela el **número de éxitos** en un número fijo de ensayos. Se necesita un resultado binario por ensayo, independencia entre ensayos y una probabilidad de éxito $p$ común. Si $X$ cuenta los éxitos en $n$ ensayos, escribimos $X\sim\operatorname{Binomial}(n,p)$ [@illowsky2023statistics].
 
 $$
 P(X=x)=\binom{n}{x}p^x(1-p)^{n-x}, \qquad x=0,1,\ldots,n.
@@ -358,7 +358,7 @@ Agrupar las semillas en bandejas con humedad compartida podría hacer que sus re
 
 ## Distribución Normal {#sec-normal}
 
-La distribución de probabilidad más usada para describir variables aleatorias continuas es la **distribución Normal**. Se encuentra en variables como altura de plantas, peso de frutos, rendimiento de cultivos, mediciones de laboratorio, entre otras.
+La distribución de probabilidad más usada para describir variables aleatorias continuas es la **distribución Normal**. Se encuentra en variables como altura de plantas, peso de frutos, rendimiento de cultivos, mediciones de laboratorio, entre otras [@nist-distributions].
 
 ### Función de densidad y parámetros
 
@@ -429,7 +429,7 @@ La curva gris punteada es la referencia $\mathcal{N}(0,1)$.
 
 ### Regla empírica (68-95-99.7)
 
-Una propiedad práctica muy importante de la distribución Normal es la **regla empírica**:
+Una propiedad práctica muy importante de la distribución Normal es la **regla empírica** [@illowsky2023statistics]:
 
 ::: {.callout-important title="Regla empírica"}
 - El **68.3%** de los valores se encuentra entre $\mu - \sigma$ y $\mu + \sigma$
@@ -597,7 +597,7 @@ pnorm(900, mean = mu, sd = sigma) - pnorm(700, mean = mu, sd = sigma)
 
 ## Distribución $t$ de Student {#sec-student}
 
-La distribución $t$ de Student fue obtenida por William S. Gosset en 1908, quien publicó sus hallazgos bajo el seudónimo *Student*. La distribución $t$ es fundamental en inferencia estadística, especialmente cuando la desviación de la población es desconocida y el tamaño muestral es pequeño.
+La distribución $t$ de Student fue obtenida por William S. Gosset en 1908, quien publicó sus hallazgos bajo el seudónimo *Student*. La distribución $t$ es fundamental en inferencia estadística, especialmente cuando la desviación de la población es desconocida y el tamaño muestral es pequeño [@student1908probable].
 
 ### Función de densidad y grados de libertad
 

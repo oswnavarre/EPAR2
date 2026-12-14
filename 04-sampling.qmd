@@ -83,11 +83,11 @@ tibble::tribble(
 
 ## Tipos de muestreo probabilístico {#sec-tipos}
 
-En el **muestreo probabilístico** cada unidad de la población tiene una probabilidad conocida y mayor que cero de ser seleccionada. Esto garantiza que la muestra sea representativa y permite cuantificar el error de muestreo.
+En el **muestreo probabilístico** cada unidad de la población tiene una probabilidad conocida y mayor que cero de ser seleccionada. El diseño permite cuantificar el error de muestreo. La cobertura del marco muestral y la respuesta de las unidades seleccionadas también influyen en la calidad de las estimaciones [@cochran1977sampling; @statcan-survey].
 
 ### Muestreo Aleatorio Simple (MAS) {#sec-mas}
 
-En el MAS todas las unidades de la población tienen la **misma probabilidad** de ser seleccionadas. Es el método más básico y es la base teórica de los demás tipos de muestreo.
+En el **muestreo aleatorio simple sin reemplazo**, todas las muestras posibles de un mismo tamaño tienen la misma probabilidad de ser seleccionadas. Por ello, todas las unidades tienen la misma probabilidad de inclusión [@cochran1977sampling].
 
 **En R** se implementa con la función `sample()`:
 
@@ -190,7 +190,7 @@ viewof semilla_mas = Inputs.button("🔀 Nueva muestra aleatoria")
 
 ### Muestreo Sistemático {#sec-sistematico}
 
-En el muestreo sistemático se selecciona una unidad de arranque al azar entre las primeras $k$ unidades, y luego se toma cada $k$-ésima unidad. El intervalo de muestreo es:
+En el muestreo sistemático se selecciona una unidad de arranque al azar entre las primeras $k$ unidades, y luego se toma cada $k$-ésima unidad. El intervalo de muestreo es [@statcan-survey]:
 
 $$k = \left\lfloor \dfrac{N}{n} \right\rfloor$$
 
@@ -278,7 +278,7 @@ viewof nueva_sist = Inputs.button("🔀 Nuevo arranque")
 
 ### Muestreo Estratificado {#sec-estratificado}
 
-La población se divide en **estratos** (grupos homogéneos entre sí pero heterogéneos entre grupos) y se extrae una muestra aleatoria de cada estrato. Garantiza representación de todos los grupos.
+La población se divide en **estratos** (grupos homogéneos entre sí pero heterogéneos entre grupos) y se extrae una muestra aleatoria de cada estrato. Garantiza representación de todos los grupos [@cochran1977sampling].
 
 **Ejemplo**: en una finca con parcelas en tres zonas de altitud (baja, media, alta), cada zona es un estrato.
 
@@ -328,7 +328,7 @@ muestra |>
 
 ### Muestreo por Conglomerados {#sec-conglomerados}
 
-La población se divide en **conglomerados** (grupos naturales como fincas, lotes, bloques) y se seleccionan aleatoriamente algunos conglomerados completos. Es útil cuando no existe un marco muestral individual pero sí una lista de grupos.
+La población se divide en **conglomerados** (grupos naturales como fincas, lotes, bloques) y se seleccionan aleatoriamente algunos conglomerados completos. Es útil cuando no existe un marco muestral individual pero sí una lista de grupos [@cochran1977sampling].
 
 ```{r echo=TRUE}
 set.seed(5)
@@ -355,7 +355,7 @@ cat("Total parcelas en muestra:", nrow(muestra_congl))
 
 ### Distribución muestral de $\bar{x}$
 
-Cuando se extrae una muestra de tamaño $n$ de una población y se calcula $\bar{x}$, ese valor cambia de muestra en muestra. Si repitiéramos el proceso de muestreo muchas veces, obtendríamos una distribución de todos los posibles valores de $\bar{x}$. A esta distribución se le llama **distribución muestral de $\bar{x}$**.
+Cuando se extrae una muestra de tamaño $n$ de una población y se calcula $\bar{x}$, ese valor cambia de muestra en muestra. Si repitiéramos el proceso de muestreo muchas veces, obtendríamos una distribución de todos los posibles valores de $\bar{x}$. A esta distribución se le llama **distribución muestral de $\bar{x}$** [@illowsky2023statistics].
 
 ::: {#def-dist-muestral}
 La **distribución muestral de $\bar{x}$** es la distribución de probabilidad del estadístico $\bar{x}$ obtenido de todas las posibles muestras de tamaño $n$ extraídas de una población.
@@ -371,7 +371,7 @@ Si el muestreo es sin reemplazo y se observa una fracción importante de la pobl
 ### Teorema Central del Límite (TCL)
 
 :::: {.callout-important title="Teorema Central del Límite"}
-Para observaciones independientes e idénticamente distribuidas con media $\mu$ y varianza finita $\sigma^2>0$, la distribución de la media muestral estandarizada se aproxima a la Normal estándar conforme aumenta $n$:
+Para observaciones independientes e idénticamente distribuidas con media $\mu$ y varianza finita $\sigma^2>0$, la distribución de la media muestral estandarizada se aproxima a la Normal estándar conforme aumenta $n$ [@illowsky2023statistics]:
 
 $$\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}\mathcal{N}(0,1).$$
 
@@ -760,7 +760,7 @@ tamanio_muestra(sigma = 150, E = 30, confianza = 0.95)
 
 ### Tamaño de muestra con población finita
 
-La fórmula anterior para el tamaño de muestra supone una población muy grande. Sin embargo, cuando la población total $N$ es conocida y la muestra representa una fracción importante de ella, conviene aplicar la **corrección por población finita**.
+La fórmula anterior para el tamaño de muestra supone una población muy grande. Sin embargo, cuando la población total $N$ es conocida y la muestra representa una fracción importante de ella, conviene aplicar la **corrección por población finita** [@cochran1977sampling].
 
 Si $n_0$ es el tamaño de muestra calculado sin corrección,
 
@@ -1003,3 +1003,40 @@ data.frame(
 )
 ```
 
+### ¿Qué cambia si seleccionamos las plantas por vigor? {#practica-mombasa-vigor .unnumbered}
+
+En el estudio de pasto Mombasa, el equipo usó el índice de vegetación NDVI para distinguir zonas de vigor bajo, medio y alto. Dentro de esas clases seleccionó sitios deliberadamente para abarcar condiciones contrastantes de vigor y evaluar métodos que estiman la concentración de nitrógeno [@amaral2026mombasa].
+
+Suponga que ahora interesa estimar la concentración media de nitrógeno en un lote. Para este ejercicio, el marco muestral **simulado** contiene 48 plantas identificadas. Hay 12 de vigor bajo, 24 de vigor medio y 12 de vigor alto.
+
+1. Determine cuántas plantas de cada estrato debería seleccionar en una muestra proporcional de 12 plantas.
+2. Haga la selección al azar, sin reemplazo, dentro de cada estrato. Compruebe el total de plantas seleccionadas y calcule la probabilidad de incluir una planta de cada estrato.
+3. Explique para cuál de las dos preguntas conviene cubrir deliberadamente condiciones de vigor contrastantes y para cuál conviene seleccionar al azar dentro de los estratos.
+
+::: {.callout-note collapse="true"}
+### Solución comentada
+
+```{r}
+#| label: sol-mombasa-vigor
+library(dplyr)
+
+marco_vigor <- tibble::tibble(
+  planta = sprintf("P%02d", 1:48),
+  vigor = rep(c("Bajo", "Medio", "Alto"), times = c(12, 24, 12))
+)
+
+set.seed(201)
+muestra_vigor <- marco_vigor |>
+  group_by(vigor) |>
+  slice_sample(prop = 1 / 4) |>
+  ungroup()
+
+muestra_vigor |>
+  count(vigor, name = "n_muestra") |>
+  left_join(count(marco_vigor, vigor, name = "N_estrato"), by = "vigor") |>
+  mutate(prob_inclusion = n_muestra / N_estrato)
+nrow(muestra_vigor)
+```
+
+La muestra incluye tres plantas de vigor bajo, seis de vigor medio y tres de vigor alto. Cada planta del marco tiene una probabilidad de inclusión de 0,25. La selección deliberada ayuda a evaluar los métodos en un rango amplio de condiciones. El sorteo dentro de cada estrato permite estimar la media del lote representado por el marco con probabilidades de inclusión conocidas.
+:::

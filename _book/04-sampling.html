@@ -322,7 +322,10 @@ window.Quarto = {
   <li><a href="#calculadora-interactiva-de-tamaño-de-muestra" id="toc-calculadora-interactiva-de-tamaño-de-muestra" class="nav-link" data-scroll-target="#calculadora-interactiva-de-tamaño-de-muestra"><span class="header-section-number">5.6.1</span> Calculadora interactiva de tamaño de muestra</a></li>
   <li><a href="#tamaño-de-muestra-con-población-finita" id="toc-tamaño-de-muestra-con-población-finita" class="nav-link" data-scroll-target="#tamaño-de-muestra-con-población-finita"><span class="header-section-number">5.6.2</span> Tamaño de muestra con población finita</a></li>
   </ul></li>
-  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a>
+  <ul>
+  <li><a href="#practica-mombasa-vigor" id="toc-practica-mombasa-vigor" class="nav-link" data-scroll-target="#practica-mombasa-vigor">¿Qué cambia si seleccionamos las plantas por vigor?</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -455,10 +458,10 @@ Tabla&nbsp;5.1: Conceptos de muestreo con ejemplos en agricultura
 </section>
 <section id="sec-tipos" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="sec-tipos"><span class="header-section-number">5.4</span> Tipos de muestreo probabilístico</h2>
-<p>En el <strong>muestreo probabilístico</strong> cada unidad de la población tiene una probabilidad conocida y mayor que cero de ser seleccionada. Esto garantiza que la muestra sea representativa y permite cuantificar el error de muestreo.</p>
+<p>En el <strong>muestreo probabilístico</strong> cada unidad de la población tiene una probabilidad conocida y mayor que cero de ser seleccionada. El diseño permite cuantificar el error de muestreo. La cobertura del marco muestral y la respuesta de las unidades seleccionadas también influyen en la calidad de las estimaciones <span class="citation" data-cites="cochran1977sampling statcan-survey">(<a href="references.html#ref-cochran1977sampling" role="doc-biblioref">Cochran, 1977</a>; <a href="references.html#ref-statcan-survey" role="doc-biblioref">Statistics Canada, 2010</a>)</span>.</p>
 <section id="sec-mas" class="level3" data-number="5.4.1">
 <h3 data-number="5.4.1" class="anchored" data-anchor-id="sec-mas"><span class="header-section-number">5.4.1</span> Muestreo Aleatorio Simple (MAS)</h3>
-<p>En el MAS todas las unidades de la población tienen la <strong>misma probabilidad</strong> de ser seleccionadas. Es el método más básico y es la base teórica de los demás tipos de muestreo.</p>
+<p>En el <strong>muestreo aleatorio simple sin reemplazo</strong>, todas las muestras posibles de un mismo tamaño tienen la misma probabilidad de ser seleccionadas. Por ello, todas las unidades tienen la misma probabilidad de inclusión <span class="citation" data-cites="cochran1977sampling">(<a href="references.html#ref-cochran1977sampling" role="doc-biblioref">Cochran, 1977</a>)</span>.</p>
 <p><strong>En R</strong> se implementa con la función <code>sample()</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
@@ -584,7 +587,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNb2RpZmlxdWUgTiB5IG4g
 </section>
 <section id="sec-sistematico" class="level3" data-number="5.4.2">
 <h3 data-number="5.4.2" class="anchored" data-anchor-id="sec-sistematico"><span class="header-section-number">5.4.2</span> Muestreo Sistemático</h3>
-<p>En el muestreo sistemático se selecciona una unidad de arranque al azar entre las primeras <span class="math inline">\(k\)</span> unidades, y luego se toma cada <span class="math inline">\(k\)</span>-ésima unidad. El intervalo de muestreo es:</p>
+<p>En el muestreo sistemático se selecciona una unidad de arranque al azar entre las primeras <span class="math inline">\(k\)</span> unidades, y luego se toma cada <span class="math inline">\(k\)</span>-ésima unidad. El intervalo de muestreo es <span class="citation" data-cites="statcan-survey">(<a href="references.html#ref-statcan-survey" role="doc-biblioref">Statistics Canada, 2010</a>)</span>:</p>
 <p><span class="math display">\[k = \left\lfloor \dfrac{N}{n} \right\rfloor\]</span></p>
 <p>Es especialmente útil en transectos de campo, revisión de plantas en hileras de cultivo o muestreo de suelos a lo largo de un perfil.</p>
 <div class="cell">
@@ -697,7 +700,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNdWVzdHJlbyBzaXN0ZW3D
 </section>
 <section id="sec-estratificado" class="level3" data-number="5.4.3">
 <h3 data-number="5.4.3" class="anchored" data-anchor-id="sec-estratificado"><span class="header-section-number">5.4.3</span> Muestreo Estratificado</h3>
-<p>La población se divide en <strong>estratos</strong> (grupos homogéneos entre sí pero heterogéneos entre grupos) y se extrae una muestra aleatoria de cada estrato. Garantiza representación de todos los grupos.</p>
+<p>La población se divide en <strong>estratos</strong> (grupos homogéneos entre sí pero heterogéneos entre grupos) y se extrae una muestra aleatoria de cada estrato. Garantiza representación de todos los grupos <span class="citation" data-cites="cochran1977sampling">(<a href="references.html#ref-cochran1977sampling" role="doc-biblioref">Cochran, 1977</a>)</span>.</p>
 <p><strong>Ejemplo</strong>: en una finca con parcelas en tres zonas de altitud (baja, media, alta), cada zona es un estrato.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -763,7 +766,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShkcGx5cilcbnNl
 </section>
 <section id="sec-conglomerados" class="level3" data-number="5.4.4">
 <h3 data-number="5.4.4" class="anchored" data-anchor-id="sec-conglomerados"><span class="header-section-number">5.4.4</span> Muestreo por Conglomerados</h3>
-<p>La población se divide en <strong>conglomerados</strong> (grupos naturales como fincas, lotes, bloques) y se seleccionan aleatoriamente algunos conglomerados completos. Es útil cuando no existe un marco muestral individual pero sí una lista de grupos.</p>
+<p>La población se divide en <strong>conglomerados</strong> (grupos naturales como fincas, lotes, bloques) y se seleccionan aleatoriamente algunos conglomerados completos. Es útil cuando no existe un marco muestral individual pero sí una lista de grupos <span class="citation" data-cites="cochran1977sampling">(<a href="references.html#ref-cochran1977sampling" role="doc-biblioref">Cochran, 1977</a>)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 20 fincas (conglomerados), cada una con ~15 parcelas</span></span>
@@ -795,7 +798,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShkcGx5cilcbnNl
 <h2 data-number="5.5" class="anchored" data-anchor-id="sec-tcl"><span class="header-section-number">5.5</span> Distribución muestral y Teorema Central del Límite</h2>
 <section id="distribución-muestral-de-barx" class="level3" data-number="5.5.1">
 <h3 data-number="5.5.1" class="anchored" data-anchor-id="distribución-muestral-de-barx"><span class="header-section-number">5.5.1</span> Distribución muestral de <span class="math inline">\(\bar{x}\)</span></h3>
-<p>Cuando se extrae una muestra de tamaño <span class="math inline">\(n\)</span> de una población y se calcula <span class="math inline">\(\bar{x}\)</span>, ese valor cambia de muestra en muestra. Si repitiéramos el proceso de muestreo muchas veces, obtendríamos una distribución de todos los posibles valores de <span class="math inline">\(\bar{x}\)</span>. A esta distribución se le llama <strong>distribución muestral de <span class="math inline">\(\bar{x}\)</span></strong>.</p>
+<p>Cuando se extrae una muestra de tamaño <span class="math inline">\(n\)</span> de una población y se calcula <span class="math inline">\(\bar{x}\)</span>, ese valor cambia de muestra en muestra. Si repitiéramos el proceso de muestreo muchas veces, obtendríamos una distribución de todos los posibles valores de <span class="math inline">\(\bar{x}\)</span>. A esta distribución se le llama <strong>distribución muestral de <span class="math inline">\(\bar{x}\)</span></strong> <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>.</p>
 <div id="def-dist-muestral" class="theorem definition">
 <p><span class="theorem-title"><strong>Definición 5.7</strong></span> La <strong>distribución muestral de <span class="math inline">\(\bar{x}\)</span></strong> es la distribución de probabilidad del estadístico <span class="math inline">\(\bar{x}\)</span> obtenido de todas las posibles muestras de tamaño <span class="math inline">\(n\)</span> extraídas de una población.</p>
 </div>
@@ -818,7 +821,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShkcGx5cilcbnNl
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Para observaciones independientes e idénticamente distribuidas con media <span class="math inline">\(\mu\)</span> y varianza finita <span class="math inline">\(\sigma^2&gt;0\)</span>, la distribución de la media muestral estandarizada se aproxima a la Normal estándar conforme aumenta <span class="math inline">\(n\)</span>:</p>
+<p>Para observaciones independientes e idénticamente distribuidas con media <span class="math inline">\(\mu\)</span> y varianza finita <span class="math inline">\(\sigma^2&gt;0\)</span>, la distribución de la media muestral estandarizada se aproxima a la Normal estándar conforme aumenta <span class="math inline">\(n\)</span> <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>:</p>
 <p><span class="math display">\[\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}\mathcal{N}(0,1).\]</span></p>
 <p>Por ello, para un tamaño de muestra adecuado, <span class="math inline">\(\bar X\)</span> tiene una distribución aproximadamente normal con media <span class="math inline">\(\mu\)</span> y desviación estándar <span class="math inline">\(\sigma/\sqrt{n}\)</span>.</p>
 </div>
@@ -1293,7 +1296,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBGdW5jacOzbiBwYXJhIGNh
 </section>
 <section id="tamaño-de-muestra-con-población-finita" class="level3" data-number="5.6.2">
 <h3 data-number="5.6.2" class="anchored" data-anchor-id="tamaño-de-muestra-con-población-finita"><span class="header-section-number">5.6.2</span> Tamaño de muestra con población finita</h3>
-<p>La fórmula anterior para el tamaño de muestra supone una población muy grande. Sin embargo, cuando la población total <span class="math inline">\(N\)</span> es conocida y la muestra representa una fracción importante de ella, conviene aplicar la <strong>corrección por población finita</strong>.</p>
+<p>La fórmula anterior para el tamaño de muestra supone una población muy grande. Sin embargo, cuando la población total <span class="math inline">\(N\)</span> es conocida y la muestra representa una fracción importante de ella, conviene aplicar la <strong>corrección por población finita</strong> <span class="citation" data-cites="cochran1977sampling">(<a href="references.html#ref-cochran1977sampling" role="doc-biblioref">Cochran, 1977</a>)</span>.</p>
 <p>Si <span class="math inline">\(n_0\)</span> es el tamaño de muestra calculado sin corrección,</p>
 <p>[ n_0 = ()^2 ]</p>
 <p>entonces el tamaño ajustado para una población finita de tamaño <span class="math inline">\(N\)</span> es:</p>
@@ -1559,6 +1562,62 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFamVyY2ljaW8gNTogY2Fs
 </script>
 </div>
 </div>
+<section id="practica-mombasa-vigor" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practica-mombasa-vigor">¿Qué cambia si seleccionamos las plantas por vigor?</h3>
+<p>En el estudio de pasto Mombasa, el equipo usó el índice de vegetación NDVI para distinguir zonas de vigor bajo, medio y alto. Dentro de esas clases seleccionó sitios deliberadamente para abarcar condiciones contrastantes de vigor y evaluar métodos que estiman la concentración de nitrógeno <span class="citation" data-cites="amaral2026mombasa">(<a href="references.html#ref-amaral2026mombasa" role="doc-biblioref">Amaral et&nbsp;al., 2026</a>)</span>.</p>
+<p>Suponga que ahora interesa estimar la concentración media de nitrógeno en un lote. Para este ejercicio, el marco muestral <strong>simulado</strong> contiene 48 plantas identificadas. Hay 12 de vigor bajo, 24 de vigor medio y 12 de vigor alto.</p>
+<ol type="1">
+<li>Determine cuántas plantas de cada estrato debería seleccionar en una muestra proporcional de 12 plantas.</li>
+<li>Haga la selección al azar, sin reemplazo, dentro de cada estrato. Compruebe el total de plantas seleccionadas y calcule la probabilidad de incluir una planta de cada estrato.</li>
+<li>Explique para cuál de las dos preguntas conviene cubrir deliberadamente condiciones de vigor contrastantes y para cuál conviene seleccionar al azar dentro de los estratos.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución comentada
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>marco_vigor <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">planta =</span> <span class="fu">sprintf</span>(<span class="st">"P%02d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">48</span>),</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">vigor =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Bajo"</span>, <span class="st">"Medio"</span>, <span class="st">"Alto"</span>), <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">24</span>, <span class="dv">12</span>))</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">201</span>)</span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>muestra_vigor <span class="ot">&lt;-</span> marco_vigor <span class="sc">|&gt;</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(vigor) <span class="sc">|&gt;</span></span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">prop =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>muestra_vigor <span class="sc">|&gt;</span></span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(vigor, <span class="at">name =</span> <span class="st">"n_muestra"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">count</span>(marco_vigor, vigor, <span class="at">name =</span> <span class="st">"N_estrato"</span>), <span class="at">by =</span> <span class="st">"vigor"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prob_inclusion =</span> n_muestra <span class="sc">/</span> N_estrato)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  vigor n_muestra N_estrato prob_inclusion
+  &lt;chr&gt;     &lt;int&gt;     &lt;int&gt;          &lt;dbl&gt;
+1 Alto          3        12           0.25
+2 Bajo          3        12           0.25
+3 Medio         6        24           0.25</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(muestra_vigor)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 12</code></pre>
+</div>
+</div>
+<p>La muestra incluye tres plantas de vigor bajo, seis de vigor medio y tres de vigor alto. Cada planta del marco tiene una probabilidad de inclusión de 0,25. La selección deliberada ayuda a evaluar los métodos en un rango amplio de condiciones. El sorteo dentro de cada estrato permite estimar la media del lote representado por el marco con probabilidades de inclusión conocidas.</p>
+</div>
+</div>
+</div>
 
 
 
@@ -1583,7 +1642,20 @@ W10=
 <div id="ref-agresti2023" class="csl-entry" role="listitem">
 Agresti, A., Franklin, C., y Klingenberg, B. (2023). <em>Statistics. The Art and Science of Learning from Data</em> (5a.). Pearson.
 </div>
+<div id="ref-amaral2026mombasa" class="csl-entry" role="listitem">
+Amaral, R. M., Espino, B. E., Francisco, F. E. M., Navarrete, O., y Castro, C. S. (2026). Non-Destructive Estimation of Nitrogen and Crude Protein in <span>Mombasa</span> Grass Using Morphometry, Colorimetry, and Spectrophotometry. <em>Nitrogen</em>, <em>7</em>(1), 15. <a href="https://doi.org/10.3390/nitrogen7010015">https://doi.org/10.3390/nitrogen7010015</a>
 </div>
+<div id="ref-cochran1977sampling" class="csl-entry" role="listitem">
+Cochran, W. G. (1977). <em>Sampling techniques</em> (3.ª ed.). John Wiley &amp; Sons. <a href="https://www.wiley.com/en-gb/shop/general-introductory-statistics/sampling-techniques-3rd-edition-p-9780471162407">https://www.wiley.com/en-gb/shop/general-introductory-statistics/sampling-techniques-3rd-edition-p-9780471162407</a>
+</div>
+<div id="ref-illowsky2023statistics" class="csl-entry" role="listitem">
+Illowsky, B., y Dean, S. (2023). <em>Introductory statistics 2e</em>. OpenStax. <a href="https://openstax.org/details/books/introductory-statistics-2e">https://openstax.org/details/books/introductory-statistics-2e</a>
+</div>
+<div id="ref-statcan-survey" class="csl-entry" role="listitem">
+Statistics Canada. (2010). <em>Survey methods and practices</em>. <a href="https://www150.statcan.gc.ca/n1/en/catalogue/12-587-X">https://www150.statcan.gc.ca/n1/en/catalogue/12-587-X</a>
+</div>
+</div>
+</section>
 </section>
 
 </main> <!-- /main -->

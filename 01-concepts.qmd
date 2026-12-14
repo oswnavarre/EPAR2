@@ -47,7 +47,7 @@ Una definición clásica de estadística es **ciencia que se encarga de la recol
 
 ## Etapas del proceso estadístico
 
-El proceso estadístico tiene como entrada principal a los datos. Sin embargo, **no empieza en los datos**: comienza en una pregunta (problema) y termina en una decisión o comunicación útil.
+El proceso estadístico tiene como entrada principal a los datos. Sin embargo, **no empieza en los datos**: comienza en una pregunta (problema) y termina en una decisión o comunicación útil [@illowsky2023statistics].
 
 De manera general, las etapas del proceso estadístico son:
 
@@ -89,7 +89,7 @@ Un buen análisis no se mide solo por "cuántos métodos" se aplican, sino por *
 
 ### Unidad experimental y unidad de observación {#sec-unidades}
 
-En estudios agronómicos es fundamental distinguir entre dos conceptos que frecuentemente se confunden:
+En estudios agronómicos es fundamental distinguir entre dos conceptos que frecuentemente se confunden [@gomez1984agricultural; @hurlbert1984pseudo]:
 
 - **Unidad experimental (UE)**: es la unidad mínima a la que se asigna un tratamiento de forma independiente. Puede ser una parcela, una maceta, un animal, un microsilo, etc.
 
@@ -108,7 +108,7 @@ La distinción entre UE y UO es crítica para el análisis estadístico. Cuando 
 
 ## Clasificación de la estadística {#sec-estypes}
 
-De manera general, la estadística se clasifica en dos grandes ramas: **estadística descriptiva** y **estadística inferencial**.
+De manera general, la estadística se clasifica en dos grandes ramas: **estadística descriptiva** y **estadística inferencial** [@illowsky2023statistics].
 
 ::: callout-important
 **Estadística descriptiva**: métodos para resumir datos (de una muestra o población) mediante tablas, gráficos y números como promedios o porcentajes.
@@ -150,7 +150,7 @@ En términos prácticos: en un **observacional** "miramos lo que pasa"; en un **
 
 ### Estudios observacionales: descriptivo vs analítico {#sec-obs}
 
-Los estudios observacionales se subdividen según su objetivo:
+Los estudios observacionales pueden ser descriptivos o analíticos según su objetivo. Los estudios de cohorte y de caso-control son dos diseños que suelen usarse para estudiar asociaciones [@cdc-analytic-epidemiology].
 
 | Tipo                    | Objetivo principal                                       | Ejemplo agrícola                                           |
 |-------------------------|----------------------------------------------------------|------------------------------------------------------------|
@@ -182,7 +182,7 @@ En la @fig-clasvars se resume esta clasificación.
 
 ### Niveles de medición
 
-Las variables además presentan **niveles de medición**. Los cuatro niveles clásicos son:
+Las variables además presentan **niveles de medición**. Los cuatro niveles clásicos son [@stevens1946scales]:
 
 1. **Nominal**: categorías sin orden lógico (por ejemplo, variedad de semilla, raza de ganado).
 

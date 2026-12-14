@@ -61,7 +61,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -317,7 +337,10 @@ window.Quarto = {
   <li><a href="#sec-t-pareada" id="toc-sec-t-pareada" class="nav-link" data-scroll-target="#sec-t-pareada"><span class="header-section-number">7.3.8</span> Comparación pareada de dos medias</a></li>
   <li><a href="#sec-pruebas-prop" id="toc-sec-pruebas-prop" class="nav-link" data-scroll-target="#sec-pruebas-prop"><span class="header-section-number">7.3.9</span> Pruebas para proporciones en R</a></li>
   </ul></li>
-  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a>
+  <ul>
+  <li><a href="#practica-tomate-pareado" id="toc-practica-tomate-pareado" class="nav-link" data-scroll-target="#practica-tomate-pareado">¿Las mismas personas valoran igual el mercado municipal y el supermercado?</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -374,7 +397,7 @@ Figura&nbsp;7.1: Relación entre algunos conceptos estadísticos
 </section>
 <section id="sec-ic" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="sec-ic"><span class="header-section-number">7.2</span> Intervalos de Confianza</h2>
-<p>Un <em>estimador puntual</em> de un parámetro <span class="math inline">\(\theta\)</span> es un número <span class="math inline">\(\hat{\theta}\)</span> de un estadístico <span class="math inline">\(\hat{\Theta}\)</span> que puede ser considerado un valor que se aproxima a <span class="math inline">\(\theta\)</span>. Por ejemplo, <span class="math inline">\(\bar{x}\)</span> calculado de una muestra de tamaño <span class="math inline">\(n\)</span> es un estimador puntual del parámetro poblacional <span class="math inline">\(\mu\)</span>. Debido a que un estimador puntual es un simple número, no da información por sí solo sobre la precisión y la confiabilidad de la estimación.</p>
+<p>Un <em>estimador puntual</em> de un parámetro <span class="math inline">\(\theta\)</span> es un número <span class="math inline">\(\hat{\theta}\)</span> de un estadístico <span class="math inline">\(\hat{\Theta}\)</span> que puede ser considerado un valor que se aproxima a <span class="math inline">\(\theta\)</span>. Por ejemplo, <span class="math inline">\(\bar{x}\)</span> calculado de una muestra de tamaño <span class="math inline">\(n\)</span> es un estimador puntual del parámetro poblacional <span class="math inline">\(\mu\)</span>. Debido a que un estimador puntual es un simple número, no da información por sí solo sobre la precisión y la confiabilidad de la estimación <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>.</p>
 <p>En cualquier estimación de un parámetro habrá un error asociado. Lo que se espera de un estimador es que sea <strong>insesgado</strong> (que en promedio no se aleje del parámetro) y <strong>eficiente</strong> (que tenga poca variabilidad entre muestras).</p>
 <p>La forma general de un intervalo de confianza es:</p>
 <p><span id="eq-ic"><span class="math display">\[
@@ -393,7 +416,7 @@ Figura&nbsp;7.1: Relación entre algunos conceptos estadísticos
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Un intervalo de confianza del <span class="math inline">\(C\%\)</span> <strong>no</strong> significa que existe un <span class="math inline">\(C\%\)</span> de probabilidad de que <span class="math inline">\(\mu\)</span> esté en ese intervalo (el parámetro es fijo, no aleatorio). La interpretación correcta es: <strong>si construimos muchos intervalos con este procedimiento, el <span class="math inline">\(C\%\)</span> de ellos contendrá el valor real del parámetro</strong>.</p>
+<p>Un intervalo de confianza del <span class="math inline">\(C\%\)</span> <strong>no</strong> significa que existe un <span class="math inline">\(C\%\)</span> de probabilidad de que <span class="math inline">\(\mu\)</span> esté en ese intervalo (el parámetro es fijo, no aleatorio). La interpretación correcta es: <strong>si construimos muchos intervalos con este procedimiento, el <span class="math inline">\(C\%\)</span> de ellos contendrá el valor real del parámetro</strong> <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>.</p>
 </div>
 </div>
 <p>Por ejemplo, en la <a href="#fig-ic" class="quarto-xref">Figura&nbsp;<span>7.2</span></a> se muestran 100 intervalos construidos con el <span class="math inline">\(95\%\)</span> de confianza para el promedio poblacional. Los intervalos en celeste contienen el valor real del parámetro; los intervalos en rojo no lo contienen. Se puede verificar que exactamente 5 intervalos (el 5%) no contienen el valor real, lo que implica que el 95% sí lo contiene.</p>
@@ -1604,7 +1627,7 @@ Figura&nbsp;7.6: <span class="math inline">\(H_1:\neq\)</span>
 </section>
 <section id="significancia-tamaño-del-efecto-y-potencia-de-la-prueba" class="level3" data-number="7.3.4">
 <h3 data-number="7.3.4" class="anchored" data-anchor-id="significancia-tamaño-del-efecto-y-potencia-de-la-prueba"><span class="header-section-number">7.3.4</span> Significancia, tamaño del efecto y potencia de la prueba</h3>
-<p>Los investigadores generalmente buscan resultados “significativos”. Es importante entender que en estadística, <strong>significativo</strong> no equivale a <em>importante</em> o <em>relevante</em>. Algo puede ser estadísticamente significativo pero carecer de relevancia práctica.</p>
+<p>Los investigadores generalmente buscan resultados “significativos”. Es importante entender que en estadística, <strong>significativo</strong> no equivale a <em>importante</em> o <em>relevante</em>. Algo puede ser estadísticamente significativo pero carecer de relevancia práctica <span class="citation" data-cites="wasserstein2016p">(<a href="references.html#ref-wasserstein2016p" role="doc-biblioref">Wasserstein y Lazar, 2016</a>)</span>.</p>
 <section id="tamaño-del-efecto" class="level4" data-number="7.3.4.1">
 <h4 data-number="7.3.4.1" class="anchored" data-anchor-id="tamaño-del-efecto"><span class="header-section-number">7.3.4.1</span> Tamaño del efecto</h4>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -1746,7 +1769,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyDCv0N1w6FudGFzIHJlcGV0
 </section>
 <section id="sec-pvalor" class="level3" data-number="7.3.5">
 <h3 data-number="7.3.5" class="anchored" data-anchor-id="sec-pvalor"><span class="header-section-number">7.3.5</span> El valor <span class="math inline">\(p\)</span></h3>
-<p>El <strong>valor <span class="math inline">\(p\)</span></strong> es la probabilidad, calculada suponiendo que <span class="math inline">\(H_0\)</span> es cierta, de obtener un valor del estadístico de prueba tan o más extremo que el observado en la muestra.</p>
+<p>El <strong>valor <span class="math inline">\(p\)</span></strong> es la probabilidad, calculada suponiendo que <span class="math inline">\(H_0\)</span> es cierta, de obtener un valor del estadístico de prueba tan o más extremo que el observado en la muestra <span class="citation" data-cites="wasserstein2016p">(<a href="references.html#ref-wasserstein2016p" role="doc-biblioref">Wasserstein y Lazar, 2016</a>)</span>.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1979,6 +2002,7 @@ odds ratio
 </div>
 </div>
 <p>Reporte la proporción estimada en cada grupo y la diferencia en puntos porcentuales junto con el valor <span class="math inline">\(p\)</span>. La misma lógica se aplica al <a href="#exr-inf4" class="quarto-xref">Ejercicio&nbsp;<span>7.4</span></a>.</p>
+<p>Si las dos respuestas provienen de la misma persona o unidad, deben mantenerse emparejadas. La <a href="#practica-tomate-pareado">práctica sobre canales de compra</a> muestra cómo comparar dos proporciones en ese caso.</p>
 </section>
 </section>
 <section id="ejercicios" class="level2 unnumbered">
@@ -2115,6 +2139,59 @@ Tabla&nbsp;7.3: Variables archivo PGESMCOSECHA.xlsx
 <li>Repita la comparación bilateral tomando la ausencia de preñez como evento. ¿Qué cambia en las proporciones y en su diferencia? ¿Qué ocurre con el valor <em>p</em> y por qué?</li>
 <li>Entregue la tabla, un gráfico de proporciones por tratamiento y una conclusión que responda las preguntas a un nivel de significancia del 5 %.</li>
 </ol>
+<section id="practica-tomate-pareado" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practica-tomate-pareado">¿Las mismas personas valoran igual el mercado municipal y el supermercado?</h3>
+<p>En la encuesta de consumo de tomate en Honduras, cada persona valoró ambos canales de compra <span class="citation" data-cites="inestroza2026tomate">Inestroza-Lizardo et&nbsp;al. (<a href="references.html#ref-inestroza2026tomate" role="doc-biblioref">2026</a>)</span>. El archivo <a href="datos/tomate_valoracion_pareada.csv" download="tomate_valoracion_pareada.csv">tomate_valoracion_pareada.csv</a> conserva un par de respuestas por persona. Clasifique como positiva una respuesta «Aceptable» o «Muy aceptable». La pregunta es si las dos proporciones marginales de valoraciones positivas son iguales.</p>
+<ol type="1">
+<li>Construya una tabla de 2 × 2 con la valoración positiva o no positiva de cada canal. Identifique los pares discordantes, es decir, las personas que dieron una valoración positiva a un solo canal.</li>
+<li>Calcule el porcentaje de valoraciones positivas para cada canal y la diferencia en puntos porcentuales, mercado municipal menos supermercado.</li>
+<li>Aplique la prueba exacta de McNemar <span class="citation" data-cites="mcnemar1947paired fagerland2013paired">(<a href="references.html#ref-fagerland2013paired" role="doc-biblioref">Fagerland et&nbsp;al., 2013</a>; <a href="references.html#ref-mcnemar1947paired" role="doc-biblioref">McNemar, 1947</a>)</span>. Bajo la hipótesis de igualdad de proporciones, las dos clases de pares discordantes son igualmente probables. Use <code>binom.test()</code> para contrastar si, entre esos pares, la proporción que valoró positivamente solo el mercado municipal es 0,5. Explique qué aporta conservar el par de respuestas de cada persona.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución comentada
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>valoracion_tomate <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"datos/tomate_valoracion_pareada.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>positivas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Aceptable"</span>, <span class="st">"Muy aceptable"</span>)</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>mercado <span class="ot">&lt;-</span> valoracion_tomate<span class="sc">$</span>Mercadolocal <span class="sc">%in%</span> positivas</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>supermercado <span class="ot">&lt;-</span> valoracion_tomate<span class="sc">$</span>Supermercado <span class="sc">%in%</span> positivas</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">Mercado =</span> mercado, <span class="at">Supermercado =</span> supermercado)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       Supermercado
+Mercado FALSE TRUE
+  FALSE    58  704
+  TRUE   1657  192</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="at">mercado =</span> <span class="fu">mean</span>(mercado), <span class="at">supermercado =</span> <span class="fu">mean</span>(supermercado),</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">diferencia_pp =</span> <span class="fu">mean</span>(mercado) <span class="sc">-</span> <span class="fu">mean</span>(supermercado)), <span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      mercado  supermercado diferencia_pp 
+         70.8          34.3          36.5 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>solo_mercado <span class="ot">&lt;-</span> <span class="fu">sum</span>(mercado <span class="sc">&amp;</span> <span class="sc">!</span>supermercado)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>solo_super <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="sc">!</span>mercado <span class="sc">&amp;</span> supermercado)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>prueba_canales <span class="ot">&lt;-</span> <span class="fu">binom.test</span>(solo_mercado, solo_mercado <span class="sc">+</span> solo_super, <span class="at">p =</span> <span class="fl">0.5</span>)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="fu">format.pval</span>(prueba_canales<span class="sc">$</span>p.value, <span class="at">eps =</span> <span class="fl">0.001</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "&lt; 0.001"</code></pre>
+</div>
+</div>
+<p>El 70,8 % valoró positivamente el mercado municipal y el 34,3 %, el supermercado. La diferencia observada fue de 36,5 puntos porcentuales. Hubo 1 657 valoraciones positivas solo para el mercado municipal y 704 solo para el supermercado. Los pares concordantes contribuyen por igual a ambos porcentajes, por lo que la prueba se concentra en los discordantes. Bajo el supuesto de independencia entre personas, el contraste da <code>p &lt; 0,001</code>. Los porcentajes describen a las personas encuestadas. Generalizar a otros consumidores requeriría justificar cómo se seleccionó la muestra.</p>
+</div>
+</div>
+</div>
 
 
 
@@ -2135,6 +2212,24 @@ eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC01IiwiaW5saW5lIjpmYWxzZSwibWV0
 <script type="vfs-file">
 W10=
 </script>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-fagerland2013paired" class="csl-entry" role="listitem">
+Fagerland, M. W., Lydersen, S., y Laake, P. (2013). The <span>McNemar</span> test for binary matched-pairs data: Mid-p and asymptotic are better than exact conditional. <em>BMC Medical Research Methodology</em>, <em>13</em>, 91. <a href="https://doi.org/10.1186/1471-2288-13-91">https://doi.org/10.1186/1471-2288-13-91</a>
+</div>
+<div id="ref-illowsky2023statistics" class="csl-entry" role="listitem">
+Illowsky, B., y Dean, S. (2023). <em>Introductory statistics 2e</em>. OpenStax. <a href="https://openstax.org/details/books/introductory-statistics-2e">https://openstax.org/details/books/introductory-statistics-2e</a>
+</div>
+<div id="ref-inestroza2026tomate" class="csl-entry" role="listitem">
+Inestroza-Lizardo, C., Torres Zavala, A. Y., Castellanos Reyes, K. M., Sánchez-Rosales, F. E., Navarrete, O., Velásquez Meza, E. A., y Gómez Gómez, H. (2026). Preferences and purchasing behaviors of <span>Honduran</span> consumers toward fresh market tomatoes. <em>Food and Humanity</em>, <em>6</em>, 101184. <a href="https://doi.org/10.1016/j.foohum.2026.101184">https://doi.org/10.1016/j.foohum.2026.101184</a>
+</div>
+<div id="ref-mcnemar1947paired" class="csl-entry" role="listitem">
+McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. <em>Psychometrika</em>, <em>12</em>(2), 153-157. <a href="https://doi.org/10.1007/BF02295996">https://doi.org/10.1007/BF02295996</a>
+</div>
+<div id="ref-wasserstein2016p" class="csl-entry" role="listitem">
+Wasserstein, R. L., y Lazar, N. A. (2016). The <span>ASA’s</span> statement on <span class="math inline">\(p\)</span>-values: Context, process, and purpose. <em>The American Statistician</em>, <em>70</em>(2), 129-133. <a href="https://doi.org/10.1080/00031305.2016.1154108">https://doi.org/10.1080/00031305.2016.1154108</a>
+</div>
+</div>
+</section>
 </section>
 
 </main> <!-- /main -->

@@ -36,7 +36,7 @@ Al finalizar este capítulo, el estudiante será capaz de:
 
 ## Introducción
 
-En investigación agrícola, las diferencias observadas entre tratamientos no siempre se deben exclusivamente al tratamiento que se desea evaluar. En un experimento de campo, variables como la fertilidad del suelo, la humedad, la sombra, la presencia de malezas, la presión de plagas o pequeñas variaciones en el manejo agronómico pueden influir sobre la respuesta observada. Por esta razón, para obtener conclusiones válidas no basta con aplicar tratamientos y comparar resultados: es necesario planificar cuidadosamente cómo se asignarán los tratamientos a las unidades experimentales y cómo se controlará la variabilidad natural del ambiente.
+En investigación agrícola, las diferencias observadas entre tratamientos no siempre se deben exclusivamente al tratamiento que se desea evaluar. En un experimento de campo, variables como la fertilidad del suelo, la humedad, la sombra, la presencia de malezas, la presión de plagas o pequeñas variaciones en el manejo agronómico pueden influir sobre la respuesta observada. Por esta razón, para obtener conclusiones válidas no basta con aplicar tratamientos y comparar resultados: es necesario planificar cuidadosamente cómo se asignarán los tratamientos a las unidades experimentales y cómo se controlará la variabilidad natural del ambiente [@gomez1984agricultural].
 
 Supongamos que se desea comparar dos variedades de maíz: una variedad estándar ya conocida, a la que llamaremos V1, y una variedad nueva, a la que llamaremos V2. Una posibilidad aparentemente sencilla sería sembrar la mitad de un campo con V1 y la otra mitad con V2, manejar ambas zonas de la misma manera durante todo el ciclo y, al final, comparar el rendimiento obtenido. Si la variedad nueva produce un 20 % más que la variedad estándar, podría pensarse que V2 es superior. Sin embargo, esta conclusión no sería necesariamente correcta. La diferencia observada podría deberse, total o parcialmente, a otras causas:
 
@@ -97,7 +97,7 @@ Por ejemplo: si el tratamiento se aplica a una parcela, pero la medición se rea
 ::: {.callout-warning}
 ### Pseudorreplicación
 
-La pseudorreplicación ocurre cuando varias mediciones tomadas dentro de una misma unidad experimental se analizan como si fueran repeticiones independientes del tratamiento. Esto puede inflar artificialmente el tamaño de muestra y conducir a conclusiones incorrectas.
+La pseudorreplicación ocurre cuando varias mediciones tomadas dentro de una misma unidad experimental se analizan como si fueran repeticiones independientes del tratamiento. Esto puede inflar artificialmente el tamaño de muestra y conducir a conclusiones incorrectas [@hurlbert1984pseudo].
 :::
 
 **5. Variable respuesta**
@@ -133,7 +133,7 @@ En muchos experimentos agrícolas se utilizan al menos tres o cuatro repeticione
 
 ## Principios básicos del diseño experimental {#sec-principios}
 
-En el diseño de experimentos, el **control del error experimental** consiste en reducir, en la mayor medida posible, la variabilidad de la respuesta que no se debe a los tratamientos estudiados. Para lograrlo, el diseño experimental se apoya en tres principios fundamentales: **aleatorización, repetición y bloqueo**.
+En el diseño de experimentos, el **control del error experimental** consiste en reducir, en la mayor medida posible, la variabilidad de la respuesta que no se debe a los tratamientos estudiados. Para lograrlo, el diseño experimental se apoya en tres principios fundamentales: **aleatorización, repetición y bloqueo** [@montgomery2019design].
 
 ### Aleatorización
 
@@ -342,7 +342,7 @@ La tabla generada muestra la distribución aleatoria de los tratamientos en las 
 
 ## Análisis de Varianza (ANOVA, ANDEVA) {#sec-anova}
 
-El **An**álisis **De** **Va**rianza o prueba ANOVA es una técnica utilizada para comparar las medias de más de dos grupos o tratamientos. Su lógica consiste en descomponer la variabilidad total observada en los datos en componentes atribuibles a distintas fuentes:
+El **An**álisis **De** **Va**rianza o prueba ANOVA es una técnica utilizada para comparar las medias de más de dos grupos o tratamientos. Su lógica consiste en descomponer la variabilidad total observada en los datos en componentes atribuibles a distintas fuentes [@montgomery2019design]:
 
 - la variabilidad **entre tratamientos**, y
 - la variabilidad **dentro de tratamientos** o **error experimental**.
@@ -512,7 +512,7 @@ viewof nr = Inputs.range([3, 10], {step: 1, value: 4, label: "Repeticiones por t
 
 ### Supuestos del ANOVA {#sec-supuestos-anova}
 
-Para que las conclusiones del ANOVA sean válidas, deben cumplirse los siguientes supuestos sobre los errores $\epsilon_{ij}$:
+Para que las conclusiones del ANOVA sean válidas, deben cumplirse los siguientes supuestos sobre los errores $\epsilon_{ij}$ [@montgomery2019design]:
 
 1. **Independencia**. Los errores correspondientes a unidades experimentales independientes deben ser independientes. Las submuestras y las mediciones repetidas requieren identificar la unidad a la que pertenecen.
 2. **Normalidad**: los errores siguen una distribución normal.
@@ -743,7 +743,7 @@ Para este análisis, $p$ es menor que 0.001. Si el modelo es adecuado para la fo
 
 ## Pruebas de comparaciones múltiples de medias {#sec-pcm}
 
-Elija las comparaciones que respondan a la pregunta del estudio. Los **contrastes planificados** se definen antes de revisar los resultados y se analizan según el plan del estudio. Para explorar pares después de la prueba global, use un procedimiento con control de multiplicidad que corresponda al objetivo, como Tukey para todos los pares o Dunnett para comparar con un control.
+Elija las comparaciones que respondan a la pregunta del estudio. Los **contrastes planificados** se definen antes de revisar los resultados y se analizan según el plan del estudio. Para explorar pares después de la prueba global, use un procedimiento con control de multiplicidad que corresponda al objetivo, como Tukey para todos los pares o Dunnett para comparar con un control [@montgomery2019design].
 
 ### Contrastes _a priori_
 
@@ -1131,7 +1131,7 @@ viewof alpha_p  = Inputs.select([0.10, 0.05, 0.01], {label: "Nivel α:", value: 
 
 ## Diseño de bloques completos al azar (DBCA) {#sec-dbca}
 
-El diseño de bloques completos al azar (DBCA) incorpora el principio de **bloqueo** para controlar una fuente de variación conocida. Este diseño es el más utilizado en experimentación agrícola de campo cuando existe heterogeneidad en el terreno.
+El diseño de bloques completos al azar (DBCA) incorpora el principio de **bloqueo** para controlar una fuente de variación conocida. Este diseño es el más utilizado en experimentación agrícola de campo cuando existe heterogeneidad en el terreno [@gomez1984agricultural].
 
 ### ¿Cuándo usar el DBCA?
 
@@ -1170,7 +1170,7 @@ donde:
 
 | Fuente | GL | SC | MC | $F$ |
 |--------|----|----|-----|-----|
-| Bloques | $b-1$ | $SCB = I\sum_{j=1}^b(\bar{y}_{.j}-\bar{y}_{..})^2$ | $MCB$ | $MCB/MCE$ |
+| Bloques | $b-1$ | $SCB = k\sum_{j=1}^b(\bar{y}_{.j}-\bar{y}_{..})^2$ | $MCB$ | $MCB/MCE$ |
 | Tratamientos | $k-1$ | $SCTr = b\sum_{i=1}^k(\bar{y}_{i.}-\bar{y}_{..})^2$ | $MCTr$ | $MCTr/MCE$ |
 | Error | $(b-1)(k-1)$ | $SCE$ | $MCE$ | |
 | Total | $bk-1$ | $SCT$ | | |
@@ -1181,22 +1181,24 @@ donde $b$ es el número de bloques y $k$ el número de tratamientos.
 
 ### Eficiencia relativa del DBCA respecto al DCA
 
-Cuando se aplica un DBCA, es útil calcular la **eficiencia relativa** (ER) para cuantificar cuánto más preciso es el DBCA respecto al DCA. Si la ER > 1, el bloqueo fue beneficioso.
+En un DBCA completo y balanceado, con una observación por tratamiento en cada bloque, la **eficiencia relativa** (ER) estima cuánta precisión aportó el bloqueo a las comparaciones entre tratamientos. Se compara la varianza del error que se esperaría bajo un DCA con la estimada bajo el DBCA.
 
 $$
-ER = \frac{(b-1) \cdot MCB + b(k-1) \cdot MCE}{(bk-1) \cdot MCE_{DCA}}
+ER = \frac{\widehat{\sigma}^{2}_{DCA}}{MCE_{DBCA}}
 $$
 
-donde $MCE_{DCA}$ es la media cuadrática del error estimada como si el experimento hubiera sido un DCA:
+El cuadrado medio del error del DBCA, $MCE_{DBCA}$, se obtiene de su tabla ANOVA. La varianza hipotética del DCA se estima con la variación entre bloques y la variación residual del mismo ensayo.
 
 $$
-MCE_{DCA} = \frac{(b-1) \cdot MCB + b(k-1) \cdot MCE}{bk - 1}
+\widehat{\sigma}^{2}_{DCA} = \frac{(b-1)MCB + b(k-1)MCE_{DBCA}}{bk-1}
 $$
 
-La función `summary()` del paquete `agricolae` al aplicar diseños con bloques reporta esta eficiencia.
+Aquí $b$ es el número de bloques, $k$ es el número de tratamientos y $MCB$ es el cuadrado medio de bloques. Los dos cuadrados medios se toman de la tabla ANOVA del DBCA. Ajustar un modelo que omite los bloques a las mismas observaciones da otro cuadrado medio residual. La fórmula anterior se deriva de comparar las dos formas de aleatorizar [@utoronto-block-efficiency].
+
+Una ER mayor que 1 indica que el DBCA tuvo menor varianza estimada para comparar tratamientos con el mismo número de repeticiones. Una ER cercana a 1 indica poca diferencia. Una ER menor que 1 indica que, según esta estimación, el bloqueo no mejoró la precisión. El cálculo se ilustra en la [práctica con variedades de arroz](#practica-arroz).
 
 ::: {.callout-tip}
-Un $ER = 1.40$ significa que se necesitarían un 40% más de repeticiones en el DCA para lograr la misma precisión que con el DBCA. Esto justifica el uso del bloqueo cuando existe heterogeneidad conocida en el material experimental.
+Una ER de 1,40 indica que, bajo condiciones comparables y tomando la varianza como medida de precisión, un DCA requeriría aproximadamente un 40 % más de repeticiones por tratamiento para igualar al DBCA.
 :::
 
 ### Generación del diseño y análisis en R
@@ -1242,7 +1244,7 @@ summary(mod_dbca)
 | Se desea aumentar la precisión controlando la heterogeneidad | DBCA |
 | La variación ambiental es impredecible o pequeña | DCA |
 
-En general, **el DBCA es más eficiente que el DCA en condiciones de campo**, ya que separa la variabilidad debida a los bloques del error experimental, reduciendo el error residual.
+El DBCA puede aumentar la precisión cuando los bloques agrupan unidades similares y captan una fuente relevante de variación. Incluir los bloques consume $b-1$ grados de libertad del error, por lo que conviene definirlos a partir del conocimiento del sitio y del material experimental.
 :::
 
 ### Ejemplo: análisis de rendimiento con bloques
@@ -1262,6 +1264,7 @@ Se quiere determinar si el rendimiento promedio difiere entre cuatro variedades 
 
 3. Ajuste el modelo con `aov()` e incluya la variedad y el bloque. Examine el gráfico de residuos frente a valores ajustados y el gráfico Q–Q. Describa qué puede evaluar con cada gráfico y cómo justifica la independencia a partir del diseño.
 4. Con `TukeyHSD()` compare los rendimientos de las variedades. Reporte la diferencia estimada entre V2 y V3, su intervalo de confianza simultáneo del 95 % y una conclusión de dos o tres oraciones. Indique qué limita la aplicación de este resultado a otras fincas.
+5. Use los cuadrados medios del ANOVA para calcular la eficiencia relativa del DBCA frente al DCA. Interprete el resultado en términos de la precisión de las comparaciones entre variedades en este ejemplo.
 
 ```{webr}
 arroz <- read.csv("datos/arroz_dbca.csv")
@@ -1273,6 +1276,7 @@ xtabs(~ Bloque + Variedad, data = arroz)
 # Explore los rendimientos por bloque.
 # Ajuste el modelo y revise los residuos.
 # Compare las variedades.
+# Calcule la eficiencia relativa a partir de la tabla ANOVA.
 ```
 
 ::: {.callout-tip collapse="true"}
@@ -1322,13 +1326,30 @@ round(v2_menos_v3, 2)
 Use el primer gráfico para buscar patrones en los residuos y cambios en su dispersión. El gráfico Q–Q ayuda a valorar si los residuos son compatibles con una distribución normal, con poca información en un ensayo tan pequeño. Para evaluar la independencia, revise la asignación al azar, la posible influencia entre parcelas y la forma en que se midió el rendimiento.
 
 En este ejemplo, V2 rindió en promedio 1,27 t/ha más que V3. El intervalo simultáneo excluye cero. El ejercicio usa datos simulados de un solo lote y sirve para practicar la interpretación de un ensayo en bloques.
+
+**Eficiencia relativa del bloqueo**
+
+```{r}
+tabla_arroz <- anova(mod_arroz)
+b <- nlevels(arroz$Bloque)
+k <- nlevels(arroz$Variedad)
+
+mcb <- tabla_arroz["Bloque", "Mean Sq"]
+mce_dbca <- tabla_arroz["Residuals", "Mean Sq"]
+var_dca <- ((b - 1) * mcb + b * (k - 1) * mce_dbca) / (b * k - 1)
+er_arroz <- var_dca / mce_dbca
+
+round(c(varianza_DCA_estimada = var_dca, MCE_DBCA = mce_dbca, ER = er_arroz), 5)
+```
+
+La ER es aproximadamente 17,73. Con igual número de repeticiones, la varianza estimada de una diferencia entre variedades sería 17,73 veces mayor bajo el DCA. En estos datos simulados los rendimientos cambian entre bloques y varían poco alrededor del modelo con bloques. La magnitud de la ganancia depende de este ensayo y de cómo se formaron los bloques.
 :::
 
 ---
 
 ## Diseño de cuadrado latino (CL) {#sec-cl}
 
-El diseño de cuadrado latino permite controlar simultáneamente **dos fuentes de variación conocidas**, organizadas en filas y columnas. Es especialmente útil cuando existen dos gradientes perpendiculares en el terreno (por ejemplo, fertilidad en dirección norte-sur y humedad en dirección este-oeste).
+El diseño de cuadrado latino permite controlar simultáneamente **dos fuentes de variación conocidas**, organizadas en filas y columnas. Es especialmente útil cuando existen dos gradientes perpendiculares en el terreno (por ejemplo, fertilidad en dirección norte-sur y humedad en dirección este-oeste) [@gomez1984agricultural].
 
 ### Estructura del diseño
 
@@ -1475,7 +1496,7 @@ En el **DBCA** cada tratamiento aparece exactamente una vez por bloque (fila). E
 
 ## Diseño factorial {#sec-factorial}
 
-El diseño factorial evalúa simultáneamente el efecto de **dos o más factores** y, lo que es más importante, permite estudiar la **interacción** entre ellos. La interacción ocurre cuando el efecto de un factor depende del nivel del otro factor.
+El diseño factorial evalúa simultáneamente el efecto de **dos o más factores** y, lo que es más importante, permite estudiar la **interacción** entre ellos. La interacción ocurre cuando el efecto de un factor depende del nivel del otro factor [@montgomery2019design].
 
 ### Notación y estructura
 
@@ -1612,7 +1633,7 @@ ggplot(medias, aes(x = Variedad, y = Media, color = Riego, group = Riego)) +
 
 ## Diseño en parcelas divididas (DPD) {#sec-dpd}
 
-El diseño en parcelas divididas (DPD), conocido en inglés como *Split-Plot Design*, es uno de los diseños más utilizados en investigación agrícola cuando uno de los factores es difícil de aleatorizar a nivel de unidad experimental pequeña, o cuando las unidades experimentales para los dos factores tienen tamaños distintos.
+El diseño en parcelas divididas (DPD), conocido en inglés como *Split-Plot Design*, es uno de los diseños más utilizados en investigación agrícola cuando uno de los factores es difícil de aleatorizar a nivel de unidad experimental pequeña, o cuando las unidades experimentales para los dos factores tienen tamaños distintos [@gomez1984agricultural; @montgomery2019design].
 
 ### Motivación: ¿por qué parcelas divididas?
 
@@ -1936,7 +1957,7 @@ Se recomienda optar por pruebas no paramétricas cuando:
 
 ### Prueba de Kruskal-Wallis
 
-La prueba de Kruskal-Wallis es el equivalente no paramétrico del ANOVA de una vía. Se aplica cuando existen $k$ muestras independientes y el supuesto de normalidad no se cumple. La prueba se basa en la asignación de rangos a todos los datos conjuntamente y se calcula el estadístico:
+La prueba de Kruskal-Wallis es el equivalente no paramétrico del ANOVA de una vía. Se aplica cuando existen $k$ muestras independientes y el supuesto de normalidad no se cumple. La prueba se basa en la asignación de rangos a todos los datos conjuntamente y se calcula el estadístico [@kruskal1952ranks]:
 
 $$
 H = \frac{12}{n(n+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(n+1)
@@ -1979,7 +2000,7 @@ kruskal.test(Respuesta ~ Tratamiento, data = datos_np)
 
 ### Prueba de Friedman
 
-La prueba de Friedman es el equivalente no paramétrico del ANOVA de dos vías con bloques (DBCA). Se basa en asignar rangos a los datos dentro de cada bloque:
+La prueba de Friedman es el equivalente no paramétrico del ANOVA de dos vías con bloques (DBCA). Se basa en asignar rangos a los datos dentro de cada bloque [@friedman1937ranks]:
 
 $$
 \chi^2_R = \frac{12}{bt(t+1)} \sum_{i=1}^{t} R_{i.}^2 - 3b(t+1)
@@ -2033,7 +2054,7 @@ Si la prueba de Kruskal-Wallis resulta significativa, el paso siguiente es deter
 
 #### Prueba de Dunn
 
-La prueba de Dunn es la más utilizada como post hoc al Kruskal-Wallis. Permite ajustar el valor $p$ por múltiples comparaciones usando los métodos de Bonferroni, Holm, Benjamini-Hochberg, entre otros.
+La prueba de Dunn compara grupos por pares usando los rangos del análisis de Kruskal-Wallis [@dunn1964ranks]. Permite ajustar el valor $p$ por múltiples comparaciones usando los métodos de Bonferroni, Holm, Benjamini-Hochberg, entre otros.
 
 ```{r}
 #| eval: false
@@ -2284,6 +2305,8 @@ f. Entregue una tabla como la @tbl-mod2dkmn, con **8 filas y 8 columnas**. Prese
 ::: {#exr-doe6}
 Adnise Samanta Christophe y Meriche Nayeder Toussaint evaluaron el valor nutricional del fruto del árbol de pan (*Artocarpus altilis*) para su uso en la alimentación de rumiantes. El ejercicio considera dos factores. El componente del fruto tiene cuatro niveles (exocarpio, mesocarpio, endocarpio y fruto entero) y la madurez tiene dos (inmaduro y maduro).
 
+Los datos corresponden al estudio publicado por @marzall2026frutapan. La Tabla 4 del artículo presenta los resultados de composición nutricional por componente y madurez. En la [práctica de estadística descriptiva](02-estdesc.qmd#exr-frutapan-fdn) se trabajó con la fibra en detergente neutro del mesocarpio.
+
 En la hoja `nutricional` del archivo [nutricional_24017.xlsx](DATOS_EPAR/nutricional_24017.xlsx){download="nutricional_24017.xlsx"} hay cinco registros por combinación de componente y madurez. Las variables son:
 
 - **Madurez**. Grado de madurez del fruto.
@@ -2295,10 +2318,10 @@ En la hoja `nutricional` del archivo [nutricional_24017.xlsx](DATOS_EPAR/nutrici
 - FDA: fibra detergente ácida (%)
 - MM: materia mineral (%)
 - MO: materia orgánica (%)
-- CHOs: carbohidratos totales (%)
+- CHOs: carbohidratos solubles (%), según la metodología y la Tabla 4 del artículo. En la hoja `labs_nutri` figura con la etiqueta «Carbohidratos totales».
 :::
 
-a. Consulte el protocolo del estudio e indique qué muestra aportó cada medición. La hoja contiene un número de repetición por combinación, pero no identifica el fruto de origen. Documente si ese número distingue muestras independientes o enlaza componentes obtenidos de un mismo fruto o muestra. [Metodología del estudio](https://doi.org/10.53588/alpa.340106).
+a. Consulte el protocolo del estudio e indique qué muestra aportó cada medición. La hoja contiene un número de repetición por combinación, pero no identifica el fruto de origen. Documente si ese número distingue muestras independientes o enlaza componentes obtenidos de un mismo fruto o muestra [@marzall2026frutapan].
 b. Elija una variable de respuesta, como materia seca o proteína cruda. Prepare una tabla con media y desviación estándar, y grafique la interacción entre madurez y componente.
 c. Si se confirma que las observaciones son independientes, ajuste el ANOVA factorial e interprete la interacción antes de comparar las medias. Si hay mediciones vinculadas, identifique qué agrupación debe representar el modelo. Cuando falte la clave necesaria para comprobar la agrupación, presente los resultados descriptivos y explique qué información permitiría completar el análisis inferencial.
 

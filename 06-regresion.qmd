@@ -207,7 +207,7 @@ $$S_{xy} = \dfrac{1}{n}\sum_{i=1}^{n} x_i y_i - \bar{x}\,\bar{y}$$
 
 ### Coeficiente de correlación de Pearson
 
-El **coeficiente de correlación de Pearson** $r$ resuelve la limitación de la covarianza al dividirla entre el producto de las desviaciones estándar:
+El **coeficiente de correlación de Pearson** $r$ resuelve la limitación de la covarianza al dividirla entre el producto de las desviaciones estándar [@illowsky2023statistics]:
 
 $$r = \dfrac{S_{xy}}{S_x \cdot S_y} = \dfrac{\dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n}(x_i-\bar{x})^2 \cdot \dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n}(y_i-\bar{y})^2}}$$
 
@@ -582,7 +582,7 @@ Para responder estas preguntas usamos la **regresión**.
 
 #### El modelo
 
-La **regresión lineal simple** modela la relación entre una variable explicativa $X$ y una variable respuesta $Y$ mediante:
+La **regresión lineal simple** modela la relación entre una variable explicativa $X$ y una variable respuesta $Y$ mediante [@james2021isl]:
 
 $$Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i$$
 
@@ -706,7 +706,7 @@ El estadístico $F$ al final del resumen evalúa la significancia global del mod
 
 #### Diagnósticos del modelo
 
-Los supuestos del modelo de regresión lineal son: **linealidad, normalidad de los residuos, homocedasticidad** (varianza constante) e **independencia** de los errores. En R estos se evalúan visualmente con `plot(modelo)`:
+Los supuestos del modelo de regresión lineal son: **linealidad, normalidad de los residuos, homocedasticidad** (varianza constante) e **independencia** de los errores. En R estos se evalúan visualmente con `plot(modelo)` [@james2021isl]:
 
 ```{r diagnosticos}
 #| label: fig-diagnosticos
@@ -739,7 +739,7 @@ par(mfrow = c(1,1))
 
 ### Regresión lineal múltiple {#sec-regmultiple}
 
-En la práctica, una variable respuesta raramente depende de una sola variable explicativa. El rendimiento de cacao, por ejemplo, puede depender tanto de la fertilización como de la precipitación. La **regresión lineal múltiple** extiende el modelo simple a $k$ variables explicativas:
+En la práctica, una variable respuesta raramente depende de una sola variable explicativa. El rendimiento de cacao, por ejemplo, puede depender tanto de la fertilización como de la precipitación. La **regresión lineal múltiple** extiende el modelo simple a $k$ variables explicativas [@james2021isl]:
 
 $$Y_i = \beta_0 + \beta_1 X_{1,i} + \beta_2 X_{2,i} + \cdots + \beta_k X_{k,i} + \varepsilon_i$$
 
@@ -766,7 +766,7 @@ summary(modelo2)
 
 #### $R^2$ ajustado
 
-Al añadir variables al modelo, el $R^2$ **siempre aumenta** aunque la nueva variable no sea útil. Para corregir este comportamiento, se utiliza el **$R^2$ ajustado** que penaliza por el número de predictores $k$:
+Al añadir variables al modelo de mínimos cuadrados, el $R^2$ del ajuste se mantiene o aumenta aunque las nuevas variables aporten poco a la predicción [@james2021isl]. Para corregir este comportamiento, se utiliza el **$R^2$ ajustado** que penaliza por el número de predictores $k$:
 
 $$R^2_{\text{adj}} = 1 - \dfrac{n-1}{n-k-1} \cdot \dfrac{\text{SCE}}{\text{STC}}$$
 
@@ -807,7 +807,7 @@ Si aplicáramos regresión lineal a una variable respuesta binaria, obtendríamo
 
 #### El modelo logístico
 
-La **regresión logística** modela directamente la **probabilidad** de que $Y = 1$:
+La **regresión logística** modela directamente la **probabilidad** de que $Y = 1$ [@james2021isl]:
 
 $$P(Y = 1 \mid X) = \pi(X) = \dfrac{e^{\beta_0 + \beta_1 X}}{1 + e^{\beta_0 + \beta_1 X}} = \text{logístico}(\beta_0 + \beta_1 X)$$
 
@@ -1092,11 +1092,51 @@ d. Reinicie R, renderice el archivo a HTML y compruebe que se obtiene el resulta
 
 Use las 60 parcelas simuladas del capítulo. Puede generarlas con el código de la sección «Datos del capítulo» o descargar el [CSV de cacao](materiales/diapositivas/cacao-regresion.csv). Suponga que conoce la fertilización y la precipitación para cada parcela al predecir el rendimiento.
 
-a. Use `set.seed(201)` y `sample.int(nrow(cacao), size = 45)` para seleccionar 45 parcelas de entrenamiento. Reserve las otras 15 para evaluar.
+a. Use `set.seed(201)` y `sample.int(nrow(cacao), size = 45)` para seleccionar 45 parcelas de entrenamiento. Reserve las otras 15 para evaluar el desempeño en datos que quedaron fuera del ajuste [@james2021isl, cap. 5].
 b. Con las parcelas de entrenamiento, calcule el rendimiento medio y ajuste dos regresiones: una con fertilización y otra con fertilización y precipitación. Para cada parcela de evaluación, obtenga las tres predicciones: la media de referencia y las predicciones de ambos modelos.
 c. Compare las tres predicciones mediante la raíz del error cuadrático medio, calculada en R como `sqrt(mean((observado - predicho)^2))`. Exprese el error en kg/ha. Grafique lo observado frente a lo predicho para el modelo múltiple e incluya la línea de igualdad.
 d. Indique qué método tuvo menor error en las parcelas reservadas. Explique qué datos reuniría y cómo los separaría para evaluar la predicción en una finca distinta.
 
 Entregue un informe de Quarto con el código, el gráfico, los errores en kg/ha y una conclusión sobre el alcance de la comparación.
 
+:::
+
+### ¿Cuánto cambia el nitrógeno estimado por cada unidad SPAD? {#practica-mombasa-regresion .unnumbered}
+
+Retome el archivo [mombasa_spad.csv](datos/mombasa_spad.csv){download="mombasa_spad.csv"} de la [práctica de preparación de datos](intro.qmd#practica-mombasa-spad). En el estudio, `N` es la concentración de nitrógeno medida en laboratorio y expresada como porcentaje [@amaral2026mombasa]. El archivo repite ese valor en cada lectura SPAD de una misma muestra y periodo. El archivo contiene 60 muestras del primer periodo. El artículo documenta que se excluyó una muestra por un error de digitación en `N`. En el CSV corresponde a `T1`, repetición 9 del primer periodo, con `N = 5.13`.
+
+1. Filtre `Period == 1`. Verifique que las lecturas de cada muestra tengan el mismo valor de `N` y calcule su promedio SPAD. Conserve una fila por muestra.
+2. Excluya la muestra identificada en el artículo y verifique cuántas quedan. Grafique `N` frente al SPAD promedio y ajuste `lm(N ~ spad_medio)`. Interprete la pendiente en puntos porcentuales de nitrógeno por unidad SPAD.
+3. Revise el gráfico de residuos frente a valores ajustados. Indique qué patrón buscaría para detectar curvatura o cambios en la dispersión.
+
+::: {.callout-note collapse="true"}
+### Solución comentada
+
+```{r}
+#| label: sol-mombasa-regresion
+library(dplyr)
+
+mombasa_reg <- readr::read_csv("datos/mombasa_spad.csv", show_col_types = FALSE) |>
+  filter(Period == 1) |>
+  group_by(Treatment, Repetition) |>
+  summarise(spad_medio = mean(Cloro), N = first(N),
+            n_valores_n = n_distinct(N), .groups = "drop")
+stopifnot(all(mombasa_reg$n_valores_n == 1))
+
+mombasa_reg <- mombasa_reg |>
+  filter(!(Treatment == "T1" & Repetition == 9))
+nrow(mombasa_reg)
+
+reg_spad <- lm(N ~ spad_medio, data = mombasa_reg)
+coef(reg_spad)
+with(mombasa_reg, cor(spad_medio, N))
+
+plot(N ~ spad_medio, data = mombasa_reg,
+     xlab = "SPAD promedio", ylab = "Nitrógeno (%)")
+abline(reg_spad, col = "steelblue", lwd = 2)
+
+plot(reg_spad, which = 1)
+```
+
+Con las 59 muestras incluidas, la correlación fue de aproximadamente 0,76. Según la recta ajustada, una unidad adicional de SPAD se asoció con unos 0,069 puntos porcentuales más de nitrógeno estimado. Una curva en los residuos sugeriría que la recta no describe bien la relación. Una forma de abanico indicaría que la dispersión cambia con el valor ajustado. La pendiente resume la asociación en este periodo y en el rango de valores observado.
 :::

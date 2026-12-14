@@ -18,6 +18,9 @@ project:
     - DATOS_EPAR/nutricional_24017.xlsx
     - DATOS_EPAR/cacao_dpd.xlsx
     - DATOS_EPAR/data25002.xlsx
+    - datos/mombasa_spad.csv
+    - datos/tomate_consumo_ciudad.csv
+    - datos/tomate_valoracion_pareada.csv
     - materiales/diapositivas/semana-01.html
     - materiales/diapositivas/semana-01.pdf
     - materiales/diapositivas/semana-02.html
@@ -72,6 +75,7 @@ book:
 
 bibliography: references.bib
 csl: apanoa.csl
+link-citations: true
 
 
 

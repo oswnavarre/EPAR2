@@ -61,7 +61,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -359,7 +379,11 @@ window.Quarto = {
   <ul>
   <li><a href="#sec-errorbars" id="toc-sec-errorbars" class="nav-link" data-scroll-target="#sec-errorbars"><span class="header-section-number">3.7.1</span> Añadir barras de error al gráfico de líneas</a></li>
   </ul></li>
-  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a>
+  <ul>
+  <li><a href="#exr-tomate-ciudad" id="toc-exr-tomate-ciudad" class="nav-link" data-scroll-target="#exr-tomate-ciudad">¿En qué ciudades fue más frecuente el consumo diario de tomate?</a></li>
+  <li><a href="#exr-frutapan-fdn" id="toc-exr-frutapan-fdn" class="nav-link" data-scroll-target="#exr-frutapan-fdn">¿Cuánto cambia la fibra del mesocarpio entre estados de madurez?</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -403,7 +427,7 @@ window.Quarto = {
 <section id="tablas-y-gráficos-para-resumir-datos" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="tablas-y-gráficos-para-resumir-datos"><span class="header-section-number">3.2</span> Tablas y gráficos para resumir datos</h2>
 <p>Un primer paso en el análisis de datos es resumir los datos. En esta sección exploraremos dos formas de resumir la información usando tablas o gráficos.</p>
-<p>Las tablas y los gráficos se escogen de acuerdo al tipo de variable que está siendo analizada. Empezaremos por revisar las tablas para variables cualitativas y cuantitativas.</p>
+<p>Las tablas y los gráficos se escogen de acuerdo al tipo de variable que está siendo analizada. Empezaremos por revisar las tablas para variables cualitativas y cuantitativas <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>.</p>
 <section id="tablas-para-variables-cualitativas" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="tablas-para-variables-cualitativas"><span class="header-section-number">3.2.1</span> Tablas para variables cualitativas</h3>
 <p>Una tabla o tabla de frecuencias para variables cualitativas o categóricas generalmente tiene 3 columnas:</p>
@@ -792,7 +816,7 @@ Tabla&nbsp;3.4: Tabla de frecuencias (Altura) - Semana 8 (girasoles)
 <h3 data-number="3.2.3" class="anchored" data-anchor-id="gráficos"><span class="header-section-number">3.2.3</span> Gráficos</h3>
 <section id="sec-guiagraf" class="level4" data-number="3.2.3.1">
 <h4 data-number="3.2.3.1" class="anchored" data-anchor-id="sec-guiagraf"><span class="header-section-number">3.2.3.1</span> Guía para seleccionar el gráfico adecuado</h4>
-<p>Antes de revisar cada tipo de gráfico, es útil tener una guía general para saber cuándo usar cada uno:</p>
+<p>Antes de revisar cada tipo de gráfico, es útil tener una guía general para saber cuándo usar cada uno <span class="citation" data-cites="tukey1977eda">(<a href="references.html#ref-tukey1977eda" role="doc-biblioref">Tukey, 1977</a>)</span>:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1131,8 +1155,8 @@ Tip
 </section>
 <section id="sec-cajas" class="level4" data-number="3.2.3.8">
 <h4 data-number="3.2.3.8" class="anchored" data-anchor-id="sec-cajas"><span class="header-section-number">3.2.3.8</span> Diagramas de caja</h4>
-<p>Un diagrama de caja resume los valores numéricos de una variable categórica y ofrece una idea del rango de valores que puede tomar cada categoría. En la <a href="#fig-boxplot" class="quarto-xref">Figura&nbsp;<span>3.10</span></a> se muestra el diagrama de caja para la altura de plantas de caña de azúcar que fueron sometidas a 3 tratamientos diferentes de riego y fertilización.</p>
-<p>Para la interpretación de un diagrama de caja principalmente hay que fijarse en la línea central de la caja. Este valor corresponde a la mediana; el <span class="math inline">\(50\%\)</span> de los valores son menores a esta cantidad. Cuando la distribución de los datos es simétrica, la mediana se ubicará justo en el centro de la caja. Los puntos que se ven sobre o bajo la caja son considerados valores atípicos.</p>
+<p>Un diagrama de caja resume la distribución de una variable cuantitativa y permite compararla entre categorías <span class="citation" data-cites="tukey1977eda nist-quantitative">(<a href="references.html#ref-nist-quantitative" role="doc-biblioref">National Institute of Standards and Technology, s.&nbsp;f.</a>; <a href="references.html#ref-tukey1977eda" role="doc-biblioref">Tukey, 1977</a>)</span>. En la <a href="#fig-boxplot" class="quarto-xref">Figura&nbsp;<span>3.10</span></a> se muestra el diagrama de caja para la altura de plantas de caña de azúcar que fueron sometidas a 3 tratamientos diferentes de riego y fertilización.</p>
+<p>Para la interpretación de un diagrama de caja principalmente hay que fijarse en la línea central de la caja. Este valor corresponde a la mediana; el <span class="math inline">\(50\%\)</span> de los valores son menores a esta cantidad. Cuando la distribución de los datos es simétrica, la mediana se ubicará justo en el centro de la caja. En el gráfico, los puntos que aparecen más allá de los bigotes señalan posibles valores atípicos.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-boxplot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
@@ -1202,7 +1226,7 @@ Tip
 </section>
 <section id="medidas-numéricas-de-resumen" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="medidas-numéricas-de-resumen"><span class="header-section-number">3.3</span> Medidas numéricas de resumen</h2>
-<p>Una medida numérica de resumen es un número único que se calcula a partir de una muestra que transmite una característica específica de toda la muestra. Las medidas numéricas sirven para medir la tendencia central, la dispersión o la posición de los datos.</p>
+<p>Una medida numérica de resumen es un número único que se calcula a partir de una muestra que transmite una característica específica de toda la muestra. Las medidas numéricas sirven para medir la tendencia central, la dispersión o la posición de los datos <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>.</p>
 <section id="medidas-de-tendencia-central" class="level3" data-number="3.3.1">
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="medidas-de-tendencia-central"><span class="header-section-number">3.3.1</span> Medidas de tendencia central</h3>
 <p>Las medidas de tendencia central indican alrededor de qué valor se centra, agrupa o aglutina la mayoría de datos.</p>
@@ -2099,7 +2123,7 @@ Tip
 </div>
 <section id="sec-projectR" class="level3" data-number="3.4.1">
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="sec-projectR"><span class="header-section-number">3.4.1</span> Creación de proyectos en RStudio</h3>
-<p>RStudio tiene una forma más eficiente de manejar los directorios de trabajo, utilizando <strong>proyectos</strong>. Un proyecto es simplemente un directorio de trabajo designado con un archivo de extensión <code>.Rproj</code>.</p>
+<p>RStudio tiene una forma más eficiente de manejar los directorios de trabajo, utilizando <strong>proyectos</strong>. Un proyecto es simplemente un directorio de trabajo designado con un archivo de extensión <code>.Rproj</code> <span class="citation" data-cites="posit-projects">(<a href="references.html#ref-posit-projects" role="doc-biblioref">Posit, s.&nbsp;f.</a>)</span>.</p>
 <p>Una buena práctica es crear un proyecto en RStudio por cada investigación, tarea o proyecto de análisis. Dentro de la carpeta del proyecto es recomendable tener subcarpetas:</p>
 <ol type="1">
 <li><code>datos</code>: datos que van a ser analizados.</li>
@@ -2369,7 +2393,7 @@ $ NHV      &lt;dbl&gt; 0, 0, 1, 1, 0, 2, 1, 1, 0, 1, 1, 2, 2, 2, 2, 1, 0, 1, 1, 
 </section>
 <section id="sec-bars1" class="level3" data-number="3.5.3">
 <h3 data-number="3.5.3" class="anchored" data-anchor-id="sec-bars1"><span class="header-section-number">3.5.3</span> La gramática del paquete <code>ggplot2</code> para la construcción de gráficos</h3>
-<p>De manera general la gramática para construir un gráfico es:</p>
+<p>De manera general la gramática para construir un gráfico es <span class="citation" data-cites="wickham2016ggplot2">(<a href="references.html#ref-wickham2016ggplot2" role="doc-biblioref">Wickham, 2016</a>)</span>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> ... , <span class="at">mapping =</span> ...) <span class="sc">+</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">GEOM</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3251,28 +3275,157 @@ Tip
 </section>
 <section id="ejercicios" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="ejercicios">Ejercicios</h2>
+<section id="exr-tomate-ciudad" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="exr-tomate-ciudad">¿En qué ciudades fue más frecuente el consumo diario de tomate?</h3>
+<p>El archivo <a href="datos/tomate_consumo_ciudad.csv" download="tomate_consumo_ciudad.csv">tomate_consumo_ciudad.csv</a> contiene la ciudad y la frecuencia de consumo de tomate de las personas encuestadas en siete ciudades de Honduras <span class="citation" data-cites="inestroza2026tomate">Inestroza-Lizardo et&nbsp;al. (<a href="references.html#ref-inestroza2026tomate" role="doc-biblioref">2026</a>)</span>. Cada fila corresponde a una persona encuestada.</p>
+<ol type="1">
+<li>Identifique cuál de las dos variables es nominal y cuál es ordinal. Ordene las categorías de frecuencia de menor a mayor.</li>
+<li>Cuente las respuestas por ciudad y frecuencia. Calcule el porcentaje de cada categoría usando como denominador el total de personas encuestadas en esa ciudad.</li>
+<li>Seleccione la categoría <code>Diario</code>, ordene las ciudades por porcentaje y construya un gráfico de barras. Identifique las ciudades con mayor y menor porcentaje de consumo diario entre las personas encuestadas.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución comentada
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a>encuesta_tomate <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"datos/tomate_consumo_ciudad.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a>frecuencias_tomate <span class="ot">&lt;-</span> encuesta_tomate <span class="sc">|&gt;</span></span>
+<span id="cb76-7"><a href="#cb76-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Ciudad, Frecuenciadeconsumodetomate) <span class="sc">|&gt;</span></span>
+<span id="cb76-8"><a href="#cb76-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Ciudad) <span class="sc">|&gt;</span></span>
+<span id="cb76-9"><a href="#cb76-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">porcentaje =</span> <span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb76-10"><a href="#cb76-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb76-11"><a href="#cb76-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-12"><a href="#cb76-12" aria-hidden="true" tabindex="-1"></a>tomate_diario <span class="ot">&lt;-</span> frecuencias_tomate <span class="sc">|&gt;</span></span>
+<span id="cb76-13"><a href="#cb76-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Frecuenciadeconsumodetomate <span class="sc">==</span> <span class="st">"Diario"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb76-14"><a href="#cb76-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(porcentaje))</span>
+<span id="cb76-15"><a href="#cb76-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-16"><a href="#cb76-16" aria-hidden="true" tabindex="-1"></a>tomate_diario</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 7 × 4
+  Ciudad         Frecuenciadeconsumodetomate     n porcentaje
+  &lt;chr&gt;          &lt;chr&gt;                       &lt;int&gt;      &lt;dbl&gt;
+1 Danli          Diario                        267       73.0
+2 Catacamas      Diario                        213       57.0
+3 San pedro sula Diario                        195       50.9
+4 Morazan        Diario                        171       46.8
+5 Gracias        Diario                        144       37.9
+6 Tegucigalpa    Diario                        121       32.7
+7 La esperanza   Diario                        101       27.1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tomate_diario, <span class="fu">aes</span>(<span class="at">x =</span> porcentaje, <span class="at">y =</span> <span class="fu">reorder</span>(Ciudad, porcentaje))) <span class="sc">+</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Personas encuestadas que consumen tomate a diario (%)"</span>, <span class="at">y =</span> <span class="st">"Ciudad"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02-estdesc_files/figure-html/sol-tomate-ciudad-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>La ciudad es nominal. La frecuencia es ordinal y va de una vez a la semana a tres veces a la semana y, por último, a diario. En la encuesta, Danlí tuvo el mayor porcentaje de consumo diario (73,0 %) y La Esperanza, el menor (27,1 %).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exr-frutapan-fdn" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="exr-frutapan-fdn">¿Cuánto cambia la fibra del mesocarpio entre estados de madurez?</h3>
+<p>La hoja <code>nutricional</code> del archivo <a href="DATOS_EPAR/nutricional_24017.xlsx" download="nutricional_24017.xlsx">nutricional_24017.xlsx</a> contiene mediciones de la composición de la fruta pan <span class="citation" data-cites="marzall2026frutapan">Marzall Amaral et&nbsp;al. (<a href="references.html#ref-marzall2026frutapan" role="doc-biblioref">2026</a>)</span>. En esta práctica se usa la fibra en detergente neutro (<code>FDN</code>), expresada en porcentaje.</p>
+<ol type="1">
+<li>Importe la hoja <code>nutricional</code> y seleccione solo el <code>Mesocarpio</code>. Calcule el número de registros, la media y la desviación estándar de FDN por estado de madurez.</li>
+<li>Dibuje un gráfico de puntos de FDN por madurez. Muestre las cinco observaciones de cada grupo.</li>
+<li>Reste la media del mesocarpio inmaduro de la del maduro antes de redondear. Exprese el resultado en puntos porcentuales y explique qué indica el signo de la diferencia.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución comentada
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-37" class="callout-37-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>nutricion_frutapan <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"DATOS_EPAR/nutricional_24017.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"nutricional"</span></span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a>mesocarpio_frutapan <span class="ot">&lt;-</span> nutricion_frutapan <span class="sc">|&gt;</span></span>
+<span id="cb79-9"><a href="#cb79-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Componente <span class="sc">==</span> <span class="st">"Mesocarpio"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb79-10"><a href="#cb79-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Madurez =</span> <span class="fu">factor</span>(Madurez, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Inmadura"</span>, <span class="st">"Madura"</span>)))</span>
+<span id="cb79-11"><a href="#cb79-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-12"><a href="#cb79-12" aria-hidden="true" tabindex="-1"></a>resumen_fdn <span class="ot">&lt;-</span> mesocarpio_frutapan <span class="sc">|&gt;</span></span>
+<span id="cb79-13"><a href="#cb79-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Madurez) <span class="sc">|&gt;</span></span>
+<span id="cb79-14"><a href="#cb79-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">media =</span> <span class="fu">mean</span>(FDN), <span class="at">desv =</span> <span class="fu">sd</span>(FDN), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb79-15"><a href="#cb79-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-16"><a href="#cb79-16" aria-hidden="true" tabindex="-1"></a>diferencia_fdn <span class="ot">&lt;-</span> <span class="fu">with</span>(resumen_fdn, media[Madurez <span class="sc">==</span> <span class="st">"Madura"</span>] <span class="sc">-</span> media[Madurez <span class="sc">==</span> <span class="st">"Inmadura"</span>])</span>
+<span id="cb79-17"><a href="#cb79-17" aria-hidden="true" tabindex="-1"></a>resumen_fdn</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+  Madurez      n media  desv
+  &lt;fct&gt;    &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 Inmadura     5  72.8 10.4 
+2 Madura       5  32.2  7.62</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(diferencia_fdn, <span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -40.5</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mesocarpio_frutapan, <span class="fu">aes</span>(<span class="at">x =</span> Madurez, <span class="at">y =</span> FDN)) <span class="sc">+</span></span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> <span class="fl">0.12</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">seed =</span> <span class="dv">201</span>)) <span class="sc">+</span></span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Estado de madurez"</span>, <span class="at">y =</span> <span class="st">"Fibra en detergente neutro (%)"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02-estdesc_files/figure-html/sol-frutapan-fdn-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>La FDN media fue de 72,8 % en el grupo inmaduro y de 32,2 % en el maduro. La resta con los valores sin redondear da −40,5 puntos porcentuales. En los registros analizados, el mesocarpio maduro presentó un porcentaje medio de FDN más bajo.</p>
+</div>
+</div>
+</div>
 <div id="exr-grafico-adecuado" class="theorem exercise">
 <p><span class="theorem-title"><strong>Ejercicio 3.1</strong></span> <strong>¿Qué gráfico usarías?</strong></p>
 <div class="webex-check webex-box">
 Quieres comparar la frecuencia de 6 variedades de frijol (categorías).
-<div id="radio_LLKYEMYREP" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_LLKYEMYREP" value="answer"> <span>Gráfico de barras</span></label><label><input type="radio" autocomplete="off" name="radio_LLKYEMYREP" value=""> <span>Histograma</span></label><label><input type="radio" autocomplete="off" name="radio_LLKYEMYREP" value=""> <span>Densidad</span></label><label><input type="radio" autocomplete="off" name="radio_LLKYEMYREP" value=""> <span>Gráfico de líneas</span></label>
+<div id="radio_BCVRSVHHKT" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_BCVRSVHHKT" value="answer"> <span>Gráfico de barras</span></label><label><input type="radio" autocomplete="off" name="radio_BCVRSVHHKT" value=""> <span>Histograma</span></label><label><input type="radio" autocomplete="off" name="radio_BCVRSVHHKT" value=""> <span>Densidad</span></label><label><input type="radio" autocomplete="off" name="radio_BCVRSVHHKT" value=""> <span>Gráfico de líneas</span></label>
 </div>
 Quieres ver la forma de la distribución del peso (g) de 200 frutos (numérica continua).
-<div id="radio_TBORQVHHEG" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_TBORQVHHEG" value=""> <span>Gráfico de barras</span></label><label><input type="radio" autocomplete="off" name="radio_TBORQVHHEG" value="answer"> <span>Histograma o densidad</span></label><label><input type="radio" autocomplete="off" name="radio_TBORQVHHEG" value=""> <span>Diagrama de dispersión</span></label><label><input type="radio" autocomplete="off" name="radio_TBORQVHHEG" value=""> <span>Mapa de calor</span></label>
+<div id="radio_DHHLFVHRAK" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_DHHLFVHRAK" value=""> <span>Gráfico de barras</span></label><label><input type="radio" autocomplete="off" name="radio_DHHLFVHRAK" value="answer"> <span>Histograma o densidad</span></label><label><input type="radio" autocomplete="off" name="radio_DHHLFVHRAK" value=""> <span>Diagrama de dispersión</span></label><label><input type="radio" autocomplete="off" name="radio_DHHLFVHRAK" value=""> <span>Mapa de calor</span></label>
 </div>
 Quieres comparar la distribución de altura (cm) entre 4 tratamientos.
-<div id="radio_OTENMZGXIR" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_OTENMZGXIR" value=""> <span>Histograma</span></label><label><input type="radio" autocomplete="off" name="radio_OTENMZGXIR" value="answer"> <span>Diagrama de caja</span></label><label><input type="radio" autocomplete="off" name="radio_OTENMZGXIR" value=""> <span>Gráfico circular</span></label><label><input type="radio" autocomplete="off" name="radio_OTENMZGXIR" value=""> <span>Gráfico de barras simple</span></label>
+<div id="radio_SQREAFTZDB" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_SQREAFTZDB" value=""> <span>Histograma</span></label><label><input type="radio" autocomplete="off" name="radio_SQREAFTZDB" value="answer"> <span>Diagrama de caja</span></label><label><input type="radio" autocomplete="off" name="radio_SQREAFTZDB" value=""> <span>Gráfico circular</span></label><label><input type="radio" autocomplete="off" name="radio_SQREAFTZDB" value=""> <span>Gráfico de barras simple</span></label>
 </div>
 Quieres ver la relación entre el área foliar y el rendimiento de 50 plantas.
-<div id="radio_CRFSXAFBGE" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_CRFSXAFBGE" value=""> <span>Gráfico de barras</span></label><label><input type="radio" autocomplete="off" name="radio_CRFSXAFBGE" value=""> <span>Histograma</span></label><label><input type="radio" autocomplete="off" name="radio_CRFSXAFBGE" value="answer"> <span>Gráfico de dispersión</span></label><label><input type="radio" autocomplete="off" name="radio_CRFSXAFBGE" value=""> <span>Diagrama de caja</span></label>
+<div id="radio_AWIZTGAQBH" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_AWIZTGAQBH" value=""> <span>Gráfico de barras</span></label><label><input type="radio" autocomplete="off" name="radio_AWIZTGAQBH" value=""> <span>Histograma</span></label><label><input type="radio" autocomplete="off" name="radio_AWIZTGAQBH" value="answer"> <span>Gráfico de dispersión</span></label><label><input type="radio" autocomplete="off" name="radio_AWIZTGAQBH" value=""> <span>Diagrama de caja</span></label>
 </div>
 Quieres mostrar la evolución del rendimiento promedio a lo largo de 6 semanas para 3 tratamientos.
-<div id="radio_OIAXIHQGIE" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_OIAXIHQGIE" value=""> <span>Diagrama de caja</span></label><label><input type="radio" autocomplete="off" name="radio_OIAXIHQGIE" value=""> <span>Histograma</span></label><label><input type="radio" autocomplete="off" name="radio_OIAXIHQGIE" value=""> <span>Gráfico de barras agrupadas</span></label><label><input type="radio" autocomplete="off" name="radio_OIAXIHQGIE" value="answer"> <span>Gráfico de líneas</span></label>
+<div id="radio_EVHWDYWDOA" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_EVHWDYWDOA" value=""> <span>Diagrama de caja</span></label><label><input type="radio" autocomplete="off" name="radio_EVHWDYWDOA" value=""> <span>Histograma</span></label><label><input type="radio" autocomplete="off" name="radio_EVHWDYWDOA" value=""> <span>Gráfico de barras agrupadas</span></label><label><input type="radio" autocomplete="off" name="radio_EVHWDYWDOA" value="answer"> <span>Gráfico de líneas</span></label>
 </div>
 </div>
 </div>
@@ -3280,24 +3433,24 @@ Quieres mostrar la evolución del rendimiento promedio a lo largo de 6 semanas p
 <p><span class="theorem-title"><strong>Ejercicio 3.2</strong></span> <strong>Medidas de tendencia y dispersión</strong></p>
 <div class="webex-check webex-box">
 Si existen valores atípicos muy grandes, ¿qué medida suele ser más robusta?
-<div id="radio_LSZGSWDFVE" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_LSZGSWDFVE" value=""> <span>Media</span></label><label><input type="radio" autocomplete="off" name="radio_LSZGSWDFVE" value="answer"> <span>Mediana</span></label><label><input type="radio" autocomplete="off" name="radio_LSZGSWDFVE" value=""> <span>Media geométrica</span></label><label><input type="radio" autocomplete="off" name="radio_LSZGSWDFVE" value=""> <span>Varianza</span></label>
+<div id="radio_RVLGKDWEQD" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_RVLGKDWEQD" value=""> <span>Media</span></label><label><input type="radio" autocomplete="off" name="radio_RVLGKDWEQD" value="answer"> <span>Mediana</span></label><label><input type="radio" autocomplete="off" name="radio_RVLGKDWEQD" value=""> <span>Media geométrica</span></label><label><input type="radio" autocomplete="off" name="radio_RVLGKDWEQD" value=""> <span>Varianza</span></label>
 </div>
 La desviación estándar se interpreta en las mismas unidades que la variable.
-<div id="radio_SBMTZXEJQQ" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_SBMTZXEJQQ" value="answer"> <span>Verdadero</span></label><label><input type="radio" autocomplete="off" name="radio_SBMTZXEJQQ" value=""> <span>Falso</span></label>
+<div id="radio_VOQIBSFQTT" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_VOQIBSFQTT" value="answer"> <span>Verdadero</span></label><label><input type="radio" autocomplete="off" name="radio_VOQIBSFQTT" value=""> <span>Falso</span></label>
 </div>
 El rango intercuartílico (IQR) es:
-<div id="radio_HYRYIPOVIY" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_HYRYIPOVIY" value=""> <span>Q1 - Q3</span></label><label><input type="radio" autocomplete="off" name="radio_HYRYIPOVIY" value="answer"> <span>Q3 - Q1</span></label><label><input type="radio" autocomplete="off" name="radio_HYRYIPOVIY" value=""> <span>Máximo - mínimo</span></label><label><input type="radio" autocomplete="off" name="radio_HYRYIPOVIY" value=""> <span>Media - mediana</span></label>
+<div id="radio_MIEGGVKIYW" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_MIEGGVKIYW" value=""> <span>Q1 - Q3</span></label><label><input type="radio" autocomplete="off" name="radio_MIEGGVKIYW" value="answer"> <span>Q3 - Q1</span></label><label><input type="radio" autocomplete="off" name="radio_MIEGGVKIYW" value=""> <span>Máximo - mínimo</span></label><label><input type="radio" autocomplete="off" name="radio_MIEGGVKIYW" value=""> <span>Media - mediana</span></label>
 </div>
 Un CV de 45% en el peso de frutos de cacao entre parcelas indica:
-<div id="radio_AGNIGWAUEM" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_AGNIGWAUEM" value=""> <span>Muy baja variabilidad</span></label><label><input type="radio" autocomplete="off" name="radio_AGNIGWAUEM" value=""> <span>Variabilidad moderada</span></label><label><input type="radio" autocomplete="off" name="radio_AGNIGWAUEM" value="answer"> <span>Muy alta variabilidad</span></label><label><input type="radio" autocomplete="off" name="radio_AGNIGWAUEM" value=""> <span>Distribución simétrica</span></label>
+<div id="radio_IOZVFKTNUZ" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_IOZVFKTNUZ" value=""> <span>Muy baja variabilidad</span></label><label><input type="radio" autocomplete="off" name="radio_IOZVFKTNUZ" value=""> <span>Variabilidad moderada</span></label><label><input type="radio" autocomplete="off" name="radio_IOZVFKTNUZ" value="answer"> <span>Muy alta variabilidad</span></label><label><input type="radio" autocomplete="off" name="radio_IOZVFKTNUZ" value=""> <span>Distribución simétrica</span></label>
 </div>
 La media ponderada difiere de la media simple cuando:
-<div id="radio_ORYRKKFAPS" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_ORYRKKFAPS" value=""> <span>Los datos tienen valores atípicos</span></label><label><input type="radio" autocomplete="off" name="radio_ORYRKKFAPS" value="answer"> <span>Las observaciones tienen pesos o importancias diferentes</span></label><label><input type="radio" autocomplete="off" name="radio_ORYRKKFAPS" value=""> <span>Los datos son ordinales</span></label><label><input type="radio" autocomplete="off" name="radio_ORYRKKFAPS" value=""> <span>La distribución es sesgada</span></label>
+<div id="radio_CBHTIWQZGG" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_CBHTIWQZGG" value=""> <span>Los datos tienen valores atípicos</span></label><label><input type="radio" autocomplete="off" name="radio_CBHTIWQZGG" value="answer"> <span>Las observaciones tienen pesos o importancias diferentes</span></label><label><input type="radio" autocomplete="off" name="radio_CBHTIWQZGG" value=""> <span>Los datos son ordinales</span></label><label><input type="radio" autocomplete="off" name="radio_CBHTIWQZGG" value=""> <span>La distribución es sesgada</span></label>
 </div>
 </div>
 </div>
@@ -3799,6 +3952,30 @@ eyJjb250ZW50cyI6W119
 <script type="vfs-file">
 W10=
 </script>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-illowsky2023statistics" class="csl-entry" role="listitem">
+Illowsky, B., y Dean, S. (2023). <em>Introductory statistics 2e</em>. OpenStax. <a href="https://openstax.org/details/books/introductory-statistics-2e">https://openstax.org/details/books/introductory-statistics-2e</a>
+</div>
+<div id="ref-inestroza2026tomate" class="csl-entry" role="listitem">
+Inestroza-Lizardo, C., Torres Zavala, A. Y., Castellanos Reyes, K. M., Sánchez-Rosales, F. E., Navarrete, O., Velásquez Meza, E. A., y Gómez Gómez, H. (2026). Preferences and purchasing behaviors of <span>Honduran</span> consumers toward fresh market tomatoes. <em>Food and Humanity</em>, <em>6</em>, 101184. <a href="https://doi.org/10.1016/j.foohum.2026.101184">https://doi.org/10.1016/j.foohum.2026.101184</a>
+</div>
+<div id="ref-marzall2026frutapan" class="csl-entry" role="listitem">
+Marzall Amaral, R., Christophe, A. S., Toussaint, M. N., Angulo Sandoval, G., y Navarrete Carreño, O. (2026). Valor nutricional de la fruta pan (<span>Artocarpus altilis</span>) y sus componentes en dos estadios de maduración para rumiantes. <em>Archivos Latinoamericanos de Producción Animal</em>, <em>34</em>(1), 65-74. <a href="https://doi.org/10.53588/alpa.340106">https://doi.org/10.53588/alpa.340106</a>
+</div>
+<div id="ref-nist-quantitative" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. (s.&nbsp;f.). <em>Quantitative techniques</em>. Recuperado 14 de diciembre de 2026, de <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm">https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm</a>
+</div>
+<div id="ref-posit-projects" class="csl-entry" role="listitem">
+Posit. (s.&nbsp;f.). <em><span>RStudio</span> projects</em>. Recuperado 14 de diciembre de 2026, de <a href="https://docs.posit.co/ide/user/ide/guide/code/projects.html">https://docs.posit.co/ide/user/ide/guide/code/projects.html</a>
+</div>
+<div id="ref-tukey1977eda" class="csl-entry" role="listitem">
+Tukey, J. W. (1977). <em>Exploratory data analysis</em>. Addison-Wesley. <a href="https://discover.library.unt.edu/catalog/b1229161">https://discover.library.unt.edu/catalog/b1229161</a>
+</div>
+<div id="ref-wickham2016ggplot2" class="csl-entry" role="listitem">
+Wickham, H. (2016). <em><span>ggplot2</span>: Elegant graphics for data analysis</em> (2.ª ed.). Springer. <a href="https://doi.org/10.1007/978-3-319-24277-4">https://doi.org/10.1007/978-3-319-24277-4</a>
+</div>
+</div>
+</section>
 </section>
 
 </main> <!-- /main -->

@@ -374,6 +374,7 @@ window.Quarto = {
   <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a>
   <ul>
   <li><a href="#practica-importacion-arroz" id="toc-practica-importacion-arroz" class="nav-link" data-scroll-target="#practica-importacion-arroz">Práctica guiada. Importar datos de rendimiento de arroz</a></li>
+  <li><a href="#practica-mombasa-spad" id="toc-practica-mombasa-spad" class="nav-link" data-scroll-target="#practica-mombasa-spad">Práctica guiada. Resumir lecturas SPAD en pasto Mombasa</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -429,7 +430,7 @@ window.Quarto = {
 <p>Cuando se instala R por defecto vienen incorporados <em>paquetes</em> que permiten importar datos, ajustar y evaluar modelos, realizar gráficos. Mas, es posible añadir funcionalidades a R instalando y cargando nuevos <em>paquetes</em>. Un <em>paquete</em> es una colección de funciones de R, datos y código compilado en un formato bien definido, creado para agregar alguna funcionalidad específica (<span class="citation" data-cites="contributors_packages_2020">Data Carpentry (<a href="references.html#ref-contributors_packages_2020" role="doc-biblioref">2020</a>)</span>). En la actualidad existen más de 20000 paquetes (y creciendo) para todo tipo de análisis estadístico; gran parte de los nuevos resultados o metodologías estadísticas publicadas en revistas de investigación generalmente son desarrolladas en paquetes de R, lo que facilita el acceso a técnicas estadísticas recientes.</p>
 <section id="sec-histR" class="level3" data-number="1.2.1">
 <h3 data-number="1.2.1" class="anchored" data-anchor-id="sec-histR"><span class="header-section-number">1.2.1</span> Una breve historia de R</h3>
-<p>R tiene sus raíces en el lenguaje <strong>S</strong>, desarrollado en los Laboratorios Bell (AT&amp;T) por <strong>John Chambers</strong> y colegas a partir de 1976, para facilitar el análisis estadístico. En 1992, <strong>Ross Ihaka</strong> y <strong>Robert Gentleman</strong> de la Universidad de Auckland (Nueva Zelanda) comenzaron a desarrollar R como una implementación libre y abierta de S. El nombre “R” hace referencia, en parte, a las iniciales de sus creadores.</p>
+<p>R tiene sus raíces en el lenguaje <strong>S</strong>, desarrollado en los Laboratorios Bell (AT&amp;T) por <strong>John Chambers</strong> y colegas a partir de 1976, para facilitar el análisis estadístico. En 1992, <strong>Ross Ihaka</strong> y <strong>Robert Gentleman</strong> de la Universidad de Auckland (Nueva Zelanda) comenzaron a desarrollar R como una implementación libre y abierta de S. El nombre “R” hace referencia, en parte, a las iniciales de sus creadores <span class="citation" data-cites="ihaka1996r">(<a href="references.html#ref-ihaka1996r" role="doc-biblioref">Ihaka y Gentleman, 1996</a>)</span>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -490,7 +491,7 @@ Tip
 <section id="rstudio" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="rstudio"><span class="header-section-number">1.3</span> RStudio</h2>
 <p>La interfaz de R es muy básica y para personas interesadas (u obligadas) a aprender este lenguaje de programación que no están familiarizados con algún otro lenguaje, usar esta interfaz puede resultar frustrante al punto de querer desistir de aprender R. RStudio es un entorno de desarrollo integrado (IDE) gratuito y de código abierto para R. Incluye una consola, un editor de resaltado de sintaxis que admite la ejecución directa de código, así como herramientas para la graficación, revisar el historial, gestionar conexiones, la depuración del código y la gestión del espacio o directorio de trabajo (<span class="citation" data-cites="navar2019">Navarrete y Chávez (<a href="references.html#ref-navar2019" role="doc-biblioref">2019</a>)</span>).</p>
-<p>En <span class="citation" data-cites="mcconville_statistical">Ismay (<a href="references.html#ref-mcconville_statistical" role="doc-biblioref">2022</a>)</span> se hace una analogía interesante en la que se menciona que R se puede entender como el motor de un vehículo, mientras que RStudio es el tablero del vehículo que permite tener a la mano todas las funcionalidades del mismo.</p>
+<p><span class="citation" data-cites="mcconville_statistical">Ismay y Kim (<a href="references.html#ref-mcconville_statistical" role="doc-biblioref">2020</a>)</span> comparan R con el motor de un vehículo y RStudio con el tablero desde el que se controla.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1029,7 +1030,7 @@ Tip
 </section>
 <section id="sec-especiales" class="level3" data-number="1.6.4">
 <h3 data-number="1.6.4" class="anchored" data-anchor-id="sec-especiales"><span class="header-section-number">1.6.4</span> Valores especiales en R</h3>
-<p>En R existen cuatro valores especiales que aparecen con frecuencia en el análisis de datos reales:</p>
+<p>En R existen cuatro valores especiales que aparecen con frecuencia en el análisis de datos reales <span class="citation" data-cites="venables-rintro">(<a href="references.html#ref-venables-rintro" role="doc-biblioref">Venables et&nbsp;al., s.&nbsp;f.</a>)</span>:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 11%">
@@ -1229,7 +1230,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiYWx0dXJhc19naXIgPC0gYygx
 </section>
 <section id="coerción-implícita-y-explícita" class="level3" data-number="1.6.6">
 <h3 data-number="1.6.6" class="anchored" data-anchor-id="coerción-implícita-y-explícita"><span class="header-section-number">1.6.6</span> Coerción implícita y explícita</h3>
-<p>Cuando en un vector se mezclan objetos de distintas clases, ocurre la <em>coerción implícita</em> de tal forma que todos los elementos en el vector se convierten a elementos de la misma clase. Para verificar la clase de un vector usamos la función <code>class()</code>.</p>
+<p>Cuando en un vector se mezclan objetos de distintas clases, ocurre la <em>coerción implícita</em> de tal forma que todos los elementos en el vector se convierten a elementos de la misma clase. Para verificar la clase de un vector usamos la función <code>class()</code> <span class="citation" data-cites="venables-rintro">(<a href="references.html#ref-venables-rintro" role="doc-biblioref">Venables et&nbsp;al., s.&nbsp;f.</a>)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>v6 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">3.14</span>, <span class="st">"x"</span>)</span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(v6)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1749,7 +1750,7 @@ Tip
 </section>
 <section id="r-base-vs-tidyverse" class="level2" data-number="1.7">
 <h2 data-number="1.7" class="anchored" data-anchor-id="r-base-vs-tidyverse"><span class="header-section-number">1.7</span> R base vs tidyverse</h2>
-<p>A lo largo de este libro utilizaremos principalmente el <strong>tidyverse</strong>. Sin embargo, es útil entender qué se considera <em>R base</em> y cómo se compara con el enfoque tidyverse, porque en la práctica ambos conviven.</p>
+<p>A lo largo de este libro utilizaremos principalmente el <strong>tidyverse</strong>. Sin embargo, es útil entender qué se considera <em>R base</em> y cómo se compara con el enfoque tidyverse, porque en la práctica ambos conviven <span class="citation" data-cites="wickham2023r4ds">(<a href="references.html#ref-wickham2023r4ds" role="doc-biblioref">Wickham et&nbsp;al., 2023</a>)</span>.</p>
 <section id="dos-estilos-un-mismo-lenguaje" class="level3" data-number="1.7.1">
 <h3 data-number="1.7.1" class="anchored" data-anchor-id="dos-estilos-un-mismo-lenguaje"><span class="header-section-number">1.7.1</span> Dos estilos, un mismo lenguaje</h3>
 <ul>
@@ -1772,7 +1773,7 @@ Tip
 </section>
 <section id="sec-pipe" class="level3" data-number="1.7.2">
 <h3 data-number="1.7.2" class="anchored" data-anchor-id="sec-pipe"><span class="header-section-number">1.7.2</span> El operador pipe <code>|&gt;</code></h3>
-<p>El operador <strong>pipe</strong> (<code>|&gt;</code>, introducido en R 4.1) permite encadenar operaciones de forma legible, pasando el resultado de una expresión como primer argumento de la siguiente. Es equivalente a decir “y luego…”.</p>
+<p>El operador <strong>pipe</strong> (<code>|&gt;</code>, introducido en R 4.1) permite encadenar operaciones de forma legible, pasando el resultado de una expresión como primer argumento de la siguiente. Es equivalente a decir “y luego…” <span class="citation" data-cites="wickham2023r4ds">(<a href="references.html#ref-wickham2023r4ds" role="doc-biblioref">Wickham et&nbsp;al., 2023</a>)</span>.</p>
 <p><strong>Sin pipe:</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb150"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb150-1"><a href="#cb150-1" aria-hidden="true" tabindex="-1"></a>datos_finca <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
@@ -2061,7 +2062,7 @@ Importante
 </section>
 <section id="sec-importexcel" class="level3" data-number="1.8.2">
 <h3 data-number="1.8.2" class="anchored" data-anchor-id="sec-importexcel"><span class="header-section-number">1.8.2</span> Importar desde Excel</h3>
-<p>El paquete <code>readxl</code> permite leer archivos <code>.xlsx</code> y <code>.xls</code> directamente desde R.</p>
+<p>El paquete <code>readxl</code> permite leer archivos <code>.xlsx</code> y <code>.xls</code> directamente desde R <span class="citation" data-cites="readxl-excel">(<a href="references.html#ref-readxl-excel" role="doc-biblioref"><span class="nocase">readxl</span>, s.&nbsp;f.</a>)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb179"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb179-1"><a href="#cb179-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
 <span id="cb179-2"><a href="#cb179-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2098,7 +2099,7 @@ Tip
 <ol type="1">
 <li>Mantenga <code>parcela</code> como texto para conservar códigos como <code>"01"</code>. Identifique la fila duplicada y la parcela con altura faltante.</li>
 <li>Elimine el duplicado exacto y convierta la fecha a clase <code>Date</code>. Verifique que la tabla de asignación tenga un solo registro por parcela.</li>
-<li>Una las tablas por <code>parcela</code>. Compare el número de filas antes y después. ¿Qué parcela quedó sin tratamiento registrado y cuál quedó sin altura?</li>
+<li>Una las tablas por <code>parcela</code> con <code>left_join()</code> para conservar todas las mediciones de la tabla izquierda <span class="citation" data-cites="dplyr-joins">(<a href="references.html#ref-dplyr-joins" role="doc-biblioref"><span class="nocase">dplyr</span>, s.&nbsp;f.</a>)</span>. Compare el número de filas antes y después. ¿Qué parcela quedó sin tratamiento registrado y cuál quedó sin altura?</li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb180"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb180-1"><a href="#cb180-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -2153,7 +2154,7 @@ Tip
 <p>En capítulos posteriores ajustaremos modelos (por ejemplo, regresión y ANOVA). En R, los resultados de un modelo suelen almacenarse como un <strong>objeto</strong> con mucha información interna (coeficientes, residuos, valores ajustados, etc.). Muy frecuentemente, estos objetos se comportan como <strong>listas</strong> (o contienen componentes tipo lista).</p>
 <section id="fórmulas-en-r" class="level3" data-number="1.10.1">
 <h3 data-number="1.10.1" class="anchored" data-anchor-id="fórmulas-en-r"><span class="header-section-number">1.10.1</span> Fórmulas en R</h3>
-<p>En R, muchos modelos se especifican con una <strong>fórmula</strong> del tipo:</p>
+<p>En R, muchos modelos se especifican con una <strong>fórmula</strong> del tipo <span class="citation" data-cites="venables-rintro">(<a href="references.html#ref-venables-rintro" role="doc-biblioref">Venables et&nbsp;al., s.&nbsp;f.</a>)</span>:</p>
 <ul>
 <li><code>y ~ x</code> (respuesta <code>y</code> explicada por <code>x</code>)</li>
 <li><code>y ~ x1 + x2</code> (dos predictores)</li>
@@ -2397,6 +2398,7 @@ La expresión <code>x |&gt; mean()</code> es equivalente a:
 <li>Importe e inspeccione los datos del <a href="#practica-importacion-arroz">ejercicio de rendimiento de arroz</a>.</li>
 <li>Cree un <em>tibble</em> con datos de tres cultivos (nombre, rendimiento, área) y use el pipe <code>|&gt;</code> para filtrar solo los cultivos con rendimiento mayor a 3000 kg/ha.</li>
 <li>Cree un vector de rendimientos de 10 parcelas y calcule: media, mediana, desviación estándar, valor mínimo y máximo usando las funciones apropiadas de R.</li>
+<li>Resuma las lecturas de clorofila en la <a href="#practica-mombasa-spad">práctica de pasto Mombasa</a>.</li>
 </ol>
 <section id="practica-importacion-arroz" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="practica-importacion-arroz">Práctica guiada. Importar datos de rendimiento de arroz</h3>
@@ -2466,6 +2468,69 @@ V1 V2 V3 V4
 </div>
 </div>
 </div>
+</section>
+<section id="practica-mombasa-spad" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practica-mombasa-spad">Práctica guiada. Resumir lecturas SPAD en pasto Mombasa</h3>
+<p>En un estudio sobre pasto Mombasa se usaron lecturas SPAD para estimar la concentración de nitrógeno <span class="citation" data-cites="amaral2026mombasa">(<a href="references.html#ref-amaral2026mombasa" role="doc-biblioref">Amaral et&nbsp;al., 2026</a>)</span>. En el archivo <a href="datos/mombasa_spad.csv" download="mombasa_spad.csv">mombasa_spad.csv</a>, la columna <code>Cloro</code> contiene las lecturas SPAD. Cada fila corresponde a una lectura y la combinación de <code>Treatment</code>, <code>Repetition</code> y <code>Period</code> identifica la muestra en su periodo.</p>
+<ol type="1">
+<li>Importe el archivo y cuente las filas por periodo.</li>
+<li>Seleccione el primer periodo. Cuente cuántas lecturas hay por muestra y compruebe si todas tienen el mismo número de lecturas.</li>
+<li>Calcule el SPAD promedio por muestra y compruebe que la tabla resultante tiene una sola fila por combinación de tratamiento y repetición.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución comentada
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb206"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb206-1"><a href="#cb206-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb206-2"><a href="#cb206-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb206-3"><a href="#cb206-3" aria-hidden="true" tabindex="-1"></a>mombasa <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datos/mombasa_spad.csv"</span>)</span>
+<span id="cb206-4"><a href="#cb206-4" aria-hidden="true" tabindex="-1"></a>mombasa <span class="sc">|&gt;</span> <span class="fu">count</span>(Period)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Period   n
+1      1 300
+2      2 300</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb208"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb208-1"><a href="#cb208-1" aria-hidden="true" tabindex="-1"></a>spad_muestra <span class="ot">&lt;-</span> mombasa <span class="sc">|&gt;</span></span>
+<span id="cb208-2"><a href="#cb208-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Period <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb208-3"><a href="#cb208-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Treatment, Repetition) <span class="sc">|&gt;</span></span>
+<span id="cb208-4"><a href="#cb208-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">lecturas =</span> <span class="fu">n</span>(), <span class="at">spad_medio =</span> <span class="fu">mean</span>(Cloro), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb208-5"><a href="#cb208-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb208-6"><a href="#cb208-6" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(spad_muestra<span class="sc">$</span>lecturas)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ 5 
+60 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb210"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb210-1"><a href="#cb210-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(spad_muestra)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 60</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb212"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb212-1"><a href="#cb212-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(spad_muestra)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  Treatment Repetition lecturas spad_medio
+  &lt;chr&gt;          &lt;int&gt;    &lt;int&gt;      &lt;dbl&gt;
+1 T0                 1        5       29.6
+2 T0                 2        5       48.3
+3 T0                 3        5       31.3
+4 T0                 4        5       36.6
+5 T0                 5        5       34.1
+6 T0                 6        5       38.2</code></pre>
+</div>
+</div>
+<p>El primer periodo contiene 300 lecturas repartidas en 60 muestras con cinco lecturas cada una. La tabla resumida tiene 60 filas. En el capítulo de regresión se retoma el promedio SPAD por muestra para relacionarlo con la concentración de nitrógeno.</p>
+</div>
+</div>
+</div>
 
 
 
@@ -2490,17 +2555,35 @@ WyJkYXRvcy9hcnJvel9kYmNhLmNzdiJd
 <div id="ref-agwu_using_2018" class="csl-entry" role="listitem">
 Agwu, N., y Bialas, P. (2018). <em>Using <span>R</span>/<span>R</span> <span>Studio</span> <span>In</span> <span>An</span> <span>Introductory</span> <span>Statistics</span> <span>Course</span></em>. <em>10</em>(3).
 </div>
+<div id="ref-amaral2026mombasa" class="csl-entry" role="listitem">
+Amaral, R. M., Espino, B. E., Francisco, F. E. M., Navarrete, O., y Castro, C. S. (2026). Non-Destructive Estimation of Nitrogen and Crude Protein in <span>Mombasa</span> Grass Using Morphometry, Colorimetry, and Spectrophotometry. <em>Nitrogen</em>, <em>7</em>(1), 15. <a href="https://doi.org/10.3390/nitrogen7010015">https://doi.org/10.3390/nitrogen7010015</a>
+</div>
 <div id="ref-contributors_packages_2020" class="csl-entry" role="listitem">
 Data Carpentry. (2020). Packages and libraries. En <em>Introduction to R</em>. Harvard Chan Bioinformatics Core (HBC). <a href="https://hbctraining.github.io/Intro-to-R-flipped/lessons/04_introR_packages.html">https://hbctraining.github.io/Intro-to-R-flipped/lessons/04_introR_packages.html</a>
 </div>
+<div id="ref-dplyr-joins" class="csl-entry" role="listitem">
+<span class="nocase">dplyr</span>. (s.&nbsp;f.). <em>Mutating joins</em>. Recuperado 14 de diciembre de 2026, de <a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">https://dplyr.tidyverse.org/reference/mutate-joins.html</a>
+</div>
+<div id="ref-ihaka1996r" class="csl-entry" role="listitem">
+Ihaka, R., y Gentleman, R. (1996). <span>R</span>: A language for data analysis and graphics. <em>Journal of Computational and Graphical Statistics</em>, <em>5</em>(3), 299-314. <a href="https://doi.org/10.1080/10618600.1996.10474713">https://doi.org/10.1080/10618600.1996.10474713</a>
+</div>
 <div id="ref-mcconville_statistical" class="csl-entry" role="listitem">
-Ismay, A. Y., Chester and Kim. (2022). <em>Statistical <span>Inference</span> via <span>Data</span> <span>Science</span></em>. <a href="https://moderndive.com/index.html">https://moderndive.com/index.html</a>
+Ismay, C., y Kim, A. Y. (2020). <em>Statistical inference via data science: A <span>ModernDive</span> into <span>R</span> and the tidyverse</em>. Chapman; Hall/CRC. <a href="https://ci.nii.ac.jp/ncid/BD03583410?l=en">https://ci.nii.ac.jp/ncid/BD03583410?l=en</a>
 </div>
 <div id="ref-navar2019" class="csl-entry" role="listitem">
 Navarrete, O., y Chávez, M. (2019). <em>Estadística para <span>Contadores</span> y <span>Auditores</span> con <span>R</span></em>. Abya Yala.
 </div>
+<div id="ref-readxl-excel" class="csl-entry" role="listitem">
+<span class="nocase">readxl</span>. (s.&nbsp;f.). <em>Read <span>xls</span> and <span>xlsx</span> files</em>. Recuperado 14 de diciembre de 2026, de <a href="https://readxl.tidyverse.org/reference/read_excel.html">https://readxl.tidyverse.org/reference/read_excel.html</a>
+</div>
 <div id="ref-tucker_teaching_2022" class="csl-entry" role="listitem">
 Tucker, M. C., Shaw, S. T., Son, J. Y., y Stigler, J. W. (2022). Teaching <span>Statistics</span> and <span>Data</span> <span>Analysis</span> with <span>R</span>. <em>Journal of Statistics and Data Science Education</em>, 1-15. <a href="https://doi.org/10.1080/26939169.2022.2089410">https://doi.org/10.1080/26939169.2022.2089410</a>
+</div>
+<div id="ref-venables-rintro" class="csl-entry" role="listitem">
+Venables, W. N., Smith, D. M., y R Core Team. (s.&nbsp;f.). <em>An introduction to <span>R</span></em>. Recuperado 14 de diciembre de 2026, de <a href="https://cran.r-project.org/doc/manuals/r-release/R-intro.html">https://cran.r-project.org/doc/manuals/r-release/R-intro.html</a>
+</div>
+<div id="ref-wickham2023r4ds" class="csl-entry" role="listitem">
+Wickham, H., Çetinkaya-Rundel, M., y Grolemund, G. (2023). <em><span>R</span> for data science: Import, tidy, transform, visualize, and model data</em> (2.ª ed.). O’Reilly Media. <a href="https://r4ds.hadley.nz/">https://r4ds.hadley.nz/</a>
 </div>
 </div>
 </section>

@@ -40,7 +40,7 @@ Los dos problemas citados serán abordados en este capítulo. El primero en la @
 
 ## Intervalos de Confianza {#sec-ic}
 
-Un *estimador puntual* de un parámetro $\theta$ es un número $\hat{\theta}$ de un estadístico $\hat{\Theta}$ que puede ser considerado un valor que se aproxima a $\theta$. Por ejemplo, $\bar{x}$ calculado de una muestra de tamaño $n$ es un estimador puntual del parámetro poblacional $\mu$. Debido a que un estimador puntual es un simple número, no da información por sí solo sobre la precisión y la confiabilidad de la estimación.
+Un *estimador puntual* de un parámetro $\theta$ es un número $\hat{\theta}$ de un estadístico $\hat{\Theta}$ que puede ser considerado un valor que se aproxima a $\theta$. Por ejemplo, $\bar{x}$ calculado de una muestra de tamaño $n$ es un estimador puntual del parámetro poblacional $\mu$. Debido a que un estimador puntual es un simple número, no da información por sí solo sobre la precisión y la confiabilidad de la estimación [@illowsky2023statistics].
 
 En cualquier estimación de un parámetro habrá un error asociado. Lo que se espera de un estimador es que sea **insesgado** (que en promedio no se aleje del parámetro) y **eficiente** (que tenga poca variabilidad entre muestras).
 
@@ -55,7 +55,7 @@ El *margen de error* cuantifica cuán preciso es nuestro cálculo, basado en la 
 ### Interpretación de un intervalo de confianza
 
 ::: {.callout-important title="Interpretación correcta de un IC"}
-Un intervalo de confianza del $C\%$ **no** significa que existe un $C\%$ de probabilidad de que $\mu$ esté en ese intervalo (el parámetro es fijo, no aleatorio). La interpretación correcta es: **si construimos muchos intervalos con este procedimiento, el $C\%$ de ellos contendrá el valor real del parámetro**.
+Un intervalo de confianza del $C\%$ **no** significa que existe un $C\%$ de probabilidad de que $\mu$ esté en ese intervalo (el parámetro es fijo, no aleatorio). La interpretación correcta es: **si construimos muchos intervalos con este procedimiento, el $C\%$ de ellos contendrá el valor real del parámetro** [@illowsky2023statistics].
 :::
 
 Por ejemplo, en la @fig-ic se muestran 100 intervalos construidos con el $95\%$ de confianza para el promedio poblacional. Los intervalos en celeste contienen el valor real del parámetro; los intervalos en rojo no lo contienen. Se puede verificar que exactamente 5 intervalos (el 5%) no contienen el valor real, lo que implica que el 95% sí lo contiene.
@@ -206,7 +206,7 @@ cat("IC 95%:", round(resultado$conf.int, 2), "kg/ha\n")
 
 ### Intervalo de confianza para una proporción
 
-Si $X$ unidades de las $n$ observadas presentan una característica, $\hat p=X/n$ estima la proporción poblacional $\pi$. Para observaciones independientes y una probabilidad común, el conteo se modela con la @sec-binomial.
+Si $X$ unidades de las $n$ observadas presentan una característica, $\hat p=X/n$ estima la proporción poblacional $\pi$. Para observaciones independientes y una probabilidad común, el conteo se modela con la @sec-binomial [@illowsky2023statistics].
 
 El **intervalo de Wald** usa una aproximación normal y un error estándar calculado con $\hat p$:
 
@@ -594,7 +594,7 @@ viewof tipo_ph  = Inputs.radio(["bilateral (≠)", "cola derecha (>)", "cola izq
 
 ### Significancia, tamaño del efecto y potencia de la prueba
 
-Los investigadores generalmente buscan resultados "significativos". Es importante entender que en estadística, **significativo** no equivale a *importante* o *relevante*. Algo puede ser estadísticamente significativo pero carecer de relevancia práctica.
+Los investigadores generalmente buscan resultados "significativos". Es importante entender que en estadística, **significativo** no equivale a *importante* o *relevante*. Algo puede ser estadísticamente significativo pero carecer de relevancia práctica [@wasserstein2016p].
 
 #### Tamaño del efecto
 
@@ -673,7 +673,7 @@ power.t.test(
 
 ### El valor $p$ {#sec-pvalor}
 
-El **valor $p$** es la probabilidad, calculada suponiendo que $H_0$ es cierta, de obtener un valor del estadístico de prueba tan o más extremo que el observado en la muestra.
+El **valor $p$** es la probabilidad, calculada suponiendo que $H_0$ es cierta, de obtener un valor del estadístico de prueba tan o más extremo que el observado en la muestra [@wasserstein2016p].
 
 ::: callout-important
 - Si $p < \alpha$: se rechaza $H_0$.
@@ -788,6 +788,8 @@ fisher.test(germinacion)
 
 Reporte la proporción estimada en cada grupo y la diferencia en puntos porcentuales junto con el valor $p$. La misma lógica se aplica al @exr-inf4.
 
+Si las dos respuestas provienen de la misma persona o unidad, deben mantenerse emparejadas. La [práctica sobre canales de compra](#practica-tomate-pareado) muestra cómo comparar dos proporciones en ese caso.
+
 ## Ejercicios {.unnumbered}
 
 ::: {#exr-inf1}
@@ -899,3 +901,36 @@ c. Dentro del grupo con implante, ¿la proporción de novillas que **quedaron pr
 d. ¿Difiere la proporción de preñez entre tratamientos? Aplique la prueba exacta bilateral de Fisher con `fisher.test()` a la tabla de la primera parte. Calcule las proporciones por grupo y su diferencia en puntos porcentuales (T1 menos T0).
 e. Repita la comparación bilateral tomando la ausencia de preñez como evento. ¿Qué cambia en las proporciones y en su diferencia? ¿Qué ocurre con el valor *p* y por qué?
 f. Entregue la tabla, un gráfico de proporciones por tratamiento y una conclusión que responda las preguntas a un nivel de significancia del 5 %.
+
+### ¿Las mismas personas valoran igual el mercado municipal y el supermercado? {#practica-tomate-pareado .unnumbered}
+
+En la encuesta de consumo de tomate en Honduras, cada persona valoró ambos canales de compra @inestroza2026tomate. El archivo [tomate_valoracion_pareada.csv](datos/tomate_valoracion_pareada.csv){download="tomate_valoracion_pareada.csv"} conserva un par de respuestas por persona. Clasifique como positiva una respuesta «Aceptable» o «Muy aceptable». La pregunta es si las dos proporciones marginales de valoraciones positivas son iguales.
+
+1. Construya una tabla de 2 × 2 con la valoración positiva o no positiva de cada canal. Identifique los pares discordantes, es decir, las personas que dieron una valoración positiva a un solo canal.
+2. Calcule el porcentaje de valoraciones positivas para cada canal y la diferencia en puntos porcentuales, mercado municipal menos supermercado.
+3. Aplique la prueba exacta de McNemar [@mcnemar1947paired; @fagerland2013paired]. Bajo la hipótesis de igualdad de proporciones, las dos clases de pares discordantes son igualmente probables. Use `binom.test()` para contrastar si, entre esos pares, la proporción que valoró positivamente solo el mercado municipal es 0,5. Explique qué aporta conservar el par de respuestas de cada persona.
+
+::: {.callout-note collapse="true"}
+### Solución comentada
+
+```{r}
+#| label: sol-tomate-pareado
+valoracion_tomate <- readr::read_csv(
+  "datos/tomate_valoracion_pareada.csv", show_col_types = FALSE
+)
+positivas <- c("Aceptable", "Muy aceptable")
+mercado <- valoracion_tomate$Mercadolocal %in% positivas
+supermercado <- valoracion_tomate$Supermercado %in% positivas
+
+table(Mercado = mercado, Supermercado = supermercado)
+round(100 * c(mercado = mean(mercado), supermercado = mean(supermercado),
+              diferencia_pp = mean(mercado) - mean(supermercado)), 1)
+
+solo_mercado <- sum(mercado & !supermercado)
+solo_super <- sum(!mercado & supermercado)
+prueba_canales <- binom.test(solo_mercado, solo_mercado + solo_super, p = 0.5)
+format.pval(prueba_canales$p.value, eps = 0.001)
+```
+
+El 70,8 % valoró positivamente el mercado municipal y el 34,3 %, el supermercado. La diferencia observada fue de 36,5 puntos porcentuales. Hubo 1 657 valoraciones positivas solo para el mercado municipal y 704 solo para el supermercado. Los pares concordantes contribuyen por igual a ambos porcentajes, por lo que la prueba se concentra en los discordantes. Bajo el supuesto de independencia entre personas, el contraste da `p < 0,001`. Los porcentajes describen a las personas encuestadas. Generalizar a otros consumidores requeriría justificar cómo se seleccionó la muestra.
+:::

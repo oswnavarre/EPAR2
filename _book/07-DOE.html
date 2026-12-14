@@ -61,7 +61,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -441,7 +461,7 @@ window.Quarto = {
 </section>
 <section id="introducción" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="introducción"><span class="header-section-number">9.2</span> Introducción</h2>
-<p>En investigación agrícola, las diferencias observadas entre tratamientos no siempre se deben exclusivamente al tratamiento que se desea evaluar. En un experimento de campo, variables como la fertilidad del suelo, la humedad, la sombra, la presencia de malezas, la presión de plagas o pequeñas variaciones en el manejo agronómico pueden influir sobre la respuesta observada. Por esta razón, para obtener conclusiones válidas no basta con aplicar tratamientos y comparar resultados: es necesario planificar cuidadosamente cómo se asignarán los tratamientos a las unidades experimentales y cómo se controlará la variabilidad natural del ambiente.</p>
+<p>En investigación agrícola, las diferencias observadas entre tratamientos no siempre se deben exclusivamente al tratamiento que se desea evaluar. En un experimento de campo, variables como la fertilidad del suelo, la humedad, la sombra, la presencia de malezas, la presión de plagas o pequeñas variaciones en el manejo agronómico pueden influir sobre la respuesta observada. Por esta razón, para obtener conclusiones válidas no basta con aplicar tratamientos y comparar resultados: es necesario planificar cuidadosamente cómo se asignarán los tratamientos a las unidades experimentales y cómo se controlará la variabilidad natural del ambiente <span class="citation" data-cites="gomez1984agricultural">(<a href="references.html#ref-gomez1984agricultural" role="doc-biblioref">Gomez y Gomez, 1984</a>)</span>.</p>
 <p>Supongamos que se desea comparar dos variedades de maíz: una variedad estándar ya conocida, a la que llamaremos V1, y una variedad nueva, a la que llamaremos V2. Una posibilidad aparentemente sencilla sería sembrar la mitad de un campo con V1 y la otra mitad con V2, manejar ambas zonas de la misma manera durante todo el ciclo y, al final, comparar el rendimiento obtenido. Si la variedad nueva produce un 20 % más que la variedad estándar, podría pensarse que V2 es superior. Sin embargo, esta conclusión no sería necesariamente correcta. La diferencia observada podría deberse, total o parcialmente, a otras causas:</p>
 <ul>
 <li>V2 pudo haberse sembrado en la parte del terreno con mejor fertilidad.</li>
@@ -502,7 +522,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>La pseudorreplicación ocurre cuando varias mediciones tomadas dentro de una misma unidad experimental se analizan como si fueran repeticiones independientes del tratamiento. Esto puede inflar artificialmente el tamaño de muestra y conducir a conclusiones incorrectas.</p>
+<p>La pseudorreplicación ocurre cuando varias mediciones tomadas dentro de una misma unidad experimental se analizan como si fueran repeticiones independientes del tratamiento. Esto puede inflar artificialmente el tamaño de muestra y conducir a conclusiones incorrectas <span class="citation" data-cites="hurlbert1984pseudo">(<a href="references.html#ref-hurlbert1984pseudo" role="doc-biblioref">Hurlbert, 1984</a>)</span>.</p>
 </div>
 </div>
 <p><strong>5. Variable respuesta</strong></p>
@@ -551,7 +571,7 @@ window.Quarto = {
 </section>
 <section id="sec-principios" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="sec-principios"><span class="header-section-number">9.4</span> Principios básicos del diseño experimental</h2>
-<p>En el diseño de experimentos, el <strong>control del error experimental</strong> consiste en reducir, en la mayor medida posible, la variabilidad de la respuesta que no se debe a los tratamientos estudiados. Para lograrlo, el diseño experimental se apoya en tres principios fundamentales: <strong>aleatorización, repetición y bloqueo</strong>.</p>
+<p>En el diseño de experimentos, el <strong>control del error experimental</strong> consiste en reducir, en la mayor medida posible, la variabilidad de la respuesta que no se debe a los tratamientos estudiados. Para lograrlo, el diseño experimental se apoya en tres principios fundamentales: <strong>aleatorización, repetición y bloqueo</strong> <span class="citation" data-cites="montgomery2019design">(<a href="references.html#ref-montgomery2019design" role="doc-biblioref">Montgomery, 2019</a>)</span>.</p>
 <section id="aleatorización" class="level3" data-number="9.4.1">
 <h3 data-number="9.4.1" class="anchored" data-anchor-id="aleatorización"><span class="header-section-number">9.4.1</span> Aleatorización</h3>
 <p>La aleatorización consiste en asignar los tratamientos al azar a las unidades experimentales. Su propósito principal es evitar sesgos sistemáticos y distribuir, de la forma más equilibrada posible, las fuentes desconocidas de variación entre los tratamientos.</p>
@@ -560,7 +580,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tratamientos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(tratamientos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "C" "A" "B"</code></pre>
+<pre><code>[1] "B" "A" "C"</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -853,7 +873,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 </section>
 <section id="sec-anova" class="level2" data-number="9.6">
 <h2 data-number="9.6" class="anchored" data-anchor-id="sec-anova"><span class="header-section-number">9.6</span> Análisis de Varianza (ANOVA, ANDEVA)</h2>
-<p>El <strong>An</strong>álisis <strong>De</strong> <strong>Va</strong>rianza o prueba ANOVA es una técnica utilizada para comparar las medias de más de dos grupos o tratamientos. Su lógica consiste en descomponer la variabilidad total observada en los datos en componentes atribuibles a distintas fuentes:</p>
+<p>El <strong>An</strong>álisis <strong>De</strong> <strong>Va</strong>rianza o prueba ANOVA es una técnica utilizada para comparar las medias de más de dos grupos o tratamientos. Su lógica consiste en descomponer la variabilidad total observada en los datos en componentes atribuibles a distintas fuentes <span class="citation" data-cites="montgomery2019design">(<a href="references.html#ref-montgomery2019design" role="doc-biblioref">Montgomery, 2019</a>)</span>:</p>
 <ul>
 <li>la variabilidad <strong>entre tratamientos</strong>, y</li>
 <li>la variabilidad <strong>dentro de tratamientos</strong> o <strong>error experimental</strong>.</li>
@@ -1148,7 +1168,7 @@ Tip
 </section>
 <section id="sec-supuestos-anova" class="level3" data-number="9.6.3">
 <h3 data-number="9.6.3" class="anchored" data-anchor-id="sec-supuestos-anova"><span class="header-section-number">9.6.3</span> Supuestos del ANOVA</h3>
-<p>Para que las conclusiones del ANOVA sean válidas, deben cumplirse los siguientes supuestos sobre los errores <span class="math inline">\(\epsilon_{ij}\)</span>:</p>
+<p>Para que las conclusiones del ANOVA sean válidas, deben cumplirse los siguientes supuestos sobre los errores <span class="math inline">\(\epsilon_{ij}\)</span> <span class="citation" data-cites="montgomery2019design">(<a href="references.html#ref-montgomery2019design" role="doc-biblioref">Montgomery, 2019</a>)</span>:</p>
 <ol type="1">
 <li><strong>Independencia</strong>. Los errores correspondientes a unidades experimentales independientes deben ser independientes. Las submuestras y las mediciones repetidas requieren identificar la unidad a la que pertenecen.</li>
 <li><strong>Normalidad</strong>: los errores siguen una distribución normal.</li>
@@ -1598,7 +1618,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 <section id="sec-pcm" class="level2" data-number="9.8">
 <h2 data-number="9.8" class="anchored" data-anchor-id="sec-pcm"><span class="header-section-number">9.8</span> Pruebas de comparaciones múltiples de medias</h2>
-<p>Elija las comparaciones que respondan a la pregunta del estudio. Los <strong>contrastes planificados</strong> se definen antes de revisar los resultados y se analizan según el plan del estudio. Para explorar pares después de la prueba global, use un procedimiento con control de multiplicidad que corresponda al objetivo, como Tukey para todos los pares o Dunnett para comparar con un control.</p>
+<p>Elija las comparaciones que respondan a la pregunta del estudio. Los <strong>contrastes planificados</strong> se definen antes de revisar los resultados y se analizan según el plan del estudio. Para explorar pares después de la prueba global, use un procedimiento con control de multiplicidad que corresponda al objetivo, como Tukey para todos los pares o Dunnett para comparar con un control <span class="citation" data-cites="montgomery2019design">(<a href="references.html#ref-montgomery2019design" role="doc-biblioref">Montgomery, 2019</a>)</span>.</p>
 <section id="contrastes-a-priori" class="level3" data-number="9.8.1">
 <h3 data-number="9.8.1" class="anchored" data-anchor-id="contrastes-a-priori"><span class="header-section-number">9.8.1</span> Contrastes <em>a priori</em></h3>
 <p>Los <strong>contrastes planificados</strong> se definen antes de observar los datos, con base en hipótesis sustentadas teóricamente.</p>
@@ -2175,7 +2195,7 @@ Tip
 </section>
 <section id="sec-dbca" class="level2" data-number="9.9">
 <h2 data-number="9.9" class="anchored" data-anchor-id="sec-dbca"><span class="header-section-number">9.9</span> Diseño de bloques completos al azar (DBCA)</h2>
-<p>El diseño de bloques completos al azar (DBCA) incorpora el principio de <strong>bloqueo</strong> para controlar una fuente de variación conocida. Este diseño es el más utilizado en experimentación agrícola de campo cuando existe heterogeneidad en el terreno.</p>
+<p>El diseño de bloques completos al azar (DBCA) incorpora el principio de <strong>bloqueo</strong> para controlar una fuente de variación conocida. Este diseño es el más utilizado en experimentación agrícola de campo cuando existe heterogeneidad en el terreno <span class="citation" data-cites="gomez1984agricultural">(<a href="references.html#ref-gomez1984agricultural" role="doc-biblioref">Gomez y Gomez, 1984</a>)</span>.</p>
 <section id="cuándo-usar-el-dbca" class="level3" data-number="9.9.1">
 <h3 data-number="9.9.1" class="anchored" data-anchor-id="cuándo-usar-el-dbca"><span class="header-section-number">9.9.1</span> ¿Cuándo usar el DBCA?</h3>
 <p>Se usa el DBCA cuando:</p>
@@ -2236,7 +2256,7 @@ Tabla&nbsp;9.6: Tabla ANOVA para el DBCA
 <tr class="odd">
 <td>Bloques</td>
 <td><span class="math inline">\(b-1\)</span></td>
-<td><span class="math inline">\(SCB = I\sum_{j=1}^b(\bar{y}_{.j}-\bar{y}_{..})^2\)</span></td>
+<td><span class="math inline">\(SCB = k\sum_{j=1}^b(\bar{y}_{.j}-\bar{y}_{..})^2\)</span></td>
 <td><span class="math inline">\(MCB\)</span></td>
 <td><span class="math inline">\(MCB/MCE\)</span></td>
 </tr>
@@ -2270,15 +2290,16 @@ Tabla&nbsp;9.6: Tabla ANOVA para el DBCA
 </section>
 <section id="eficiencia-relativa-del-dbca-respecto-al-dca" class="level3" data-number="9.9.5">
 <h3 data-number="9.9.5" class="anchored" data-anchor-id="eficiencia-relativa-del-dbca-respecto-al-dca"><span class="header-section-number">9.9.5</span> Eficiencia relativa del DBCA respecto al DCA</h3>
-<p>Cuando se aplica un DBCA, es útil calcular la <strong>eficiencia relativa</strong> (ER) para cuantificar cuánto más preciso es el DBCA respecto al DCA. Si la ER &gt; 1, el bloqueo fue beneficioso.</p>
+<p>En un DBCA completo y balanceado, con una observación por tratamiento en cada bloque, la <strong>eficiencia relativa</strong> (ER) estima cuánta precisión aportó el bloqueo a las comparaciones entre tratamientos. Se compara la varianza del error que se esperaría bajo un DCA con la estimada bajo el DBCA.</p>
 <p><span class="math display">\[
-ER = \frac{(b-1) \cdot MCB + b(k-1) \cdot MCE}{(bk-1) \cdot MCE_{DCA}}
+ER = \frac{\widehat{\sigma}^{2}_{DCA}}{MCE_{DBCA}}
 \]</span></p>
-<p>donde <span class="math inline">\(MCE_{DCA}\)</span> es la media cuadrática del error estimada como si el experimento hubiera sido un DCA:</p>
+<p>El cuadrado medio del error del DBCA, <span class="math inline">\(MCE_{DBCA}\)</span>, se obtiene de su tabla ANOVA. La varianza hipotética del DCA se estima con la variación entre bloques y la variación residual del mismo ensayo.</p>
 <p><span class="math display">\[
-MCE_{DCA} = \frac{(b-1) \cdot MCB + b(k-1) \cdot MCE}{bk - 1}
+\widehat{\sigma}^{2}_{DCA} = \frac{(b-1)MCB + b(k-1)MCE_{DBCA}}{bk-1}
 \]</span></p>
-<p>La función <code>summary()</code> del paquete <code>agricolae</code> al aplicar diseños con bloques reporta esta eficiencia.</p>
+<p>Aquí <span class="math inline">\(b\)</span> es el número de bloques, <span class="math inline">\(k\)</span> es el número de tratamientos y <span class="math inline">\(MCB\)</span> es el cuadrado medio de bloques. Los dos cuadrados medios se toman de la tabla ANOVA del DBCA. Ajustar un modelo que omite los bloques a las mismas observaciones da otro cuadrado medio residual. La fórmula anterior se deriva de comparar las dos formas de aleatorizar <span class="citation" data-cites="utoronto-block-efficiency">(<a href="references.html#ref-utoronto-block-efficiency" role="doc-biblioref">University of Toronto, Department of Statistical Sciences, s.&nbsp;f.</a>)</span>.</p>
+<p>Una ER mayor que 1 indica que el DBCA tuvo menor varianza estimada para comparar tratamientos con el mismo número de repeticiones. Una ER cercana a 1 indica poca diferencia. Una ER menor que 1 indica que, según esta estimación, el bloqueo no mejoró la precisión. El cálculo se ilustra en la <a href="#practica-arroz">práctica con variedades de arroz</a>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2289,7 +2310,7 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Un <span class="math inline">\(ER = 1.40\)</span> significa que se necesitarían un 40% más de repeticiones en el DCA para lograr la misma precisión que con el DBCA. Esto justifica el uso del bloqueo cuando existe heterogeneidad conocida en el material experimental.</p>
+<p>Una ER de 1,40 indica que, bajo condiciones comparables y tomando la varianza como medida de precisión, un DCA requeriría aproximadamente un 40 % más de repeticiones por tratamiento para igualar al DBCA.</p>
 </div>
 </div>
 </section>
@@ -2384,7 +2405,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 </tr>
 </tbody>
 </table>
-<p>En general, <strong>el DBCA es más eficiente que el DCA en condiciones de campo</strong>, ya que separa la variabilidad debida a los bloques del error experimental, reduciendo el error residual.</p>
+<p>El DBCA puede aumentar la precisión cuando los bloques agrupan unidades similares y captan una fuente relevante de variación. Incluir los bloques consume <span class="math inline">\(b-1\)</span> grados de libertad del error, por lo que conviene definirlos a partir del conocimiento del sitio y del material experimental.</p>
 </div>
 </div>
 </section>
@@ -2403,6 +2424,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 <ol start="3" type="1">
 <li>Ajuste el modelo con <code>aov()</code> e incluya la variedad y el bloque. Examine el gráfico de residuos frente a valores ajustados y el gráfico Q–Q. Describa qué puede evaluar con cada gráfico y cómo justifica la independencia a partir del diseño.</li>
 <li>Con <code>TukeyHSD()</code> compare los rendimientos de las variedades. Reporte la diferencia estimada entre V2 y V3, su intervalo de confianza simultáneo del 95 % y una conclusión de dos o tres oraciones. Indique qué limita la aplicación de este resultado a otras fincas.</li>
+<li>Use los cuadrados medios del ANOVA para calcular la eficiencia relativa del DBCA frente al DCA. Interprete el resultado en términos de la precisión de las comparaciones entre variedades en este ejemplo.</li>
 </ol>
 <div class="cell">
 <div>
@@ -2410,7 +2432,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 
 </div>
 <script type="webr-5-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiYXJyb3ogPC0gcmVhZC5jc3YoXCJkYXRvcy9hcnJvel9kYmNhLmNzdlwiKVxuYXJyb3okVmFyaWVkYWQgPC0gZmFjdG9yKGFycm96JFZhcmllZGFkKVxuYXJyb3okQmxvcXVlIDwtIGZhY3RvcihhcnJveiRCbG9xdWUpXG5cbnh0YWJzKH4gQmxvcXVlICsgVmFyaWVkYWQsIGRhdGEgPSBhcnJveilcblxuIyBFeHBsb3JlIGxvcyByZW5kaW1pZW50b3MgcG9yIGJsb3F1ZS5cbiMgQWp1c3RlIGVsIG1vZGVsbyB5IHJldmlzZSBsb3MgcmVzaWR1b3MuXG4jIENvbXBhcmUgbGFzIHZhcmllZGFkZXMuIn0=
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiYXJyb3ogPC0gcmVhZC5jc3YoXCJkYXRvcy9hcnJvel9kYmNhLmNzdlwiKVxuYXJyb3okVmFyaWVkYWQgPC0gZmFjdG9yKGFycm96JFZhcmllZGFkKVxuYXJyb3okQmxvcXVlIDwtIGZhY3RvcihhcnJveiRCbG9xdWUpXG5cbnh0YWJzKH4gQmxvcXVlICsgVmFyaWVkYWQsIGRhdGEgPSBhcnJveilcblxuIyBFeHBsb3JlIGxvcyByZW5kaW1pZW50b3MgcG9yIGJsb3F1ZS5cbiMgQWp1c3RlIGVsIG1vZGVsbyB5IHJldmlzZSBsb3MgcmVzaWR1b3MuXG4jIENvbXBhcmUgbGFzIHZhcmllZGFkZXMuXG4jIENhbGN1bGUgbGEgZWZpY2llbmNpYSByZWxhdGl2YSBhIHBhcnRpciBkZSBsYSB0YWJsYSBBTk9WQS4ifQ==
 </script>
 </div>
 </div>
@@ -2508,6 +2530,24 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <p>Use el primer gráfico para buscar patrones en los residuos y cambios en su dispersión. El gráfico Q–Q ayuda a valorar si los residuos son compatibles con una distribución normal, con poca información en un ensayo tan pequeño. Para evaluar la independencia, revise la asignación al azar, la posible influencia entre parcelas y la forma en que se midió el rendimiento.</p>
 <p>En este ejemplo, V2 rindió en promedio 1,27 t/ha más que V3. El intervalo simultáneo excluye cero. El ejercicio usa datos simulados de un solo lote y sirve para practicar la interpretación de un ensayo en bloques.</p>
+<p><strong>Eficiencia relativa del bloqueo</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>tabla_arroz <span class="ot">&lt;-</span> <span class="fu">anova</span>(mod_arroz)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">nlevels</span>(arroz<span class="sc">$</span>Bloque)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">nlevels</span>(arroz<span class="sc">$</span>Variedad)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>mcb <span class="ot">&lt;-</span> tabla_arroz[<span class="st">"Bloque"</span>, <span class="st">"Mean Sq"</span>]</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>mce_dbca <span class="ot">&lt;-</span> tabla_arroz[<span class="st">"Residuals"</span>, <span class="st">"Mean Sq"</span>]</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>var_dca <span class="ot">&lt;-</span> ((b <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> mcb <span class="sc">+</span> b <span class="sc">*</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> mce_dbca) <span class="sc">/</span> (b <span class="sc">*</span> k <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>er_arroz <span class="ot">&lt;-</span> var_dca <span class="sc">/</span> mce_dbca</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">varianza_DCA_estimada =</span> var_dca, <span class="at">MCE_DBCA =</span> mce_dbca, <span class="at">ER =</span> er_arroz), <span class="dv">5</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>varianza_DCA_estimada              MCE_DBCA                    ER 
+              0.03447               0.00194              17.72727 </code></pre>
+</div>
+</div>
+<p>La ER es aproximadamente 17,73. Con igual número de repeticiones, la varianza estimada de una diferencia entre variedades sería 17,73 veces mayor bajo el DCA. En estos datos simulados los rendimientos cambian entre bloques y varían poco alrededor del modelo con bloques. La magnitud de la ganancia depende de este ensayo y de cómo se formaron los bloques.</p>
 </div>
 </div>
 </div>
@@ -2517,7 +2557,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 <section id="sec-cl" class="level2" data-number="9.10">
 <h2 data-number="9.10" class="anchored" data-anchor-id="sec-cl"><span class="header-section-number">9.10</span> Diseño de cuadrado latino (CL)</h2>
-<p>El diseño de cuadrado latino permite controlar simultáneamente <strong>dos fuentes de variación conocidas</strong>, organizadas en filas y columnas. Es especialmente útil cuando existen dos gradientes perpendiculares en el terreno (por ejemplo, fertilidad en dirección norte-sur y humedad en dirección este-oeste).</p>
+<p>El diseño de cuadrado latino permite controlar simultáneamente <strong>dos fuentes de variación conocidas</strong>, organizadas en filas y columnas. Es especialmente útil cuando existen dos gradientes perpendiculares en el terreno (por ejemplo, fertilidad en dirección norte-sur y humedad en dirección este-oeste) <span class="citation" data-cites="gomez1984agricultural">(<a href="references.html#ref-gomez1984agricultural" role="doc-biblioref">Gomez y Gomez, 1984</a>)</span>.</p>
 <section id="estructura-del-diseño-1" class="level3" data-number="9.10.1">
 <h3 data-number="9.10.1" class="anchored" data-anchor-id="estructura-del-diseño-1"><span class="header-section-number">9.10.1</span> Estructura del diseño</h3>
 <p>En un cuadrado latino con <span class="math inline">\(k\)</span> tratamientos:</p>
@@ -2601,13 +2641,13 @@ y_{ijk} = \mu + \alpha_i + \beta_j + \gamma_k + \epsilon_{ijk}
 <section id="generación-en-r-con-agricolae" class="level3" data-number="9.10.4">
 <h3 data-number="9.10.4" class="anchored" data-anchor-id="generación-en-r-con-agricolae"><span class="header-section-number">9.10.4</span> Generación en R con <code>agricolae</code></h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">design.lsd</span>(</span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">trt =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>),</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">789</span>,</span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">serie =</span> <span class="dv">2</span></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>cl<span class="sc">$</span>book</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">design.lsd</span>(</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">trt =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>),</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">789</span>,</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">serie =</span> <span class="dv">2</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>cl<span class="sc">$</span>book</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   plots row col c("A", "B", "C", "D")
 1    101   1   1                     A
@@ -2660,11 +2700,11 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 <h3 class="unnumbered anchored" data-anchor-id="demo-interactiva-distribución-de-tratamientos-según-diseño">Demo interactiva: distribución de tratamientos según diseño</h3>
 <p>Cambia el tipo de diseño para ver cómo se organizan las unidades experimentales y comprender la diferencia entre DCA, DBCA y Cuadrado Latino.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb40" data-startfrom="1400" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1399;"><span id="cb40-1400"><a href="#cb40-1400" aria-hidden="true" tabindex="-1"></a>viewof diseno2 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>([<span class="st">"DCA"</span><span class="op">,</span><span class="st">"DBCA"</span><span class="op">,</span><span class="st">"Cuadrado Latino"</span>]<span class="op">,</span></span>
-<span id="cb40-1401"><a href="#cb40-1401" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"Diseño:"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"DBCA"</span>})</span>
-<span id="cb40-1402"><a href="#cb40-1402" aria-hidden="true" tabindex="-1"></a>viewof k2 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">3</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Tratamientos (k):"</span>})</span>
-<span id="cb40-1403"><a href="#cb40-1403" aria-hidden="true" tabindex="-1"></a>viewof r2 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">2</span><span class="op">,</span> <span class="dv">5</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Repeticiones / bloques (r):"</span>})</span>
-<span id="cb40-1404"><a href="#cb40-1404" aria-hidden="true" tabindex="-1"></a>viewof semilla2 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">button</span>(<span class="st">"🔀 Nueva aleatorización"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb42" data-startfrom="1421" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1420;"><span id="cb42-1421"><a href="#cb42-1421" aria-hidden="true" tabindex="-1"></a>viewof diseno2 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>([<span class="st">"DCA"</span><span class="op">,</span><span class="st">"DBCA"</span><span class="op">,</span><span class="st">"Cuadrado Latino"</span>]<span class="op">,</span></span>
+<span id="cb42-1422"><a href="#cb42-1422" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"Diseño:"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"DBCA"</span>})</span>
+<span id="cb42-1423"><a href="#cb42-1423" aria-hidden="true" tabindex="-1"></a>viewof k2 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">3</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Tratamientos (k):"</span>})</span>
+<span id="cb42-1424"><a href="#cb42-1424" aria-hidden="true" tabindex="-1"></a>viewof r2 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">2</span><span class="op">,</span> <span class="dv">5</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Repeticiones / bloques (r):"</span>})</span>
+<span id="cb42-1425"><a href="#cb42-1425" aria-hidden="true" tabindex="-1"></a>viewof semilla2 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">button</span>(<span class="st">"🔀 Nueva aleatorización"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-9-1" data-nodetype="declaration">
@@ -2695,64 +2735,64 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb41" data-startfrom="1408" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1407;"><span id="cb41-1408"><a href="#cb41-1408" aria-hidden="true" tabindex="-1"></a>{</span>
-<span id="cb41-1409"><a href="#cb41-1409" aria-hidden="true" tabindex="-1"></a>  semilla2<span class="op">;</span></span>
-<span id="cb41-1410"><a href="#cb41-1410" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> colores<span class="op">=</span>[<span class="st">"#01696f"</span><span class="op">,</span><span class="st">"#964219"</span><span class="op">,</span><span class="st">"#437a22"</span><span class="op">,</span><span class="st">"#006494"</span><span class="op">,</span><span class="st">"#7a39bb"</span><span class="op">,</span><span class="st">"#a12c7b"</span>]<span class="op">;</span></span>
-<span id="cb41-1411"><a href="#cb41-1411" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> k<span class="op">=</span>k2<span class="op">,</span> r<span class="op">=</span>diseno2<span class="op">===</span><span class="st">"Cuadrado Latino"</span><span class="op">?</span>k2<span class="op">:</span>r2<span class="op">;</span></span>
-<span id="cb41-1412"><a href="#cb41-1412" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> trts<span class="op">=</span><span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>k}<span class="op">,</span>(_<span class="op">,</span>i)<span class="kw">=&gt;</span><span class="vs">`T</span><span class="sc">${</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
-<span id="cb41-1413"><a href="#cb41-1413" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-1414"><a href="#cb41-1414" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">shuffle</span>(a){</span>
-<span id="cb41-1415"><a href="#cb41-1415" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> b<span class="op">=</span>[<span class="op">...</span>a]<span class="op">;</span></span>
-<span id="cb41-1416"><a href="#cb41-1416" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(<span class="kw">let</span> i<span class="op">=</span>b<span class="op">.</span><span class="at">length</span><span class="op">-</span><span class="dv">1</span><span class="op">;</span>i<span class="op">&gt;</span><span class="dv">0</span><span class="op">;</span>i<span class="op">--</span>){<span class="kw">const</span> j<span class="op">=</span><span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">random</span>()<span class="op">*</span>(i<span class="op">+</span><span class="dv">1</span>))<span class="op">;</span>[b[i]<span class="op">,</span>b[j]]<span class="op">=</span>[b[j]<span class="op">,</span>b[i]]<span class="op">;</span>}</span>
-<span id="cb41-1417"><a href="#cb41-1417" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> b<span class="op">;</span></span>
-<span id="cb41-1418"><a href="#cb41-1418" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb41-1419"><a href="#cb41-1419" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-1420"><a href="#cb41-1420" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> celdas<span class="op">=</span>[]<span class="op">;</span></span>
-<span id="cb41-1421"><a href="#cb41-1421" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(diseno2<span class="op">===</span><span class="st">"DCA"</span>){</span>
-<span id="cb41-1422"><a href="#cb41-1422" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> todas<span class="op">=</span>[]<span class="op">;</span></span>
-<span id="cb41-1423"><a href="#cb41-1423" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(<span class="kw">let</span> i<span class="op">=</span><span class="dv">0</span><span class="op">;</span>i<span class="op">&lt;</span>r<span class="op">;</span>i<span class="op">++</span>) trts<span class="op">.</span><span class="fu">forEach</span>(t<span class="kw">=&gt;</span>todas<span class="op">.</span><span class="fu">push</span>(t))<span class="op">;</span></span>
-<span id="cb41-1424"><a href="#cb41-1424" aria-hidden="true" tabindex="-1"></a>    <span class="fu">shuffle</span>(todas)<span class="op">.</span><span class="fu">forEach</span>((t<span class="op">,</span>idx)<span class="kw">=&gt;</span>celdas<span class="op">.</span><span class="fu">push</span>({t<span class="op">,</span><span class="dt">col</span><span class="op">:</span>idx<span class="op">%</span>k<span class="op">,</span><span class="dt">row</span><span class="op">:</span><span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(idx<span class="op">/</span>k)}))<span class="op">;</span></span>
-<span id="cb41-1425"><a href="#cb41-1425" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> <span class="cf">if</span>(diseno2<span class="op">===</span><span class="st">"DBCA"</span>){</span>
-<span id="cb41-1426"><a href="#cb41-1426" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(<span class="kw">let</span> b<span class="op">=</span><span class="dv">0</span><span class="op">;</span>b<span class="op">&lt;</span>r<span class="op">;</span>b<span class="op">++</span>) <span class="fu">shuffle</span>(trts)<span class="op">.</span><span class="fu">forEach</span>((t<span class="op">,</span>ci)<span class="kw">=&gt;</span>celdas<span class="op">.</span><span class="fu">push</span>({t<span class="op">,</span><span class="dt">col</span><span class="op">:</span>ci<span class="op">,</span><span class="dt">row</span><span class="op">:</span>b}))<span class="op">;</span></span>
-<span id="cb41-1427"><a href="#cb41-1427" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
-<span id="cb41-1428"><a href="#cb41-1428" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(<span class="kw">let</span> row<span class="op">=</span><span class="dv">0</span><span class="op">;</span>row<span class="op">&lt;</span>k<span class="op">;</span>row<span class="op">++</span>)</span>
-<span id="cb41-1429"><a href="#cb41-1429" aria-hidden="true" tabindex="-1"></a>      <span class="cf">for</span>(<span class="kw">let</span> col<span class="op">=</span><span class="dv">0</span><span class="op">;</span>col<span class="op">&lt;</span>k<span class="op">;</span>col<span class="op">++</span>)</span>
-<span id="cb41-1430"><a href="#cb41-1430" aria-hidden="true" tabindex="-1"></a>        celdas<span class="op">.</span><span class="fu">push</span>({<span class="dt">t</span><span class="op">:</span>trts[(row<span class="op">+</span>col)<span class="op">%</span>k]<span class="op">,</span>col<span class="op">,</span>row})<span class="op">;</span></span>
-<span id="cb41-1431"><a href="#cb41-1431" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb41-1432"><a href="#cb41-1432" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-1433"><a href="#cb41-1433" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> w<span class="op">=</span><span class="dv">50</span><span class="op">,</span>h<span class="op">=</span><span class="dv">50</span><span class="op">,</span>gap<span class="op">=</span><span class="dv">5</span><span class="op">,</span>padL<span class="op">=</span><span class="dv">44</span><span class="op">,</span>padT<span class="op">=</span><span class="dv">28</span><span class="op">,</span>padR<span class="op">=</span><span class="dv">12</span><span class="op">,</span>padB<span class="op">=</span><span class="dv">40</span><span class="op">;</span></span>
-<span id="cb41-1434"><a href="#cb41-1434" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> svgW<span class="op">=</span>k<span class="op">*</span>(w<span class="op">+</span>gap)<span class="op">+</span>padL<span class="op">+</span>padR<span class="op">,</span> svgH<span class="op">=</span>r<span class="op">*</span>(h<span class="op">+</span>gap)<span class="op">+</span>padT<span class="op">+</span>padB<span class="op">+</span><span class="dv">28</span><span class="op">;</span></span>
-<span id="cb41-1435"><a href="#cb41-1435" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> svg<span class="op">=</span>d3<span class="op">.</span><span class="fu">create</span>(<span class="st">"svg"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"viewBox"</span><span class="op">,</span><span class="vs">`0 0 </span><span class="sc">${</span>svgW<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>svgH<span class="sc">}</span><span class="vs">`</span>)</span>
-<span id="cb41-1436"><a href="#cb41-1436" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"width"</span><span class="op">,</span><span class="st">"100%"</span>)<span class="op">.</span><span class="fu">style</span>(<span class="st">"max-width"</span><span class="op">,</span><span class="vs">`</span><span class="sc">${</span>svgW<span class="sc">}</span><span class="vs">px`</span>)<span class="op">.</span><span class="fu">style</span>(<span class="st">"font-family"</span><span class="op">,</span><span class="st">"sans-serif"</span>)<span class="op">;</span></span>
-<span id="cb41-1437"><a href="#cb41-1437" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-1438"><a href="#cb41-1438" aria-hidden="true" tabindex="-1"></a>  <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>k}<span class="op">,</span>(_<span class="op">,</span>c)<span class="kw">=&gt;</span>{</span>
-<span id="cb41-1439"><a href="#cb41-1439" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>padL<span class="op">+</span>c<span class="op">*</span>(w<span class="op">+</span>gap)<span class="op">+</span>w<span class="op">/</span><span class="dv">2</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span><span class="dv">18</span>)</span>
-<span id="cb41-1440"><a href="#cb41-1440" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span><span class="st">"middle"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span><span class="dv">11</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span><span class="st">"#7a7974"</span>)</span>
-<span id="cb41-1441"><a href="#cb41-1441" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">text</span>(diseno2<span class="op">===</span><span class="st">"Cuadrado Latino"</span><span class="op">?</span><span class="vs">`Col</span><span class="sc">${</span>c<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span><span class="op">:</span><span class="vs">`T</span><span class="sc">${</span>c<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
-<span id="cb41-1442"><a href="#cb41-1442" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
-<span id="cb41-1443"><a href="#cb41-1443" aria-hidden="true" tabindex="-1"></a>  <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>r}<span class="op">,</span>(_<span class="op">,</span>rr)<span class="kw">=&gt;</span>{</span>
-<span id="cb41-1444"><a href="#cb41-1444" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>padL<span class="op">-</span><span class="dv">6</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span>padT<span class="op">+</span>rr<span class="op">*</span>(h<span class="op">+</span>gap)<span class="op">+</span>h<span class="op">/</span><span class="dv">2</span><span class="op">+</span><span class="dv">5</span>)</span>
-<span id="cb41-1445"><a href="#cb41-1445" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span><span class="st">"end"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span><span class="dv">11</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span><span class="st">"#7a7974"</span>)</span>
-<span id="cb41-1446"><a href="#cb41-1446" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">text</span>(diseno2<span class="op">===</span><span class="st">"DCA"</span><span class="op">?</span><span class="vs">`U</span><span class="sc">${</span>rr<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span><span class="op">:</span><span class="vs">`B</span><span class="sc">${</span>rr<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
-<span id="cb41-1447"><a href="#cb41-1447" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
-<span id="cb41-1448"><a href="#cb41-1448" aria-hidden="true" tabindex="-1"></a>  celdas<span class="op">.</span><span class="fu">forEach</span>(({t<span class="op">,</span>col<span class="op">,</span>row})<span class="kw">=&gt;</span>{</span>
-<span id="cb41-1449"><a href="#cb41-1449" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> x<span class="op">=</span>padL<span class="op">+</span>col<span class="op">*</span>(w<span class="op">+</span>gap)<span class="op">,</span>y<span class="op">=</span>padT<span class="op">+</span>row<span class="op">*</span>(h<span class="op">+</span>gap)<span class="op">,</span>ci<span class="op">=</span>trts<span class="op">.</span><span class="fu">indexOf</span>(t)<span class="op">;</span></span>
-<span id="cb41-1450"><a href="#cb41-1450" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"rect"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>x)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span>y)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"width"</span><span class="op">,</span>w)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"height"</span><span class="op">,</span>h)</span>
-<span id="cb41-1451"><a href="#cb41-1451" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"rx"</span><span class="op">,</span><span class="dv">6</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span>colores[ci]<span class="op">+</span><span class="st">"22"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke"</span><span class="op">,</span>colores[ci])<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke-width"</span><span class="op">,</span><span class="dv">2</span>)<span class="op">;</span></span>
-<span id="cb41-1452"><a href="#cb41-1452" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>x<span class="op">+</span>w<span class="op">/</span><span class="dv">2</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span>y<span class="op">+</span>h<span class="op">/</span><span class="dv">2</span><span class="op">+</span><span class="dv">5</span>)</span>
-<span id="cb41-1453"><a href="#cb41-1453" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span><span class="st">"middle"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span><span class="dv">13</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-weight"</span><span class="op">,</span><span class="st">"600"</span>)</span>
-<span id="cb41-1454"><a href="#cb41-1454" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span>colores[ci])<span class="op">.</span><span class="fu">text</span>(t)<span class="op">;</span></span>
-<span id="cb41-1455"><a href="#cb41-1455" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
-<span id="cb41-1456"><a href="#cb41-1456" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> lyY<span class="op">=</span>svgH<span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
-<span id="cb41-1457"><a href="#cb41-1457" aria-hidden="true" tabindex="-1"></a>  trts<span class="op">.</span><span class="fu">forEach</span>((t<span class="op">,</span>i)<span class="kw">=&gt;</span>{</span>
-<span id="cb41-1458"><a href="#cb41-1458" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> lx<span class="op">=</span>padL<span class="op">+</span>i<span class="op">*</span><span class="dv">62</span><span class="op">;</span></span>
-<span id="cb41-1459"><a href="#cb41-1459" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"rect"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>lx)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span>lyY<span class="op">-</span><span class="dv">12</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"width"</span><span class="op">,</span><span class="dv">12</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"height"</span><span class="op">,</span><span class="dv">12</span>)</span>
-<span id="cb41-1460"><a href="#cb41-1460" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"rx"</span><span class="op">,</span><span class="dv">3</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span>colores[i]<span class="op">+</span><span class="st">"44"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke"</span><span class="op">,</span>colores[i])<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke-width"</span><span class="op">,</span><span class="fl">1.5</span>)<span class="op">;</span></span>
-<span id="cb41-1461"><a href="#cb41-1461" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>lx<span class="op">+</span><span class="dv">16</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span>lyY)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span><span class="dv">11</span>)</span>
-<span id="cb41-1462"><a href="#cb41-1462" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span><span class="st">"#28251d"</span>)<span class="op">.</span><span class="fu">text</span>(t)<span class="op">;</span></span>
-<span id="cb41-1463"><a href="#cb41-1463" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
-<span id="cb41-1464"><a href="#cb41-1464" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> svg<span class="op">.</span><span class="fu">node</span>()<span class="op">;</span></span>
-<span id="cb41-1465"><a href="#cb41-1465" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb43" data-startfrom="1429" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1428;"><span id="cb43-1429"><a href="#cb43-1429" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb43-1430"><a href="#cb43-1430" aria-hidden="true" tabindex="-1"></a>  semilla2<span class="op">;</span></span>
+<span id="cb43-1431"><a href="#cb43-1431" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> colores<span class="op">=</span>[<span class="st">"#01696f"</span><span class="op">,</span><span class="st">"#964219"</span><span class="op">,</span><span class="st">"#437a22"</span><span class="op">,</span><span class="st">"#006494"</span><span class="op">,</span><span class="st">"#7a39bb"</span><span class="op">,</span><span class="st">"#a12c7b"</span>]<span class="op">;</span></span>
+<span id="cb43-1432"><a href="#cb43-1432" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> k<span class="op">=</span>k2<span class="op">,</span> r<span class="op">=</span>diseno2<span class="op">===</span><span class="st">"Cuadrado Latino"</span><span class="op">?</span>k2<span class="op">:</span>r2<span class="op">;</span></span>
+<span id="cb43-1433"><a href="#cb43-1433" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> trts<span class="op">=</span><span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>k}<span class="op">,</span>(_<span class="op">,</span>i)<span class="kw">=&gt;</span><span class="vs">`T</span><span class="sc">${</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb43-1434"><a href="#cb43-1434" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-1435"><a href="#cb43-1435" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">shuffle</span>(a){</span>
+<span id="cb43-1436"><a href="#cb43-1436" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> b<span class="op">=</span>[<span class="op">...</span>a]<span class="op">;</span></span>
+<span id="cb43-1437"><a href="#cb43-1437" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(<span class="kw">let</span> i<span class="op">=</span>b<span class="op">.</span><span class="at">length</span><span class="op">-</span><span class="dv">1</span><span class="op">;</span>i<span class="op">&gt;</span><span class="dv">0</span><span class="op">;</span>i<span class="op">--</span>){<span class="kw">const</span> j<span class="op">=</span><span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">random</span>()<span class="op">*</span>(i<span class="op">+</span><span class="dv">1</span>))<span class="op">;</span>[b[i]<span class="op">,</span>b[j]]<span class="op">=</span>[b[j]<span class="op">,</span>b[i]]<span class="op">;</span>}</span>
+<span id="cb43-1438"><a href="#cb43-1438" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> b<span class="op">;</span></span>
+<span id="cb43-1439"><a href="#cb43-1439" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb43-1440"><a href="#cb43-1440" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-1441"><a href="#cb43-1441" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> celdas<span class="op">=</span>[]<span class="op">;</span></span>
+<span id="cb43-1442"><a href="#cb43-1442" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(diseno2<span class="op">===</span><span class="st">"DCA"</span>){</span>
+<span id="cb43-1443"><a href="#cb43-1443" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> todas<span class="op">=</span>[]<span class="op">;</span></span>
+<span id="cb43-1444"><a href="#cb43-1444" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(<span class="kw">let</span> i<span class="op">=</span><span class="dv">0</span><span class="op">;</span>i<span class="op">&lt;</span>r<span class="op">;</span>i<span class="op">++</span>) trts<span class="op">.</span><span class="fu">forEach</span>(t<span class="kw">=&gt;</span>todas<span class="op">.</span><span class="fu">push</span>(t))<span class="op">;</span></span>
+<span id="cb43-1445"><a href="#cb43-1445" aria-hidden="true" tabindex="-1"></a>    <span class="fu">shuffle</span>(todas)<span class="op">.</span><span class="fu">forEach</span>((t<span class="op">,</span>idx)<span class="kw">=&gt;</span>celdas<span class="op">.</span><span class="fu">push</span>({t<span class="op">,</span><span class="dt">col</span><span class="op">:</span>idx<span class="op">%</span>k<span class="op">,</span><span class="dt">row</span><span class="op">:</span><span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(idx<span class="op">/</span>k)}))<span class="op">;</span></span>
+<span id="cb43-1446"><a href="#cb43-1446" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> <span class="cf">if</span>(diseno2<span class="op">===</span><span class="st">"DBCA"</span>){</span>
+<span id="cb43-1447"><a href="#cb43-1447" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(<span class="kw">let</span> b<span class="op">=</span><span class="dv">0</span><span class="op">;</span>b<span class="op">&lt;</span>r<span class="op">;</span>b<span class="op">++</span>) <span class="fu">shuffle</span>(trts)<span class="op">.</span><span class="fu">forEach</span>((t<span class="op">,</span>ci)<span class="kw">=&gt;</span>celdas<span class="op">.</span><span class="fu">push</span>({t<span class="op">,</span><span class="dt">col</span><span class="op">:</span>ci<span class="op">,</span><span class="dt">row</span><span class="op">:</span>b}))<span class="op">;</span></span>
+<span id="cb43-1448"><a href="#cb43-1448" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb43-1449"><a href="#cb43-1449" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(<span class="kw">let</span> row<span class="op">=</span><span class="dv">0</span><span class="op">;</span>row<span class="op">&lt;</span>k<span class="op">;</span>row<span class="op">++</span>)</span>
+<span id="cb43-1450"><a href="#cb43-1450" aria-hidden="true" tabindex="-1"></a>      <span class="cf">for</span>(<span class="kw">let</span> col<span class="op">=</span><span class="dv">0</span><span class="op">;</span>col<span class="op">&lt;</span>k<span class="op">;</span>col<span class="op">++</span>)</span>
+<span id="cb43-1451"><a href="#cb43-1451" aria-hidden="true" tabindex="-1"></a>        celdas<span class="op">.</span><span class="fu">push</span>({<span class="dt">t</span><span class="op">:</span>trts[(row<span class="op">+</span>col)<span class="op">%</span>k]<span class="op">,</span>col<span class="op">,</span>row})<span class="op">;</span></span>
+<span id="cb43-1452"><a href="#cb43-1452" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb43-1453"><a href="#cb43-1453" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-1454"><a href="#cb43-1454" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> w<span class="op">=</span><span class="dv">50</span><span class="op">,</span>h<span class="op">=</span><span class="dv">50</span><span class="op">,</span>gap<span class="op">=</span><span class="dv">5</span><span class="op">,</span>padL<span class="op">=</span><span class="dv">44</span><span class="op">,</span>padT<span class="op">=</span><span class="dv">28</span><span class="op">,</span>padR<span class="op">=</span><span class="dv">12</span><span class="op">,</span>padB<span class="op">=</span><span class="dv">40</span><span class="op">;</span></span>
+<span id="cb43-1455"><a href="#cb43-1455" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> svgW<span class="op">=</span>k<span class="op">*</span>(w<span class="op">+</span>gap)<span class="op">+</span>padL<span class="op">+</span>padR<span class="op">,</span> svgH<span class="op">=</span>r<span class="op">*</span>(h<span class="op">+</span>gap)<span class="op">+</span>padT<span class="op">+</span>padB<span class="op">+</span><span class="dv">28</span><span class="op">;</span></span>
+<span id="cb43-1456"><a href="#cb43-1456" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> svg<span class="op">=</span>d3<span class="op">.</span><span class="fu">create</span>(<span class="st">"svg"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"viewBox"</span><span class="op">,</span><span class="vs">`0 0 </span><span class="sc">${</span>svgW<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>svgH<span class="sc">}</span><span class="vs">`</span>)</span>
+<span id="cb43-1457"><a href="#cb43-1457" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"width"</span><span class="op">,</span><span class="st">"100%"</span>)<span class="op">.</span><span class="fu">style</span>(<span class="st">"max-width"</span><span class="op">,</span><span class="vs">`</span><span class="sc">${</span>svgW<span class="sc">}</span><span class="vs">px`</span>)<span class="op">.</span><span class="fu">style</span>(<span class="st">"font-family"</span><span class="op">,</span><span class="st">"sans-serif"</span>)<span class="op">;</span></span>
+<span id="cb43-1458"><a href="#cb43-1458" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-1459"><a href="#cb43-1459" aria-hidden="true" tabindex="-1"></a>  <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>k}<span class="op">,</span>(_<span class="op">,</span>c)<span class="kw">=&gt;</span>{</span>
+<span id="cb43-1460"><a href="#cb43-1460" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>padL<span class="op">+</span>c<span class="op">*</span>(w<span class="op">+</span>gap)<span class="op">+</span>w<span class="op">/</span><span class="dv">2</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span><span class="dv">18</span>)</span>
+<span id="cb43-1461"><a href="#cb43-1461" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span><span class="st">"middle"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span><span class="dv">11</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span><span class="st">"#7a7974"</span>)</span>
+<span id="cb43-1462"><a href="#cb43-1462" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">text</span>(diseno2<span class="op">===</span><span class="st">"Cuadrado Latino"</span><span class="op">?</span><span class="vs">`Col</span><span class="sc">${</span>c<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span><span class="op">:</span><span class="vs">`T</span><span class="sc">${</span>c<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb43-1463"><a href="#cb43-1463" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb43-1464"><a href="#cb43-1464" aria-hidden="true" tabindex="-1"></a>  <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>r}<span class="op">,</span>(_<span class="op">,</span>rr)<span class="kw">=&gt;</span>{</span>
+<span id="cb43-1465"><a href="#cb43-1465" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>padL<span class="op">-</span><span class="dv">6</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span>padT<span class="op">+</span>rr<span class="op">*</span>(h<span class="op">+</span>gap)<span class="op">+</span>h<span class="op">/</span><span class="dv">2</span><span class="op">+</span><span class="dv">5</span>)</span>
+<span id="cb43-1466"><a href="#cb43-1466" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span><span class="st">"end"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span><span class="dv">11</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span><span class="st">"#7a7974"</span>)</span>
+<span id="cb43-1467"><a href="#cb43-1467" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">text</span>(diseno2<span class="op">===</span><span class="st">"DCA"</span><span class="op">?</span><span class="vs">`U</span><span class="sc">${</span>rr<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span><span class="op">:</span><span class="vs">`B</span><span class="sc">${</span>rr<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb43-1468"><a href="#cb43-1468" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb43-1469"><a href="#cb43-1469" aria-hidden="true" tabindex="-1"></a>  celdas<span class="op">.</span><span class="fu">forEach</span>(({t<span class="op">,</span>col<span class="op">,</span>row})<span class="kw">=&gt;</span>{</span>
+<span id="cb43-1470"><a href="#cb43-1470" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> x<span class="op">=</span>padL<span class="op">+</span>col<span class="op">*</span>(w<span class="op">+</span>gap)<span class="op">,</span>y<span class="op">=</span>padT<span class="op">+</span>row<span class="op">*</span>(h<span class="op">+</span>gap)<span class="op">,</span>ci<span class="op">=</span>trts<span class="op">.</span><span class="fu">indexOf</span>(t)<span class="op">;</span></span>
+<span id="cb43-1471"><a href="#cb43-1471" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"rect"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>x)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span>y)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"width"</span><span class="op">,</span>w)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"height"</span><span class="op">,</span>h)</span>
+<span id="cb43-1472"><a href="#cb43-1472" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"rx"</span><span class="op">,</span><span class="dv">6</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span>colores[ci]<span class="op">+</span><span class="st">"22"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke"</span><span class="op">,</span>colores[ci])<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke-width"</span><span class="op">,</span><span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb43-1473"><a href="#cb43-1473" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>x<span class="op">+</span>w<span class="op">/</span><span class="dv">2</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span>y<span class="op">+</span>h<span class="op">/</span><span class="dv">2</span><span class="op">+</span><span class="dv">5</span>)</span>
+<span id="cb43-1474"><a href="#cb43-1474" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span><span class="st">"middle"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span><span class="dv">13</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-weight"</span><span class="op">,</span><span class="st">"600"</span>)</span>
+<span id="cb43-1475"><a href="#cb43-1475" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span>colores[ci])<span class="op">.</span><span class="fu">text</span>(t)<span class="op">;</span></span>
+<span id="cb43-1476"><a href="#cb43-1476" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb43-1477"><a href="#cb43-1477" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> lyY<span class="op">=</span>svgH<span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
+<span id="cb43-1478"><a href="#cb43-1478" aria-hidden="true" tabindex="-1"></a>  trts<span class="op">.</span><span class="fu">forEach</span>((t<span class="op">,</span>i)<span class="kw">=&gt;</span>{</span>
+<span id="cb43-1479"><a href="#cb43-1479" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> lx<span class="op">=</span>padL<span class="op">+</span>i<span class="op">*</span><span class="dv">62</span><span class="op">;</span></span>
+<span id="cb43-1480"><a href="#cb43-1480" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"rect"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>lx)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span>lyY<span class="op">-</span><span class="dv">12</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"width"</span><span class="op">,</span><span class="dv">12</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"height"</span><span class="op">,</span><span class="dv">12</span>)</span>
+<span id="cb43-1481"><a href="#cb43-1481" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"rx"</span><span class="op">,</span><span class="dv">3</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span>colores[i]<span class="op">+</span><span class="st">"44"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke"</span><span class="op">,</span>colores[i])<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke-width"</span><span class="op">,</span><span class="fl">1.5</span>)<span class="op">;</span></span>
+<span id="cb43-1482"><a href="#cb43-1482" aria-hidden="true" tabindex="-1"></a>    svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span>lx<span class="op">+</span><span class="dv">16</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span>lyY)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span><span class="dv">11</span>)</span>
+<span id="cb43-1483"><a href="#cb43-1483" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span><span class="st">"#28251d"</span>)<span class="op">.</span><span class="fu">text</span>(t)<span class="op">;</span></span>
+<span id="cb43-1484"><a href="#cb43-1484" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb43-1485"><a href="#cb43-1485" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> svg<span class="op">.</span><span class="fu">node</span>()<span class="op">;</span></span>
+<span id="cb43-1486"><a href="#cb43-1486" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-10" data-nodetype="expression">
 
@@ -2777,7 +2817,7 @@ Tip
 </section>
 <section id="sec-factorial" class="level2" data-number="9.11">
 <h2 data-number="9.11" class="anchored" data-anchor-id="sec-factorial"><span class="header-section-number">9.11</span> Diseño factorial</h2>
-<p>El diseño factorial evalúa simultáneamente el efecto de <strong>dos o más factores</strong> y, lo que es más importante, permite estudiar la <strong>interacción</strong> entre ellos. La interacción ocurre cuando el efecto de un factor depende del nivel del otro factor.</p>
+<p>El diseño factorial evalúa simultáneamente el efecto de <strong>dos o más factores</strong> y, lo que es más importante, permite estudiar la <strong>interacción</strong> entre ellos. La interacción ocurre cuando el efecto de un factor depende del nivel del otro factor <span class="citation" data-cites="montgomery2019design">(<a href="references.html#ref-montgomery2019design" role="doc-biblioref">Montgomery, 2019</a>)</span>.</p>
 <section id="notación-y-estructura" class="level3" data-number="9.11.1">
 <h3 data-number="9.11.1" class="anchored" data-anchor-id="notación-y-estructura"><span class="header-section-number">9.11.1</span> Notación y estructura</h3>
 <p>Un diseño factorial <span class="math inline">\(a \times b\)</span> tiene:</p>
@@ -2838,29 +2878,29 @@ y_{ijlk} = \mu + \alpha_i + \beta_j + \tau_l + (\alpha\beta)_{ij} + (\alpha\tau)
 <h3 data-number="9.11.4" class="anchored" data-anchor-id="análisis-factorial-en-r"><span class="header-section-number">9.11.4</span> Análisis factorial en R</h3>
 <p>En R, el diseño factorial se especifica con el operador <code>*</code> (efectos principales + interacción) o <code>:</code> (solo interacción):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Factorial: efectos principales de Variedad y Riego + su interacción</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>mod_fact <span class="ot">&lt;-</span> <span class="fu">aov</span>(Rendimiento <span class="sc">~</span> Variedad <span class="sc">*</span> Riego, <span class="at">data =</span> datos)</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Equivalente explícito:</span></span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>mod_fact <span class="ot">&lt;-</span> <span class="fu">aov</span>(Rendimiento <span class="sc">~</span> Variedad <span class="sc">+</span> Riego <span class="sc">+</span> Variedad<span class="sc">:</span>Riego, <span class="at">data =</span> datos)</span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mod_fact)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Factorial: efectos principales de Variedad y Riego + su interacción</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>mod_fact <span class="ot">&lt;-</span> <span class="fu">aov</span>(Rendimiento <span class="sc">~</span> Variedad <span class="sc">*</span> Riego, <span class="at">data =</span> datos)</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Equivalente explícito:</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>mod_fact <span class="ot">&lt;-</span> <span class="fu">aov</span>(Rendimiento <span class="sc">~</span> Variedad <span class="sc">+</span> Riego <span class="sc">+</span> Variedad<span class="sc">:</span>Riego, <span class="at">data =</span> datos)</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mod_fact)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejemplo con datos simulados de un factorial 3x2</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">101</span>)</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>datos_fact <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variedad =</span> <span class="fu">c</span>(<span class="st">"V1"</span>, <span class="st">"V2"</span>, <span class="st">"V3"</span>),</span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Riego    =</span> <span class="fu">c</span>(<span class="st">"R0"</span>, <span class="st">"R1"</span>),</span>
-<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rep      =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span></span>
-<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>datos_fact<span class="sc">$</span>Rendimiento <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">3.5</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">4.2</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">3.8</span>, <span class="fl">0.3</span>),</span>
-<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">4.8</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">5.5</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">4.2</span>, <span class="fl">0.3</span>)</span>
-<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>mod_fact <span class="ot">&lt;-</span> <span class="fu">aov</span>(Rendimiento <span class="sc">~</span> Variedad <span class="sc">*</span> Riego, <span class="at">data =</span> datos_fact)</span>
-<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mod_fact)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejemplo con datos simulados de un factorial 3x2</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">101</span>)</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>datos_fact <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variedad =</span> <span class="fu">c</span>(<span class="st">"V1"</span>, <span class="st">"V2"</span>, <span class="st">"V3"</span>),</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Riego    =</span> <span class="fu">c</span>(<span class="st">"R0"</span>, <span class="st">"R1"</span>),</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rep      =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>datos_fact<span class="sc">$</span>Rendimiento <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">3.5</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">4.2</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">3.8</span>, <span class="fl">0.3</span>),</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">4.8</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">5.5</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">4</span>, <span class="fl">4.2</span>, <span class="fl">0.3</span>)</span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>mod_fact <span class="ot">&lt;-</span> <span class="fu">aov</span>(Rendimiento <span class="sc">~</span> Variedad <span class="sc">*</span> Riego, <span class="at">data =</span> datos_fact)</span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mod_fact)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>               Df Sum Sq Mean Sq F value Pr(&gt;F)
 Variedad        2  0.453  0.2267   0.347  0.711
@@ -2884,18 +2924,18 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic2V0LnNlZWQoMTAxKVxuZGF0
 <h3 data-number="9.11.5" class="anchored" data-anchor-id="gráfico-de-interacción"><span class="header-section-number">9.11.5</span> Gráfico de interacción</h3>
 <p>El gráfico de interacción es fundamental para interpretar el efecto conjunto de dos factores:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>medias_fact <span class="ot">&lt;-</span> datos_fact <span class="sc">|&gt;</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Variedad, Riego) <span class="sc">|&gt;</span></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">Media =</span> <span class="fu">mean</span>(Rendimiento), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(medias_fact, <span class="fu">aes</span>(<span class="at">x =</span> Variedad, <span class="at">y =</span> Media,</span>
-<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>                         <span class="at">color =</span> Riego, <span class="at">group =</span> Riego)) <span class="sc">+</span></span>
-<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
-<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#01696f"</span>, <span class="st">"#964219"</span>)) <span class="sc">+</span></span>
-<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>  jtools<span class="sc">::</span><span class="fu">theme_apa</span>() <span class="sc">+</span></span>
-<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Rendimiento promedio (t/ha)"</span>,</span>
-<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Interacción Variedad × Riego"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>medias_fact <span class="ot">&lt;-</span> datos_fact <span class="sc">|&gt;</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Variedad, Riego) <span class="sc">|&gt;</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">Media =</span> <span class="fu">mean</span>(Rendimiento), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(medias_fact, <span class="fu">aes</span>(<span class="at">x =</span> Variedad, <span class="at">y =</span> Media,</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>                         <span class="at">color =</span> Riego, <span class="at">group =</span> Riego)) <span class="sc">+</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#01696f"</span>, <span class="st">"#964219"</span>)) <span class="sc">+</span></span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>  jtools<span class="sc">::</span><span class="fu">theme_apa</span>() <span class="sc">+</span></span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Rendimiento promedio (t/ha)"</span>,</span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Interacción Variedad × Riego"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-interact" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -2941,7 +2981,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNb2RpZmljYSBsb3MgdmFs
 </section>
 <section id="sec-dpd" class="level2" data-number="9.12">
 <h2 data-number="9.12" class="anchored" data-anchor-id="sec-dpd"><span class="header-section-number">9.12</span> Diseño en parcelas divididas (DPD)</h2>
-<p>El diseño en parcelas divididas (DPD), conocido en inglés como <em>Split-Plot Design</em>, es uno de los diseños más utilizados en investigación agrícola cuando uno de los factores es difícil de aleatorizar a nivel de unidad experimental pequeña, o cuando las unidades experimentales para los dos factores tienen tamaños distintos.</p>
+<p>El diseño en parcelas divididas (DPD), conocido en inglés como <em>Split-Plot Design</em>, es uno de los diseños más utilizados en investigación agrícola cuando uno de los factores es difícil de aleatorizar a nivel de unidad experimental pequeña, o cuando las unidades experimentales para los dos factores tienen tamaños distintos <span class="citation" data-cites="gomez1984agricultural montgomery2019design">(<a href="references.html#ref-gomez1984agricultural" role="doc-biblioref">Gomez y Gomez, 1984</a>; <a href="references.html#ref-montgomery2019design" role="doc-biblioref">Montgomery, 2019</a>)</span>.</p>
 <section id="motivación-por-qué-parcelas-divididas" class="level3" data-number="9.12.1">
 <h3 data-number="9.12.1" class="anchored" data-anchor-id="motivación-por-qué-parcelas-divididas"><span class="header-section-number">9.12.1</span> Motivación: ¿por qué parcelas divididas?</h3>
 <p>Considere un experimento con dos factores:</p>
@@ -3094,24 +3134,24 @@ Tabla&nbsp;9.7: Tabla ANOVA para el diseño en parcelas divididas
 <section id="generación-del-diseño-con-agricolae" class="level3" data-number="9.12.5">
 <h3 data-number="9.12.5" class="anchored" data-anchor-id="generación-del-diseño-con-agricolae"><span class="header-section-number">9.12.5</span> Generación del diseño con <code>agricolae</code></h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(agricolae)</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Factor A: sistema de labranza (parcela principal)</span></span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>factorA <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Cero"</span>, <span class="st">"Convencional"</span>)</span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Factor B: variedad (subparcela)</span></span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>factorB <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"V1"</span>, <span class="st">"V2"</span>, <span class="st">"V3"</span>)</span>
-<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>dpd <span class="ot">&lt;-</span> <span class="fu">design.split</span>(</span>
-<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">trt1 =</span> factorA,</span>
-<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">trt2 =</span> factorB,</span>
-<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">r =</span> <span class="dv">3</span>,           <span class="co"># número de bloques/repeticiones</span></span>
-<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">333</span>,</span>
-<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">serie =</span> <span class="dv">2</span>,</span>
-<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">design =</span> <span class="st">"rcbd"</span>  <span class="co"># DPD con bloques completos al azar</span></span>
-<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a>dpd<span class="sc">$</span>book</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(agricolae)</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Factor A: sistema de labranza (parcela principal)</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>factorA <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Cero"</span>, <span class="st">"Convencional"</span>)</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Factor B: variedad (subparcela)</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>factorB <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"V1"</span>, <span class="st">"V2"</span>, <span class="st">"V3"</span>)</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>dpd <span class="ot">&lt;-</span> <span class="fu">design.split</span>(</span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">trt1 =</span> factorA,</span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">trt2 =</span> factorB,</span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">r =</span> <span class="dv">3</span>,           <span class="co"># número de bloques/repeticiones</span></span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">333</span>,</span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">serie =</span> <span class="dv">2</span>,</span>
+<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">design =</span> <span class="st">"rcbd"</span>  <span class="co"># DPD con bloques completos al azar</span></span>
+<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb48-17"><a href="#cb48-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-18"><a href="#cb48-18" aria-hidden="true" tabindex="-1"></a>dpd<span class="sc">$</span>book</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   plots splots block      factorA factorB
 1    101      1     1 Convencional      V1
@@ -3149,35 +3189,35 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 <h3 data-number="9.12.6" class="anchored" data-anchor-id="análisis-del-dpd-en-r"><span class="header-section-number">9.12.6</span> Análisis del DPD en R</h3>
 <p>El análisis del DPD en R se puede realizar con la función <code>sp.plot()</code> de <code>agricolae</code>, que produce directamente la tabla ANOVA correcta con los dos errores separados:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejemplo con datos simulados de un DPD</span></span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">202</span>)</span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear estructura del experimento</span></span>
-<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>n_bloques   <span class="ot">&lt;-</span> <span class="dv">3</span></span>
-<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>niveles_A   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Cero"</span>, <span class="st">"Convencional"</span>)</span>
-<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>niveles_B   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"V1"</span>, <span class="st">"V2"</span>, <span class="st">"V3"</span>)</span>
-<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>datos_dpd <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
-<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Bloque   =</span> <span class="fu">paste0</span>(<span class="st">"B"</span>, <span class="dv">1</span><span class="sc">:</span>n_bloques),</span>
-<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Labranza =</span> niveles_A,</span>
-<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variedad =</span> niveles_B</span>
-<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a>efecto_A <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Cero =</span> <span class="dv">0</span>, <span class="at">Convencional =</span> <span class="fl">0.8</span>)</span>
-<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a>efecto_B <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">V1 =</span> <span class="dv">0</span>, <span class="at">V2 =</span> <span class="fl">1.2</span>, <span class="at">V3 =</span> <span class="fl">0.5</span>)</span>
-<span id="cb48-17"><a href="#cb48-17" aria-hidden="true" tabindex="-1"></a>interacc  <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.3</span>, <span class="sc">-</span><span class="fl">0.2</span>, <span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.2</span>, <span class="fl">0.4</span>), <span class="at">nrow =</span> <span class="dv">2</span>,</span>
-<span id="cb48-18"><a href="#cb48-18" aria-hidden="true" tabindex="-1"></a>                     <span class="at">dimnames =</span> <span class="fu">list</span>(niveles_A, niveles_B))</span>
-<span id="cb48-19"><a href="#cb48-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-20"><a href="#cb48-20" aria-hidden="true" tabindex="-1"></a>datos_dpd <span class="ot">&lt;-</span> datos_dpd <span class="sc">|&gt;</span></span>
-<span id="cb48-21"><a href="#cb48-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb48-22"><a href="#cb48-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">Rendimiento =</span> <span class="fl">4.0</span> <span class="sc">+</span></span>
-<span id="cb48-23"><a href="#cb48-23" aria-hidden="true" tabindex="-1"></a>      efecto_A[Labranza] <span class="sc">+</span></span>
-<span id="cb48-24"><a href="#cb48-24" aria-hidden="true" tabindex="-1"></a>      efecto_B[Variedad] <span class="sc">+</span></span>
-<span id="cb48-25"><a href="#cb48-25" aria-hidden="true" tabindex="-1"></a>      interacc[<span class="fu">cbind</span>(Labranza, Variedad)] <span class="sc">+</span></span>
-<span id="cb48-26"><a href="#cb48-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="dv">0</span>, <span class="fl">0.25</span>)</span>
-<span id="cb48-27"><a href="#cb48-27" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb48-28"><a href="#cb48-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-29"><a href="#cb48-29" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(datos_dpd, <span class="dv">10</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejemplo con datos simulados de un DPD</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">202</span>)</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear estructura del experimento</span></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>n_bloques   <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>niveles_A   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Cero"</span>, <span class="st">"Convencional"</span>)</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>niveles_B   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"V1"</span>, <span class="st">"V2"</span>, <span class="st">"V3"</span>)</span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>datos_dpd <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
+<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Bloque   =</span> <span class="fu">paste0</span>(<span class="st">"B"</span>, <span class="dv">1</span><span class="sc">:</span>n_bloques),</span>
+<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Labranza =</span> niveles_A,</span>
+<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variedad =</span> niveles_B</span>
+<span id="cb50-13"><a href="#cb50-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb50-14"><a href="#cb50-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-15"><a href="#cb50-15" aria-hidden="true" tabindex="-1"></a>efecto_A <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Cero =</span> <span class="dv">0</span>, <span class="at">Convencional =</span> <span class="fl">0.8</span>)</span>
+<span id="cb50-16"><a href="#cb50-16" aria-hidden="true" tabindex="-1"></a>efecto_B <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">V1 =</span> <span class="dv">0</span>, <span class="at">V2 =</span> <span class="fl">1.2</span>, <span class="at">V3 =</span> <span class="fl">0.5</span>)</span>
+<span id="cb50-17"><a href="#cb50-17" aria-hidden="true" tabindex="-1"></a>interacc  <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.3</span>, <span class="sc">-</span><span class="fl">0.2</span>, <span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.2</span>, <span class="fl">0.4</span>), <span class="at">nrow =</span> <span class="dv">2</span>,</span>
+<span id="cb50-18"><a href="#cb50-18" aria-hidden="true" tabindex="-1"></a>                     <span class="at">dimnames =</span> <span class="fu">list</span>(niveles_A, niveles_B))</span>
+<span id="cb50-19"><a href="#cb50-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-20"><a href="#cb50-20" aria-hidden="true" tabindex="-1"></a>datos_dpd <span class="ot">&lt;-</span> datos_dpd <span class="sc">|&gt;</span></span>
+<span id="cb50-21"><a href="#cb50-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb50-22"><a href="#cb50-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">Rendimiento =</span> <span class="fl">4.0</span> <span class="sc">+</span></span>
+<span id="cb50-23"><a href="#cb50-23" aria-hidden="true" tabindex="-1"></a>      efecto_A[Labranza] <span class="sc">+</span></span>
+<span id="cb50-24"><a href="#cb50-24" aria-hidden="true" tabindex="-1"></a>      efecto_B[Variedad] <span class="sc">+</span></span>
+<span id="cb50-25"><a href="#cb50-25" aria-hidden="true" tabindex="-1"></a>      interacc[<span class="fu">cbind</span>(Labranza, Variedad)] <span class="sc">+</span></span>
+<span id="cb50-26"><a href="#cb50-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="dv">0</span>, <span class="fl">0.25</span>)</span>
+<span id="cb50-27"><a href="#cb50-27" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb50-28"><a href="#cb50-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-29"><a href="#cb50-29" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(datos_dpd, <span class="dv">10</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Bloque     Labranza Variedad Rendimiento
 1      B1         Cero       V1    4.057650
@@ -3193,15 +3233,15 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Análisis con sp.plot() de agricolae</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(datos_dpd,</span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sp.plot</span>(</span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">block     =</span> Bloque,</span>
-<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">pplot     =</span> Labranza,</span>
-<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">splot     =</span> Variedad,</span>
-<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Y         =</span> Rendimiento</span>
-<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Análisis con sp.plot() de agricolae</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(datos_dpd,</span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sp.plot</span>(</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">block     =</span> Bloque,</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">pplot     =</span> Labranza,</span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">splot     =</span> Variedad,</span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Y         =</span> Rendimiento</span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 ANALYSIS SPLIT PLOT:  Rendimiento 
@@ -3268,18 +3308,18 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShhZ3JpY29sYWUp
 <section id="comparaciones-múltiples-en-el-dpd" class="level3" data-number="9.12.8">
 <h3 data-number="9.12.8" class="anchored" data-anchor-id="comparaciones-múltiples-en-el-dpd"><span class="header-section-number">9.12.8</span> Comparaciones múltiples en el DPD</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajuste alternativo con aov() para mayor flexibilidad</span></span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>mod_dpd <span class="ot">&lt;-</span> <span class="fu">aov</span>(</span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  Rendimiento <span class="sc">~</span> Labranza <span class="sc">*</span> Variedad <span class="sc">+</span> <span class="fu">Error</span>(Bloque<span class="sc">/</span>Labranza),</span>
-<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> datos_dpd</span>
-<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mod_dpd)</span>
-<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparaciones de Variedad dentro de cada nivel de Labranza</span></span>
-<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(emmeans)</span>
-<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a>emm <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(mod_dpd, <span class="sc">~</span> Variedad <span class="sc">|</span> Labranza)</span>
-<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(emm, <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajuste alternativo con aov() para mayor flexibilidad</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>mod_dpd <span class="ot">&lt;-</span> <span class="fu">aov</span>(</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  Rendimiento <span class="sc">~</span> Labranza <span class="sc">*</span> Variedad <span class="sc">+</span> <span class="fu">Error</span>(Bloque<span class="sc">/</span>Labranza),</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> datos_dpd</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mod_dpd)</span>
+<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparaciones de Variedad dentro de cada nivel de Labranza</span></span>
+<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(emmeans)</span>
+<span id="cb54-11"><a href="#cb54-11" aria-hidden="true" tabindex="-1"></a>emm <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(mod_dpd, <span class="sc">~</span> Variedad <span class="sc">|</span> Labranza)</span>
+<span id="cb54-12"><a href="#cb54-12" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(emm, <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div>
@@ -3295,29 +3335,29 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBVc2FuZG8gYW92KCkgY29u
 <section id="visualización-del-dpd" class="level3" data-number="9.12.9">
 <h3 data-number="9.12.9" class="anchored" data-anchor-id="visualización-del-dpd"><span class="header-section-number">9.12.9</span> Visualización del DPD</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>medias_dpd <span class="ot">&lt;-</span> datos_dpd <span class="sc">|&gt;</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Labranza, Variedad) <span class="sc">|&gt;</span></span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Media =</span> <span class="fu">mean</span>(Rendimiento),</span>
-<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">SE    =</span> <span class="fu">sd</span>(Rendimiento) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">n</span>()),</span>
-<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(medias_dpd,</span>
-<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> Variedad, <span class="at">y =</span> Media, <span class="at">fill =</span> Labranza)) <span class="sc">+</span></span>
-<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="fl">0.7</span>), <span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(</span>
-<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">ymin =</span> Media <span class="sc">-</span> SE, <span class="at">ymax =</span> Media <span class="sc">+</span> SE),</span>
-<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="fl">0.7</span>), <span class="at">width =</span> <span class="fl">0.2</span></span>
-<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#01696f"</span>, <span class="st">"#964219"</span>)) <span class="sc">+</span></span>
-<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a>  jtools<span class="sc">::</span><span class="fu">theme_apa</span>() <span class="sc">+</span></span>
-<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="st">"Variedad"</span>,</span>
-<span id="cb53-20"><a href="#cb53-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Rendimiento promedio (t/ha)"</span>,</span>
-<span id="cb53-21"><a href="#cb53-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill  =</span> <span class="st">"Labranza"</span>,</span>
-<span id="cb53-22"><a href="#cb53-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"DPD: Labranza (parcela principal) × Variedad (subparcela)"</span></span>
-<span id="cb53-23"><a href="#cb53-23" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>medias_dpd <span class="ot">&lt;-</span> datos_dpd <span class="sc">|&gt;</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Labranza, Variedad) <span class="sc">|&gt;</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Media =</span> <span class="fu">mean</span>(Rendimiento),</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">SE    =</span> <span class="fu">sd</span>(Rendimiento) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">n</span>()),</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(medias_dpd,</span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> Variedad, <span class="at">y =</span> Media, <span class="at">fill =</span> Labranza)) <span class="sc">+</span></span>
+<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="fl">0.7</span>), <span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(</span>
+<span id="cb55-13"><a href="#cb55-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">ymin =</span> Media <span class="sc">-</span> SE, <span class="at">ymax =</span> Media <span class="sc">+</span> SE),</span>
+<span id="cb55-14"><a href="#cb55-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="fl">0.7</span>), <span class="at">width =</span> <span class="fl">0.2</span></span>
+<span id="cb55-15"><a href="#cb55-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb55-16"><a href="#cb55-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#01696f"</span>, <span class="st">"#964219"</span>)) <span class="sc">+</span></span>
+<span id="cb55-17"><a href="#cb55-17" aria-hidden="true" tabindex="-1"></a>  jtools<span class="sc">::</span><span class="fu">theme_apa</span>() <span class="sc">+</span></span>
+<span id="cb55-18"><a href="#cb55-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb55-19"><a href="#cb55-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="st">"Variedad"</span>,</span>
+<span id="cb55-20"><a href="#cb55-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Rendimiento promedio (t/ha)"</span>,</span>
+<span id="cb55-21"><a href="#cb55-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill  =</span> <span class="st">"Labranza"</span>,</span>
+<span id="cb55-22"><a href="#cb55-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"DPD: Labranza (parcela principal) × Variedad (subparcela)"</span></span>
+<span id="cb55-23"><a href="#cb55-23" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-dpd" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -3385,18 +3425,18 @@ Figura&nbsp;9.5: Rendimiento por sistema de labranza y variedad (DPD)
 <li>Interprete el estadístico y el valor <span class="math inline">\(p\)</span> del modelo elegido junto con las estimaciones, sus intervalos y la magnitud de las diferencias.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Flujo de verificación de supuestos</span></span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">aov</span>(Rendimiento <span class="sc">~</span> Tratamiento, <span class="at">data =</span> datos)</span>
-<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Normalidad de residuos</span></span>
-<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(<span class="fu">residuals</span>(mod))</span>
-<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Homocedasticidad</span></span>
-<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a><span class="fu">bartlett.test</span>(Rendimiento <span class="sc">~</span> Tratamiento, <span class="at">data =</span> datos)</span>
-<span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Gráficos de diagnóstico</span></span>
-<span id="cb54-11"><a href="#cb54-11" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
-<span id="cb54-12"><a href="#cb54-12" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mod)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Flujo de verificación de supuestos</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">aov</span>(Rendimiento <span class="sc">~</span> Tratamiento, <span class="at">data =</span> datos)</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Normalidad de residuos</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(<span class="fu">residuals</span>(mod))</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Homocedasticidad</span></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="fu">bartlett.test</span>(Rendimiento <span class="sc">~</span> Tratamiento, <span class="at">data =</span> datos)</span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Gráficos de diagnóstico</span></span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mod)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div>
@@ -3470,7 +3510,7 @@ Tip
 </section>
 <section id="prueba-de-kruskal-wallis" class="level3" data-number="9.14.3">
 <h3 data-number="9.14.3" class="anchored" data-anchor-id="prueba-de-kruskal-wallis"><span class="header-section-number">9.14.3</span> Prueba de Kruskal-Wallis</h3>
-<p>La prueba de Kruskal-Wallis es el equivalente no paramétrico del ANOVA de una vía. Se aplica cuando existen <span class="math inline">\(k\)</span> muestras independientes y el supuesto de normalidad no se cumple. La prueba se basa en la asignación de rangos a todos los datos conjuntamente y se calcula el estadístico:</p>
+<p>La prueba de Kruskal-Wallis es el equivalente no paramétrico del ANOVA de una vía. Se aplica cuando existen <span class="math inline">\(k\)</span> muestras independientes y el supuesto de normalidad no se cumple. La prueba se basa en la asignación de rangos a todos los datos conjuntamente y se calcula el estadístico <span class="citation" data-cites="kruskal1952ranks">(<a href="references.html#ref-kruskal1952ranks" role="doc-biblioref">Kruskal y Wallis, 1952</a>)</span>:</p>
 <p><span id="eq-kw"><span class="math display">\[
 H = \frac{12}{n(n+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(n+1)
 \tag{9.10}\]</span></span></p>
@@ -3487,8 +3527,8 @@ H = \frac{12}{n(n+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(n+1)
 \]</span></p>
 <p>donde <span class="math inline">\(T\)</span> es el número de empates en cada grupo de observaciones coincidentes.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kruskal-Wallis: alternativa no paramétrica al ANOVA del DCA</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kruskal.test</span>(Rendimiento <span class="sc">~</span> Tratamiento, <span class="at">data =</span> datos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kruskal-Wallis: alternativa no paramétrica al ANOVA del DCA</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kruskal.test</span>(Rendimiento <span class="sc">~</span> Tratamiento, <span class="at">data =</span> datos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div>
@@ -3503,7 +3543,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFamVtcGxvIGNvbiBkYXRv
 </section>
 <section id="prueba-de-friedman" class="level3" data-number="9.14.4">
 <h3 data-number="9.14.4" class="anchored" data-anchor-id="prueba-de-friedman"><span class="header-section-number">9.14.4</span> Prueba de Friedman</h3>
-<p>La prueba de Friedman es el equivalente no paramétrico del ANOVA de dos vías con bloques (DBCA). Se basa en asignar rangos a los datos dentro de cada bloque:</p>
+<p>La prueba de Friedman es el equivalente no paramétrico del ANOVA de dos vías con bloques (DBCA). Se basa en asignar rangos a los datos dentro de cada bloque <span class="citation" data-cites="friedman1937ranks">(<a href="references.html#ref-friedman1937ranks" role="doc-biblioref">Friedman, 1937</a>)</span>:</p>
 <p><span id="eq-friedman"><span class="math display">\[
 \chi^2_R = \frac{12}{bt(t+1)} \sum_{i=1}^{t} R_{i.}^2 - 3b(t+1)
 \tag{9.11}\]</span></span></p>
@@ -3519,8 +3559,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFamVtcGxvIGNvbiBkYXRv
 \]</span></p>
 <p>donde <span class="math inline">\(T_i = \sum_h (t_{ih}^3 - t_{ih})\)</span> y <span class="math inline">\(t_{ih}\)</span> es el número de observaciones coincidentes en la categoría <span class="math inline">\(h\)</span> del bloque <span class="math inline">\(i\)</span>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Friedman: alternativa no paramétrica al ANOVA del DBCA</span></span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="fu">friedman.test</span>(Rendimiento <span class="sc">~</span> Tratamiento <span class="sc">|</span> Bloque, <span class="at">data =</span> datos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Friedman: alternativa no paramétrica al ANOVA del DBCA</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="fu">friedman.test</span>(Rendimiento <span class="sc">~</span> Tratamiento <span class="sc">|</span> Bloque, <span class="at">data =</span> datos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div>
@@ -3579,11 +3619,11 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFamVtcGxvIGNvbiBlc3Ry
 </table>
 <section id="prueba-de-dunn" class="level4" data-number="9.14.5.1">
 <h4 data-number="9.14.5.1" class="anchored" data-anchor-id="prueba-de-dunn"><span class="header-section-number">9.14.5.1</span> Prueba de Dunn</h4>
-<p>La prueba de Dunn es la más utilizada como post hoc al Kruskal-Wallis. Permite ajustar el valor <span class="math inline">\(p\)</span> por múltiples comparaciones usando los métodos de Bonferroni, Holm, Benjamini-Hochberg, entre otros.</p>
+<p>La prueba de Dunn compara grupos por pares usando los rangos del análisis de Kruskal-Wallis <span class="citation" data-cites="dunn1964ranks">(<a href="references.html#ref-dunn1964ranks" role="doc-biblioref">Dunn, 1964</a>)</span>. Permite ajustar el valor <span class="math inline">\(p\)</span> por múltiples comparaciones usando los métodos de Bonferroni, Holm, Benjamini-Hochberg, entre otros.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(FSA)</span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dunnTest</span>(Rendimiento <span class="sc">~</span> Tratamiento, <span class="at">data =</span> datos, <span class="at">method =</span> <span class="st">"bonferroni"</span>)</span>
-<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="co"># method puede ser: "bonferroni", "holm", "bh" (Benjamini-Hochberg)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(FSA)</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dunnTest</span>(Rendimiento <span class="sc">~</span> Tratamiento, <span class="at">data =</span> datos, <span class="at">method =</span> <span class="st">"bonferroni"</span>)</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="co"># method puede ser: "bonferroni", "holm", "bh" (Benjamini-Hochberg)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div>
@@ -3682,22 +3722,22 @@ Tabla&nbsp;9.8: Comparación de los principales diseños experimentales
 <h3 class="unnumbered anchored" data-anchor-id="demo-interactiva.-del-diseño-a-la-conclusión">Demo interactiva. Del diseño a la conclusión</h3>
 <p>Identifique primero el diseño y la unidad experimental. El panel usa el valor <span class="math inline">\(p\)</span> solo después de considerar la estructura de los datos y el diagnóstico del modelo.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb58" data-startfrom="2092" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2091;"><span id="cb58-2092"><a href="#cb58-2092" aria-hidden="true" tabindex="-1"></a>viewof diseno_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb58-2093"><a href="#cb58-2093" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"DCA de un factor"</span><span class="op">,</span> <span class="st">"DBCA de un factor"</span><span class="op">,</span> <span class="st">"Factorial, parcelas divididas u otro"</span>]<span class="op">,</span></span>
-<span id="cb58-2094"><a href="#cb58-2094" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"1. ¿Cuál es el diseño?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"DCA de un factor"</span>}</span>
-<span id="cb58-2095"><a href="#cb58-2095" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb58-2096"><a href="#cb58-2096" aria-hidden="true" tabindex="-1"></a>viewof unidad_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb58-2097"><a href="#cb58-2097" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"Sí"</span>]<span class="op">,</span></span>
-<span id="cb58-2098"><a href="#cb58-2098" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"2. ¿Identificaste la unidad experimental y cómo se asignó el tratamiento?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
-<span id="cb58-2099"><a href="#cb58-2099" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb58-2100"><a href="#cb58-2100" aria-hidden="true" tabindex="-1"></a>viewof diagnostico_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb58-2101"><a href="#cb58-2101" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"Compatible"</span><span class="op">,</span> <span class="st">"Varianzas desiguales"</span><span class="op">,</span> <span class="st">"Otros patrones"</span>]<span class="op">,</span></span>
-<span id="cb58-2102"><a href="#cb58-2102" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"3. ¿Qué muestran los diagnósticos del modelo ajustado al diseño?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
-<span id="cb58-2103"><a href="#cb58-2103" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb58-2104"><a href="#cb58-2104" aria-hidden="true" tabindex="-1"></a>viewof resultado_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb58-2105"><a href="#cb58-2105" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"p &lt; α"</span><span class="op">,</span> <span class="st">"p ≥ α"</span>]<span class="op">,</span></span>
-<span id="cb58-2106"><a href="#cb58-2106" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"4. ¿Cuál es el resultado de la prueba global?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
-<span id="cb58-2107"><a href="#cb58-2107" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb60" data-startfrom="2113" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2112;"><span id="cb60-2113"><a href="#cb60-2113" aria-hidden="true" tabindex="-1"></a>viewof diseno_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb60-2114"><a href="#cb60-2114" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"DCA de un factor"</span><span class="op">,</span> <span class="st">"DBCA de un factor"</span><span class="op">,</span> <span class="st">"Factorial, parcelas divididas u otro"</span>]<span class="op">,</span></span>
+<span id="cb60-2115"><a href="#cb60-2115" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"1. ¿Cuál es el diseño?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"DCA de un factor"</span>}</span>
+<span id="cb60-2116"><a href="#cb60-2116" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb60-2117"><a href="#cb60-2117" aria-hidden="true" tabindex="-1"></a>viewof unidad_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb60-2118"><a href="#cb60-2118" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"Sí"</span>]<span class="op">,</span></span>
+<span id="cb60-2119"><a href="#cb60-2119" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"2. ¿Identificaste la unidad experimental y cómo se asignó el tratamiento?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
+<span id="cb60-2120"><a href="#cb60-2120" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb60-2121"><a href="#cb60-2121" aria-hidden="true" tabindex="-1"></a>viewof diagnostico_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb60-2122"><a href="#cb60-2122" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"Compatible"</span><span class="op">,</span> <span class="st">"Varianzas desiguales"</span><span class="op">,</span> <span class="st">"Otros patrones"</span>]<span class="op">,</span></span>
+<span id="cb60-2123"><a href="#cb60-2123" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"3. ¿Qué muestran los diagnósticos del modelo ajustado al diseño?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
+<span id="cb60-2124"><a href="#cb60-2124" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb60-2125"><a href="#cb60-2125" aria-hidden="true" tabindex="-1"></a>viewof resultado_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb60-2126"><a href="#cb60-2126" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"p &lt; α"</span><span class="op">,</span> <span class="st">"p ≥ α"</span>]<span class="op">,</span></span>
+<span id="cb60-2127"><a href="#cb60-2127" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"4. ¿Cuál es el resultado de la prueba global?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
+<span id="cb60-2128"><a href="#cb60-2128" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-11-1" data-nodetype="declaration">
@@ -3728,30 +3768,30 @@ Tabla&nbsp;9.8: Comparación de los principales diseños experimentales
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb59" data-startfrom="2111" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2110;"><span id="cb59-2111"><a href="#cb59-2111" aria-hidden="true" tabindex="-1"></a>orientar_decision <span class="op">=</span> (diseno<span class="op">,</span> unidad<span class="op">,</span> diagnostico<span class="op">,</span> resultado) <span class="kw">=&gt;</span> {</span>
-<span id="cb59-2112"><a href="#cb59-2112" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (unidad <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
-<span id="cb59-2113"><a href="#cb59-2113" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Identifica la unidad a la que se asignó el tratamiento. Revisa los bloques y distingue las submuestras y las mediciones repetidas."</span><span class="op">;</span></span>
-<span id="cb59-2114"><a href="#cb59-2114" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb59-2115"><a href="#cb59-2115" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
-<span id="cb59-2116"><a href="#cb59-2116" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Ajusta el modelo del diseño y examina residuos y observaciones influyentes. Justifica la independencia a partir de la asignación."</span><span class="op">;</span></span>
-<span id="cb59-2117"><a href="#cb59-2117" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb59-2118"><a href="#cb59-2118" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Varianzas desiguales"</span>) {</span>
-<span id="cb59-2119"><a href="#cb59-2119" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (diseno <span class="op">===</span> <span class="st">"DCA de un factor"</span>) {</span>
-<span id="cb59-2120"><a href="#cb59-2120" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="st">"Con grupos independientes y una pregunta sobre medias, considera el ANOVA de Welch mediante oneway.test(). Revisa la dispersión y el tamaño de cada grupo."</span><span class="op">;</span></span>
-<span id="cb59-2121"><a href="#cb59-2121" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb59-2122"><a href="#cb59-2122" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Considera un modelo con varianzas distintas que conserve el bloqueo o la estructura del diseño."</span><span class="op">;</span></span>
-<span id="cb59-2123"><a href="#cb59-2123" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb59-2124"><a href="#cb59-2124" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Otros patrones"</span>) {</span>
-<span id="cb59-2125"><a href="#cb59-2125" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Revisa la forma del modelo, las observaciones influyentes y la variable respuesta. Si consideras una transformación o una prueba por rangos, justifica qué hipótesis responde y respeta el diseño."</span><span class="op">;</span></span>
-<span id="cb59-2126"><a href="#cb59-2126" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb59-2127"><a href="#cb59-2127" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (resultado <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
-<span id="cb59-2128"><a href="#cb59-2128" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Evalúa la prueba global del término pertinente. En un factorial, examina la interacción. En parcelas divididas, identifica el estrato de error de cada efecto."</span><span class="op">;</span></span>
-<span id="cb59-2129"><a href="#cb59-2129" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb59-2130"><a href="#cb59-2130" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (resultado <span class="op">===</span> <span class="st">"p &lt; α"</span>) {</span>
-<span id="cb59-2131"><a href="#cb59-2131" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Hay evidencia contra la hipótesis global del efecto evaluado. Usa las comparaciones que respondan a la pregunta y ajusta por multiplicidad cuando corresponda."</span><span class="op">;</span></span>
-<span id="cb59-2132"><a href="#cb59-2132" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb59-2133"><a href="#cb59-2133" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">"La prueba global aporta evidencia insuficiente para rechazar la hipótesis evaluada. Examina la magnitud y la precisión de las estimaciones. Los contrastes planificados siguen su propio plan de análisis."</span><span class="op">;</span></span>
-<span id="cb59-2134"><a href="#cb59-2134" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb61" data-startfrom="2132" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2131;"><span id="cb61-2132"><a href="#cb61-2132" aria-hidden="true" tabindex="-1"></a>orientar_decision <span class="op">=</span> (diseno<span class="op">,</span> unidad<span class="op">,</span> diagnostico<span class="op">,</span> resultado) <span class="kw">=&gt;</span> {</span>
+<span id="cb61-2133"><a href="#cb61-2133" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (unidad <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
+<span id="cb61-2134"><a href="#cb61-2134" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Identifica la unidad a la que se asignó el tratamiento. Revisa los bloques y distingue las submuestras y las mediciones repetidas."</span><span class="op">;</span></span>
+<span id="cb61-2135"><a href="#cb61-2135" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb61-2136"><a href="#cb61-2136" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
+<span id="cb61-2137"><a href="#cb61-2137" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Ajusta el modelo del diseño y examina residuos y observaciones influyentes. Justifica la independencia a partir de la asignación."</span><span class="op">;</span></span>
+<span id="cb61-2138"><a href="#cb61-2138" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb61-2139"><a href="#cb61-2139" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Varianzas desiguales"</span>) {</span>
+<span id="cb61-2140"><a href="#cb61-2140" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (diseno <span class="op">===</span> <span class="st">"DCA de un factor"</span>) {</span>
+<span id="cb61-2141"><a href="#cb61-2141" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="st">"Con grupos independientes y una pregunta sobre medias, considera el ANOVA de Welch mediante oneway.test(). Revisa la dispersión y el tamaño de cada grupo."</span><span class="op">;</span></span>
+<span id="cb61-2142"><a href="#cb61-2142" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb61-2143"><a href="#cb61-2143" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Considera un modelo con varianzas distintas que conserve el bloqueo o la estructura del diseño."</span><span class="op">;</span></span>
+<span id="cb61-2144"><a href="#cb61-2144" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb61-2145"><a href="#cb61-2145" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Otros patrones"</span>) {</span>
+<span id="cb61-2146"><a href="#cb61-2146" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Revisa la forma del modelo, las observaciones influyentes y la variable respuesta. Si consideras una transformación o una prueba por rangos, justifica qué hipótesis responde y respeta el diseño."</span><span class="op">;</span></span>
+<span id="cb61-2147"><a href="#cb61-2147" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb61-2148"><a href="#cb61-2148" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (resultado <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
+<span id="cb61-2149"><a href="#cb61-2149" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Evalúa la prueba global del término pertinente. En un factorial, examina la interacción. En parcelas divididas, identifica el estrato de error de cada efecto."</span><span class="op">;</span></span>
+<span id="cb61-2150"><a href="#cb61-2150" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb61-2151"><a href="#cb61-2151" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (resultado <span class="op">===</span> <span class="st">"p &lt; α"</span>) {</span>
+<span id="cb61-2152"><a href="#cb61-2152" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Hay evidencia contra la hipótesis global del efecto evaluado. Usa las comparaciones que respondan a la pregunta y ajusta por multiplicidad cuando corresponda."</span><span class="op">;</span></span>
+<span id="cb61-2153"><a href="#cb61-2153" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb61-2154"><a href="#cb61-2154" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">"La prueba global aporta evidencia insuficiente para rechazar la hipótesis evaluada. Examina la magnitud y la precisión de las estimaciones. Los contrastes planificados siguen su propio plan de análisis."</span><span class="op">;</span></span>
+<span id="cb61-2155"><a href="#cb61-2155" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-12" data-nodetype="declaration">
 
@@ -3759,9 +3799,9 @@ Tabla&nbsp;9.8: Comparación de los principales diseños experimentales
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb60" data-startfrom="2139" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2138;"><span id="cb60-2139"><a href="#cb60-2139" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;aside aria-live="polite"&gt;&lt;p&gt;</span><span class="sc">${</span><span class="fu">orientar_decision</span>(</span>
-<span id="cb60-2140"><a href="#cb60-2140" aria-hidden="true" tabindex="-1"></a>  diseno_decision<span class="op">,</span> unidad_decision<span class="op">,</span> diagnostico_decision<span class="op">,</span> resultado_decision</span>
-<span id="cb60-2141"><a href="#cb60-2141" aria-hidden="true" tabindex="-1"></a>)<span class="sc">}</span><span class="vs">&lt;/p&gt;&lt;/aside&gt;`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb62" data-startfrom="2160" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2159;"><span id="cb62-2160"><a href="#cb62-2160" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;aside aria-live="polite"&gt;&lt;p&gt;</span><span class="sc">${</span><span class="fu">orientar_decision</span>(</span>
+<span id="cb62-2161"><a href="#cb62-2161" aria-hidden="true" tabindex="-1"></a>  diseno_decision<span class="op">,</span> unidad_decision<span class="op">,</span> diagnostico_decision<span class="op">,</span> resultado_decision</span>
+<span id="cb62-2162"><a href="#cb62-2162" aria-hidden="true" tabindex="-1"></a>)<span class="sc">}</span><span class="vs">&lt;/p&gt;&lt;/aside&gt;`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-13" data-nodetype="expression">
 
@@ -4113,6 +4153,7 @@ Tabla&nbsp;9.11: Resumen por semana, variable y tratamiento. DE significa desvia
 </div>
 <div id="exr-doe6" class="theorem exercise">
 <p><span class="theorem-title"><strong>Ejercicio 9.6</strong></span> Adnise Samanta Christophe y Meriche Nayeder Toussaint evaluaron el valor nutricional del fruto del árbol de pan (<em>Artocarpus altilis</em>) para su uso en la alimentación de rumiantes. El ejercicio considera dos factores. El componente del fruto tiene cuatro niveles (exocarpio, mesocarpio, endocarpio y fruto entero) y la madurez tiene dos (inmaduro y maduro).</p>
+<p>Los datos corresponden al estudio publicado por <span class="citation" data-cites="marzall2026frutapan">Marzall Amaral et&nbsp;al. (<a href="references.html#ref-marzall2026frutapan" role="doc-biblioref">2026</a>)</span>. La Tabla 4 del artículo presenta los resultados de composición nutricional por componente y madurez. En la <a href="./02-estdesc.html#exr-frutapan-fdn">práctica de estadística descriptiva</a> se trabajó con la fibra en detergente neutro del mesocarpio.</p>
 <p>En la hoja <code>nutricional</code> del archivo <a href="DATOS_EPAR/nutricional_24017.xlsx" download="nutricional_24017.xlsx">nutricional_24017.xlsx</a> hay cinco registros por combinación de componente y madurez. Las variables son:</p>
 <ul>
 <li><strong>Madurez</strong>. Grado de madurez del fruto.</li>
@@ -4124,11 +4165,11 @@ Tabla&nbsp;9.11: Resumen por semana, variable y tratamiento. DE significa desvia
 <li>FDA: fibra detergente ácida (%)</li>
 <li>MM: materia mineral (%)</li>
 <li>MO: materia orgánica (%)</li>
-<li>CHOs: carbohidratos totales (%)</li>
+<li>CHOs: carbohidratos solubles (%), según la metodología y la Tabla 4 del artículo. En la hoja <code>labs_nutri</code> figura con la etiqueta «Carbohidratos totales».</li>
 </ul>
 </div>
 <ol type="a">
-<li>Consulte el protocolo del estudio e indique qué muestra aportó cada medición. La hoja contiene un número de repetición por combinación, pero no identifica el fruto de origen. Documente si ese número distingue muestras independientes o enlaza componentes obtenidos de un mismo fruto o muestra. <a href="https://doi.org/10.53588/alpa.340106">Metodología del estudio</a>.</li>
+<li>Consulte el protocolo del estudio e indique qué muestra aportó cada medición. La hoja contiene un número de repetición por combinación, pero no identifica el fruto de origen. Documente si ese número distingue muestras independientes o enlaza componentes obtenidos de un mismo fruto o muestra <span class="citation" data-cites="marzall2026frutapan">(<a href="references.html#ref-marzall2026frutapan" role="doc-biblioref">Marzall Amaral et&nbsp;al., 2026</a>)</span>.</li>
 <li>Elija una variable de respuesta, como materia seca o proteína cruda. Prepare una tabla con media y desviación estándar, y grafique la interacción entre madurez y componente.</li>
 <li>Si se confirma que las observaciones son independientes, ajuste el ANOVA factorial e interprete la interacción antes de comparar las medias. Si hay mediciones vinculadas, identifique qué agrupación debe representar el modelo. Cuando falte la clave necesaria para comprobar la agrupación, presente los resultados descriptivos y explique qué información permitiría completar el análisis inferencial.</li>
 </ol>
@@ -4136,15 +4177,15 @@ Tabla&nbsp;9.11: Resumen por semana, variable y tratamiento. DE significa desvia
 <p><span class="theorem-title"><strong>Ejercicio 9.7</strong></span> <strong>¿Depende el efecto de la cobertura del nivel de riego?</strong></p>
 <p>En un ensayo simulado de maíz se asignaron al azar cuatro combinaciones de riego y cobertura a 16 parcelas comparables. Se aplicó una combinación a cada parcela, con cuatro parcelas por combinación. El rendimiento de grano se expresa en toneladas por hectárea.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>ensayo_riego <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Parcela =</span> <span class="fu">sprintf</span>(<span class="st">"P%02d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">16</span>),</span>
-<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Riego =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Bajo"</span>, <span class="st">"Suficiente"</span>), <span class="at">each =</span> <span class="dv">8</span>),</span>
-<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Bajo"</span>, <span class="st">"Suficiente"</span>)),</span>
-<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cobertura =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Sin"</span>, <span class="st">"Con"</span>), <span class="at">each =</span> <span class="dv">4</span>), <span class="at">times =</span> <span class="dv">2</span>),</span>
-<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>                     <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Sin"</span>, <span class="st">"Con"</span>)),</span>
-<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rendimiento =</span> <span class="fu">c</span>(<span class="fl">4.1</span>, <span class="fl">4.4</span>, <span class="fl">4.7</span>, <span class="fl">4.8</span>, <span class="fl">4.8</span>, <span class="fl">5.0</span>, <span class="fl">5.2</span>, <span class="fl">5.4</span>,</span>
-<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a>                  <span class="fl">4.4</span>, <span class="fl">4.6</span>, <span class="fl">4.8</span>, <span class="fl">5.0</span>, <span class="fl">5.8</span>, <span class="fl">6.1</span>, <span class="fl">6.3</span>, <span class="fl">6.6</span>)</span>
-<span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>ensayo_riego <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Parcela =</span> <span class="fu">sprintf</span>(<span class="st">"P%02d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">16</span>),</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Riego =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Bajo"</span>, <span class="st">"Suficiente"</span>), <span class="at">each =</span> <span class="dv">8</span>),</span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Bajo"</span>, <span class="st">"Suficiente"</span>)),</span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cobertura =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Sin"</span>, <span class="st">"Con"</span>), <span class="at">each =</span> <span class="dv">4</span>), <span class="at">times =</span> <span class="dv">2</span>),</span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a>                     <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Sin"</span>, <span class="st">"Con"</span>)),</span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rendimiento =</span> <span class="fu">c</span>(<span class="fl">4.1</span>, <span class="fl">4.4</span>, <span class="fl">4.7</span>, <span class="fl">4.8</span>, <span class="fl">4.8</span>, <span class="fl">5.0</span>, <span class="fl">5.2</span>, <span class="fl">5.4</span>,</span>
+<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a>                  <span class="fl">4.4</span>, <span class="fl">4.6</span>, <span class="fl">4.8</span>, <span class="fl">5.0</span>, <span class="fl">5.8</span>, <span class="fl">6.1</span>, <span class="fl">6.3</span>, <span class="fl">6.6</span>)</span>
+<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol type="a">
 <li>Identifique la unidad experimental y los niveles de cada factor. Verifique cuántas parcelas hay por combinación.</li>
@@ -4216,6 +4257,32 @@ eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0xNSIsImlubGluZSI6ZmFsc2UsIm1l
 <script type="vfs-file">
 WyJkYXRvcy9hcnJvel9kYmNhLmNzdiJd
 </script>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-dunn1964ranks" class="csl-entry" role="listitem">
+Dunn, O. J. (1964). Multiple comparisons using rank sums. <em>Technometrics</em>, <em>6</em>(3), 241-252. <a href="https://doi.org/10.1080/00401706.1964.10490181">https://doi.org/10.1080/00401706.1964.10490181</a>
+</div>
+<div id="ref-friedman1937ranks" class="csl-entry" role="listitem">
+Friedman, M. (1937). The use of ranks to avoid the assumption of normality implicit in the analysis of variance. <em>Journal of the American Statistical Association</em>, <em>32</em>(200), 675-701. <a href="https://doi.org/10.1080/01621459.1937.10503522">https://doi.org/10.1080/01621459.1937.10503522</a>
+</div>
+<div id="ref-gomez1984agricultural" class="csl-entry" role="listitem">
+Gomez, K. A., y Gomez, A. A. (1984). <em>Statistical procedures for agricultural research</em> (2.ª ed.). John Wiley &amp; Sons. <a href="https://www.wiley.com/en-in/shop/general-introductory-agriculture/statistical-procedures-for-agricultural-research-2nd-edition-p-9780471870920">https://www.wiley.com/en-in/shop/general-introductory-agriculture/statistical-procedures-for-agricultural-research-2nd-edition-p-9780471870920</a>
+</div>
+<div id="ref-hurlbert1984pseudo" class="csl-entry" role="listitem">
+Hurlbert, S. H. (1984). Pseudoreplication and the design of ecological field experiments. <em>Ecological Monographs</em>, <em>54</em>(2), 187-211. <a href="https://doi.org/10.2307/1942661">https://doi.org/10.2307/1942661</a>
+</div>
+<div id="ref-kruskal1952ranks" class="csl-entry" role="listitem">
+Kruskal, W. H., y Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. <em>Journal of the American Statistical Association</em>, <em>47</em>(260), 583-621. <a href="https://doi.org/10.1080/01621459.1952.10483441">https://doi.org/10.1080/01621459.1952.10483441</a>
+</div>
+<div id="ref-marzall2026frutapan" class="csl-entry" role="listitem">
+Marzall Amaral, R., Christophe, A. S., Toussaint, M. N., Angulo Sandoval, G., y Navarrete Carreño, O. (2026). Valor nutricional de la fruta pan (<span>Artocarpus altilis</span>) y sus componentes en dos estadios de maduración para rumiantes. <em>Archivos Latinoamericanos de Producción Animal</em>, <em>34</em>(1), 65-74. <a href="https://doi.org/10.53588/alpa.340106">https://doi.org/10.53588/alpa.340106</a>
+</div>
+<div id="ref-montgomery2019design" class="csl-entry" role="listitem">
+Montgomery, D. C. (2019). <em>Design and analysis of experiments</em> (10.ª ed.). John Wiley &amp; Sons. <a href="https://www.wiley.com/en-gb/design-and-analysis-of-experiments-10th-edition-p-9781119492443">https://www.wiley.com/en-gb/design-and-analysis-of-experiments-10th-edition-p-9781119492443</a>
+</div>
+<div id="ref-utoronto-block-efficiency" class="csl-entry" role="listitem">
+University of Toronto, Department of Statistical Sciences. (s.&nbsp;f.). <em>Efficiency of <span>RB</span> design compared to <span>CR</span> design</em>. Recuperado 14 de diciembre de 2026, de <a href="https://utstat.utoronto.ca/reid/sta2004f06/effic.pdf">https://utstat.utoronto.ca/reid/sta2004f06/effic.pdf</a>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

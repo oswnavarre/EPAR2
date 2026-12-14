@@ -35,7 +35,7 @@ Al finalizar este capítulo, el lector será capaz de:
 
 Un primer paso en el análisis de datos es resumir los datos. En esta sección exploraremos dos formas de resumir la información usando tablas o gráficos.
 
-Las tablas y los gráficos se escogen de acuerdo al tipo de variable que está siendo analizada. Empezaremos por revisar las tablas para variables cualitativas y cuantitativas.
+Las tablas y los gráficos se escogen de acuerdo al tipo de variable que está siendo analizada. Empezaremos por revisar las tablas para variables cualitativas y cuantitativas [@illowsky2023statistics].
 
 ### Tablas para variables cualitativas
 
@@ -183,7 +183,7 @@ kable(tbl_alt, booktabs = TRUE, digits = 3)
 
 #### Guía para seleccionar el gráfico adecuado {#sec-guiagraf}
 
-Antes de revisar cada tipo de gráfico, es útil tener una guía general para saber cuándo usar cada uno:
+Antes de revisar cada tipo de gráfico, es útil tener una guía general para saber cuándo usar cada uno [@tukey1977eda]:
 
 | Variable(s)                        | Objetivo                              | Gráfico recomendado              |
 |------------------------------------|---------------------------------------|----------------------------------|
@@ -444,9 +444,9 @@ El gráfico de violín con caja superpuesta (`geom_violin()` + `geom_boxplot()`)
 
 #### Diagramas de caja {#sec-cajas}
 
-Un diagrama de caja resume los valores numéricos de una variable categórica y ofrece una idea del rango de valores que puede tomar cada categoría. En la @fig-boxplot se muestra el diagrama de caja para la altura de plantas de caña de azúcar que fueron sometidas a 3 tratamientos diferentes de riego y fertilización.
+Un diagrama de caja resume la distribución de una variable cuantitativa y permite compararla entre categorías [@tukey1977eda; @nist-quantitative]. En la @fig-boxplot se muestra el diagrama de caja para la altura de plantas de caña de azúcar que fueron sometidas a 3 tratamientos diferentes de riego y fertilización.
 
-Para la interpretación de un diagrama de caja principalmente hay que fijarse en la línea central de la caja. Este valor corresponde a la mediana; el $50\%$ de los valores son menores a esta cantidad. Cuando la distribución de los datos es simétrica, la mediana se ubicará justo en el centro de la caja. Los puntos que se ven sobre o bajo la caja son considerados valores atípicos.
+Para la interpretación de un diagrama de caja principalmente hay que fijarse en la línea central de la caja. Este valor corresponde a la mediana; el $50\%$ de los valores son menores a esta cantidad. Cuando la distribución de los datos es simétrica, la mediana se ubicará justo en el centro de la caja. En el gráfico, los puntos que aparecen más allá de los bigotes señalan posibles valores atípicos.
 
 ```{r fig-boxplot, echo=FALSE, warning=FALSE}
 #| fig-cap: Diagrama de Caja para la Altura de plantas de caña de azúcar 149 días después del día de siembra
@@ -517,7 +517,7 @@ En `ggplot2`, `geom_smooth(method = "lm")` añade la línea de regresión con su
 
 ## Medidas numéricas de resumen
 
-Una medida numérica de resumen es un número único que se calcula a partir de una muestra que transmite una característica específica de toda la muestra. Las medidas numéricas sirven para medir la tendencia central, la dispersión o la posición de los datos.
+Una medida numérica de resumen es un número único que se calcula a partir de una muestra que transmite una característica específica de toda la muestra. Las medidas numéricas sirven para medir la tendencia central, la dispersión o la posición de los datos [@illowsky2023statistics].
 
 ### Medidas de tendencia central
 
@@ -1204,7 +1204,7 @@ En el proceso de análisis de datos, adicional a los scripts, la mayoría de oca
 
 ### Creación de proyectos en RStudio {#sec-projectR}
 
-RStudio tiene una forma más eficiente de manejar los directorios de trabajo, utilizando **proyectos**. Un proyecto es simplemente un directorio de trabajo designado con un archivo de extensión `.Rproj`.
+RStudio tiene una forma más eficiente de manejar los directorios de trabajo, utilizando **proyectos**. Un proyecto es simplemente un directorio de trabajo designado con un archivo de extensión `.Rproj` [@posit-projects].
 
 Una buena práctica es crear un proyecto en RStudio por cada investigación, tarea o proyecto de análisis. Dentro de la carpeta del proyecto es recomendable tener subcarpetas:
 
@@ -1327,7 +1327,7 @@ glimpse(datos)
 
 ### La gramática del paquete `ggplot2` para la construcción de gráficos {#sec-bars1}
 
-De manera general la gramática para construir un gráfico es:
+De manera general la gramática para construir un gráfico es [@wickham2016ggplot2]:
 
 ```{r eval=FALSE, include=TRUE}
 ggplot(data = ... , mapping = ...) +
@@ -1723,6 +1723,84 @@ Las barras de error con **desviación estándar** muestran la variabilidad de lo
 ---
 
 ## Ejercicios {.unnumbered}
+
+### ¿En qué ciudades fue más frecuente el consumo diario de tomate? {#exr-tomate-ciudad .unnumbered}
+
+El archivo [tomate_consumo_ciudad.csv](datos/tomate_consumo_ciudad.csv){download="tomate_consumo_ciudad.csv"} contiene la ciudad y la frecuencia de consumo de tomate de las personas encuestadas en siete ciudades de Honduras @inestroza2026tomate. Cada fila corresponde a una persona encuestada.
+
+1. Identifique cuál de las dos variables es nominal y cuál es ordinal. Ordene las categorías de frecuencia de menor a mayor.
+2. Cuente las respuestas por ciudad y frecuencia. Calcule el porcentaje de cada categoría usando como denominador el total de personas encuestadas en esa ciudad.
+3. Seleccione la categoría `Diario`, ordene las ciudades por porcentaje y construya un gráfico de barras. Identifique las ciudades con mayor y menor porcentaje de consumo diario entre las personas encuestadas.
+
+::: {.callout-note collapse="true"}
+### Solución comentada
+
+```{r}
+#| label: sol-tomate-ciudad
+library(dplyr)
+library(ggplot2)
+
+encuesta_tomate <- readr::read_csv("datos/tomate_consumo_ciudad.csv", show_col_types = FALSE)
+
+frecuencias_tomate <- encuesta_tomate |>
+  count(Ciudad, Frecuenciadeconsumodetomate) |>
+  group_by(Ciudad) |>
+  mutate(porcentaje = 100 * n / sum(n)) |>
+  ungroup()
+
+tomate_diario <- frecuencias_tomate |>
+  filter(Frecuenciadeconsumodetomate == "Diario") |>
+  arrange(desc(porcentaje))
+
+tomate_diario
+
+ggplot(tomate_diario, aes(x = porcentaje, y = reorder(Ciudad, porcentaje))) +
+  geom_col() +
+  labs(x = "Personas encuestadas que consumen tomate a diario (%)", y = "Ciudad")
+```
+
+La ciudad es nominal. La frecuencia es ordinal y va de una vez a la semana a tres veces a la semana y, por último, a diario. En la encuesta, Danlí tuvo el mayor porcentaje de consumo diario (73,0 %) y La Esperanza, el menor (27,1 %).
+:::
+
+### ¿Cuánto cambia la fibra del mesocarpio entre estados de madurez? {#exr-frutapan-fdn .unnumbered}
+
+La hoja `nutricional` del archivo [nutricional_24017.xlsx](DATOS_EPAR/nutricional_24017.xlsx){download="nutricional_24017.xlsx"} contiene mediciones de la composición de la fruta pan @marzall2026frutapan. En esta práctica se usa la fibra en detergente neutro (`FDN`), expresada en porcentaje.
+
+1. Importe la hoja `nutricional` y seleccione solo el `Mesocarpio`. Calcule el número de registros, la media y la desviación estándar de FDN por estado de madurez.
+2. Dibuje un gráfico de puntos de FDN por madurez. Muestre las cinco observaciones de cada grupo.
+3. Reste la media del mesocarpio inmaduro de la del maduro antes de redondear. Exprese el resultado en puntos porcentuales y explique qué indica el signo de la diferencia.
+
+::: {.callout-note collapse="true"}
+### Solución comentada
+
+```{r}
+#| label: sol-frutapan-fdn
+library(dplyr)
+library(ggplot2)
+
+nutricion_frutapan <- readxl::read_excel(
+  "DATOS_EPAR/nutricional_24017.xlsx", sheet = "nutricional"
+)
+
+mesocarpio_frutapan <- nutricion_frutapan |>
+  filter(Componente == "Mesocarpio") |>
+  mutate(Madurez = factor(Madurez, levels = c("Inmadura", "Madura")))
+
+resumen_fdn <- mesocarpio_frutapan |>
+  group_by(Madurez) |>
+  summarise(n = n(), media = mean(FDN), desv = sd(FDN), .groups = "drop")
+
+diferencia_fdn <- with(resumen_fdn, media[Madurez == "Madura"] - media[Madurez == "Inmadura"])
+resumen_fdn
+round(diferencia_fdn, 1)
+
+ggplot(mesocarpio_frutapan, aes(x = Madurez, y = FDN)) +
+  geom_point(position = position_jitter(width = 0.12, height = 0, seed = 201)) +
+  labs(x = "Estado de madurez", y = "Fibra en detergente neutro (%)")
+```
+
+La FDN media fue de 72,8 % en el grupo inmaduro y de 32,2 % en el maduro. La resta con los valores sin redondear da −40,5 puntos porcentuales. En los registros analizados, el mesocarpio maduro presentó un porcentaje medio de FDN más bajo.
+:::
 
 ::: {#exr-grafico-adecuado}
 

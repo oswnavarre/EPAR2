@@ -61,7 +61,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -327,7 +347,10 @@ window.Quarto = {
   </ul></li>
   </ul></li>
   <li><a href="#resumen-de-funciones-r-del-capítulo" id="toc-resumen-de-funciones-r-del-capítulo" class="nav-link" data-scroll-target="#resumen-de-funciones-r-del-capítulo"><span class="header-section-number">8.6</span> Resumen de funciones R del capítulo</a></li>
-  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a>
+  <ul>
+  <li><a href="#practica-mombasa-regresion" id="toc-practica-mombasa-regresion" class="nav-link" data-scroll-target="#practica-mombasa-regresion">¿Cuánto cambia el nitrógeno estimado por cada unidad SPAD?</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -536,7 +559,7 @@ Importante
 </section>
 <section id="coeficiente-de-correlación-de-pearson" class="level3" data-number="8.4.2">
 <h3 data-number="8.4.2" class="anchored" data-anchor-id="coeficiente-de-correlación-de-pearson"><span class="header-section-number">8.4.2</span> Coeficiente de correlación de Pearson</h3>
-<p>El <strong>coeficiente de correlación de Pearson</strong> <span class="math inline">\(r\)</span> resuelve la limitación de la covarianza al dividirla entre el producto de las desviaciones estándar:</p>
+<p>El <strong>coeficiente de correlación de Pearson</strong> <span class="math inline">\(r\)</span> resuelve la limitación de la covarianza al dividirla entre el producto de las desviaciones estándar <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>:</p>
 <p><span class="math display">\[r = \dfrac{S_{xy}}{S_x \cdot S_y} = \dfrac{\dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n}(x_i-\bar{x})^2 \cdot \dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n}(y_i-\bar{y})^2}}\]</span></p>
 <p>El coeficiente <span class="math inline">\(r\)</span> toma valores entre <span class="math inline">\(-1\)</span> y <span class="math inline">\(1\)</span>:</p>
 <ul>
@@ -991,7 +1014,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBNYXRyaXogZGUgY29ycmVs
 <h3 data-number="8.5.1" class="anchored" data-anchor-id="sec-regsimple"><span class="header-section-number">8.5.1</span> Regresión lineal simple</h3>
 <section id="el-modelo" class="level4" data-number="8.5.1.1">
 <h4 data-number="8.5.1.1" class="anchored" data-anchor-id="el-modelo"><span class="header-section-number">8.5.1.1</span> El modelo</h4>
-<p>La <strong>regresión lineal simple</strong> modela la relación entre una variable explicativa <span class="math inline">\(X\)</span> y una variable respuesta <span class="math inline">\(Y\)</span> mediante:</p>
+<p>La <strong>regresión lineal simple</strong> modela la relación entre una variable explicativa <span class="math inline">\(X\)</span> y una variable respuesta <span class="math inline">\(Y\)</span> mediante <span class="citation" data-cites="james2021isl">(<a href="references.html#ref-james2021isl" role="doc-biblioref">James et&nbsp;al., 2021</a>)</span>:</p>
 <p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i\]</span></p>
 <p>donde:</p>
 <ul>
@@ -1144,7 +1167,7 @@ Tip
 </section>
 <section id="diagnósticos-del-modelo" class="level4" data-number="8.5.1.8">
 <h4 data-number="8.5.1.8" class="anchored" data-anchor-id="diagnósticos-del-modelo"><span class="header-section-number">8.5.1.8</span> Diagnósticos del modelo</h4>
-<p>Los supuestos del modelo de regresión lineal son: <strong>linealidad, normalidad de los residuos, homocedasticidad</strong> (varianza constante) e <strong>independencia</strong> de los errores. En R estos se evalúan visualmente con <code>plot(modelo)</code>:</p>
+<p>Los supuestos del modelo de regresión lineal son: <strong>linealidad, normalidad de los residuos, homocedasticidad</strong> (varianza constante) e <strong>independencia</strong> de los errores. En R estos se evalúan visualmente con <code>plot(modelo)</code> <span class="citation" data-cites="james2021isl">(<a href="references.html#ref-james2021isl" role="doc-biblioref">James et&nbsp;al., 2021</a>)</span>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo1)</span>
@@ -1214,7 +1237,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBEaWFnbsOzc3RpY29zIGRl
 </section>
 <section id="sec-regmultiple" class="level3" data-number="8.5.2">
 <h3 data-number="8.5.2" class="anchored" data-anchor-id="sec-regmultiple"><span class="header-section-number">8.5.2</span> Regresión lineal múltiple</h3>
-<p>En la práctica, una variable respuesta raramente depende de una sola variable explicativa. El rendimiento de cacao, por ejemplo, puede depender tanto de la fertilización como de la precipitación. La <strong>regresión lineal múltiple</strong> extiende el modelo simple a <span class="math inline">\(k\)</span> variables explicativas:</p>
+<p>En la práctica, una variable respuesta raramente depende de una sola variable explicativa. El rendimiento de cacao, por ejemplo, puede depender tanto de la fertilización como de la precipitación. La <strong>regresión lineal múltiple</strong> extiende el modelo simple a <span class="math inline">\(k\)</span> variables explicativas <span class="citation" data-cites="james2021isl">(<a href="references.html#ref-james2021isl" role="doc-biblioref">James et&nbsp;al., 2021</a>)</span>:</p>
 <p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_{1,i} + \beta_2 X_{2,i} + \cdots + \beta_k X_{k,i} + \varepsilon_i\]</span></p>
 <p>Los principios de estimación (MCO) son los mismos que en regresión simple. En notación matricial, si definimos:</p>
 <p><span class="math display">\[\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}\]</span></p>
@@ -1260,7 +1283,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSZWdyZXNpw7NuIGxpbmVh
 </section>
 <section id="r2-ajustado" class="level4" data-number="8.5.2.2">
 <h4 data-number="8.5.2.2" class="anchored" data-anchor-id="r2-ajustado"><span class="header-section-number">8.5.2.2</span> <span class="math inline">\(R^2\)</span> ajustado</h4>
-<p>Al añadir variables al modelo, el <span class="math inline">\(R^2\)</span> <strong>siempre aumenta</strong> aunque la nueva variable no sea útil. Para corregir este comportamiento, se utiliza el <strong><span class="math inline">\(R^2\)</span> ajustado</strong> que penaliza por el número de predictores <span class="math inline">\(k\)</span>:</p>
+<p>Al añadir variables al modelo de mínimos cuadrados, el <span class="math inline">\(R^2\)</span> del ajuste se mantiene o aumenta aunque las nuevas variables aporten poco a la predicción <span class="citation" data-cites="james2021isl">(<a href="references.html#ref-james2021isl" role="doc-biblioref">James et&nbsp;al., 2021</a>)</span>. Para corregir este comportamiento, se utiliza el <strong><span class="math inline">\(R^2\)</span> ajustado</strong> que penaliza por el número de predictores <span class="math inline">\(k\)</span>:</p>
 <p><span class="math display">\[R^2_{\text{adj}} = 1 - \dfrac{n-1}{n-k-1} \cdot \dfrac{\text{SCE}}{\text{STC}}\]</span></p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1331,7 +1354,7 @@ Importante
 </section>
 <section id="el-modelo-logístico" class="level4" data-number="8.5.3.2">
 <h4 data-number="8.5.3.2" class="anchored" data-anchor-id="el-modelo-logístico"><span class="header-section-number">8.5.3.2</span> El modelo logístico</h4>
-<p>La <strong>regresión logística</strong> modela directamente la <strong>probabilidad</strong> de que <span class="math inline">\(Y = 1\)</span>:</p>
+<p>La <strong>regresión logística</strong> modela directamente la <strong>probabilidad</strong> de que <span class="math inline">\(Y = 1\)</span> <span class="citation" data-cites="james2021isl">(<a href="references.html#ref-james2021isl" role="doc-biblioref">James et&nbsp;al., 2021</a>)</span>:</p>
 <p><span class="math display">\[P(Y = 1 \mid X) = \pi(X) = \dfrac{e^{\beta_0 + \beta_1 X}}{1 + e^{\beta_0 + \beta_1 X}} = \text{logístico}(\beta_0 + \beta_1 X)\]</span></p>
 <p>La función logística garantiza que la probabilidad esté siempre entre 0 y 1. El modelo se linealiza mediante la transformación <strong>logit</strong>:</p>
 <p><span class="math display">\[\log\left(\dfrac{\pi}{1-\pi}\right) = \beta_0 + \beta_1 X\]</span></p>
@@ -1605,12 +1628,81 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBUdSBhbsOhbGlzaXMgYXF1
 <p><span class="theorem-title"><strong>Ejercicio 8.8</strong></span> <strong>¿Qué tan bien predice el modelo el rendimiento de parcelas nuevas?</strong></p>
 <p>Use las 60 parcelas simuladas del capítulo. Puede generarlas con el código de la sección «Datos del capítulo» o descargar el <a href="materiales/diapositivas/cacao-regresion.csv">CSV de cacao</a>. Suponga que conoce la fertilización y la precipitación para cada parcela al predecir el rendimiento.</p>
 <ol type="a">
-<li>Use <code>set.seed(201)</code> y <code>sample.int(nrow(cacao), size = 45)</code> para seleccionar 45 parcelas de entrenamiento. Reserve las otras 15 para evaluar.</li>
+<li>Use <code>set.seed(201)</code> y <code>sample.int(nrow(cacao), size = 45)</code> para seleccionar 45 parcelas de entrenamiento. Reserve las otras 15 para evaluar el desempeño en datos que quedaron fuera del ajuste <span class="citation" data-cites="james2021isl">(<a href="references.html#ref-james2021isl" role="doc-biblioref">James et&nbsp;al., 2021, Capítulo 5</a>)</span>.</li>
 <li>Con las parcelas de entrenamiento, calcule el rendimiento medio y ajuste dos regresiones: una con fertilización y otra con fertilización y precipitación. Para cada parcela de evaluación, obtenga las tres predicciones: la media de referencia y las predicciones de ambos modelos.</li>
 <li>Compare las tres predicciones mediante la raíz del error cuadrático medio, calculada en R como <code>sqrt(mean((observado - predicho)^2))</code>. Exprese el error en kg/ha. Grafique lo observado frente a lo predicho para el modelo múltiple e incluya la línea de igualdad.</li>
 <li>Indique qué método tuvo menor error en las parcelas reservadas. Explique qué datos reuniría y cómo los separaría para evaluar la predicción en una finca distinta.</li>
 </ol>
 <p>Entregue un informe de Quarto con el código, el gráfico, los errores en kg/ha y una conclusión sobre el alcance de la comparación.</p>
+</div>
+<section id="practica-mombasa-regresion" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="practica-mombasa-regresion">¿Cuánto cambia el nitrógeno estimado por cada unidad SPAD?</h3>
+<p>Retome el archivo <a href="datos/mombasa_spad.csv" download="mombasa_spad.csv">mombasa_spad.csv</a> de la <a href="./intro.html#practica-mombasa-spad">práctica de preparación de datos</a>. En el estudio, <code>N</code> es la concentración de nitrógeno medida en laboratorio y expresada como porcentaje <span class="citation" data-cites="amaral2026mombasa">(<a href="references.html#ref-amaral2026mombasa" role="doc-biblioref">Amaral et&nbsp;al., 2026</a>)</span>. El archivo repite ese valor en cada lectura SPAD de una misma muestra y periodo. El archivo contiene 60 muestras del primer periodo. El artículo documenta que se excluyó una muestra por un error de digitación en <code>N</code>. En el CSV corresponde a <code>T1</code>, repetición 9 del primer periodo, con <code>N = 5.13</code>.</p>
+<ol type="1">
+<li>Filtre <code>Period == 1</code>. Verifique que las lecturas de cada muestra tengan el mismo valor de <code>N</code> y calcule su promedio SPAD. Conserve una fila por muestra.</li>
+<li>Excluya la muestra identificada en el artículo y verifique cuántas quedan. Grafique <code>N</code> frente al SPAD promedio y ajuste <code>lm(N ~ spad_medio)</code>. Interprete la pendiente en puntos porcentuales de nitrógeno por unidad SPAD.</li>
+<li>Revise el gráfico de residuos frente a valores ajustados. Indique qué patrón buscaría para detectar curvatura o cambios en la dispersión.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución comentada
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>mombasa_reg <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"datos/mombasa_spad.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Period <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Treatment, Repetition) <span class="sc">|&gt;</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">spad_medio =</span> <span class="fu">mean</span>(Cloro), <span class="at">N =</span> <span class="fu">first</span>(N),</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">n_valores_n =</span> <span class="fu">n_distinct</span>(N), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(mombasa_reg<span class="sc">$</span>n_valores_n <span class="sc">==</span> <span class="dv">1</span>))</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>mombasa_reg <span class="ot">&lt;-</span> mombasa_reg <span class="sc">|&gt;</span></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>(Treatment <span class="sc">==</span> <span class="st">"T1"</span> <span class="sc">&amp;</span> Repetition <span class="sc">==</span> <span class="dv">9</span>))</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(mombasa_reg)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 59</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>reg_spad <span class="ot">&lt;-</span> <span class="fu">lm</span>(N <span class="sc">~</span> spad_medio, <span class="at">data =</span> mombasa_reg)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(reg_spad)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)  spad_medio 
+ 0.21253470  0.06906373 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(mombasa_reg, <span class="fu">cor</span>(spad_medio, N))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7629023</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(N <span class="sc">~</span> spad_medio, <span class="at">data =</span> mombasa_reg,</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"SPAD promedio"</span>, <span class="at">ylab =</span> <span class="st">"Nitrógeno (%)"</span>)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(reg_spad, <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06-regresion_files/figure-html/sol-mombasa-regresion-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(reg_spad, <span class="at">which =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06-regresion_files/figure-html/sol-mombasa-regresion-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Con las 59 muestras incluidas, la correlación fue de aproximadamente 0,76. Según la recta ajustada, una unidad adicional de SPAD se asoció con unos 0,069 puntos porcentuales más de nitrógeno estimado. Una curva en los residuos sugeriría que la recta no describe bien la relación. Una forma de abanico indicaría que la dispersión cambia con el valor ajustado. La pendiente resume la asociación en este periodo y en el rango de valores observado.</p>
+</div>
+</div>
 </div>
 
 
@@ -1632,6 +1724,18 @@ eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0xMSIsImlubGluZSI6ZmFsc2UsIm1l
 <script type="vfs-file">
 W10=
 </script>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-amaral2026mombasa" class="csl-entry" role="listitem">
+Amaral, R. M., Espino, B. E., Francisco, F. E. M., Navarrete, O., y Castro, C. S. (2026). Non-Destructive Estimation of Nitrogen and Crude Protein in <span>Mombasa</span> Grass Using Morphometry, Colorimetry, and Spectrophotometry. <em>Nitrogen</em>, <em>7</em>(1), 15. <a href="https://doi.org/10.3390/nitrogen7010015">https://doi.org/10.3390/nitrogen7010015</a>
+</div>
+<div id="ref-illowsky2023statistics" class="csl-entry" role="listitem">
+Illowsky, B., y Dean, S. (2023). <em>Introductory statistics 2e</em>. OpenStax. <a href="https://openstax.org/details/books/introductory-statistics-2e">https://openstax.org/details/books/introductory-statistics-2e</a>
+</div>
+<div id="ref-james2021isl" class="csl-entry" role="listitem">
+James, G., Witten, D., Hastie, T., y Tibshirani, R. (2021). <em>An introduction to statistical learning: With applications in <span>R</span></em> (2.ª ed.). Springer. <a href="https://doi.org/10.1007/978-1-0716-1418-1">https://doi.org/10.1007/978-1-0716-1418-1</a>
+</div>
+</div>
+</section>
 </section>
 
 </main> <!-- /main -->
