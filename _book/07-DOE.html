@@ -580,7 +580,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tratamientos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(tratamientos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "B" "A" "C"</code></pre>
+<pre><code>[1] "A" "B" "C"</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -3716,22 +3716,22 @@ Tabla&nbsp;9.8: Comparación de los principales diseños experimentales
 <h3 class="unnumbered anchored" data-anchor-id="demo-interactiva.-del-diseño-a-la-conclusión">Demo interactiva. Del diseño a la conclusión</h3>
 <p>Identifique primero el diseño y la unidad experimental. El panel usa el valor <span class="math inline">\(p\)</span> solo después de considerar la estructura de los datos y el diagnóstico del modelo.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb60" data-startfrom="2113" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2112;"><span id="cb60-2113"><a href="#cb60-2113" aria-hidden="true" tabindex="-1"></a>viewof diseno_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb60-2114"><a href="#cb60-2114" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"DCA de un factor"</span><span class="op">,</span> <span class="st">"DBCA de un factor"</span><span class="op">,</span> <span class="st">"Factorial, parcelas divididas u otro"</span>]<span class="op">,</span></span>
-<span id="cb60-2115"><a href="#cb60-2115" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"1. ¿Cuál es el diseño?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"DCA de un factor"</span>}</span>
-<span id="cb60-2116"><a href="#cb60-2116" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb60-2117"><a href="#cb60-2117" aria-hidden="true" tabindex="-1"></a>viewof unidad_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb60-2118"><a href="#cb60-2118" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"Sí"</span>]<span class="op">,</span></span>
-<span id="cb60-2119"><a href="#cb60-2119" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"2. ¿Identificaste la unidad experimental y cómo se asignó el tratamiento?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
-<span id="cb60-2120"><a href="#cb60-2120" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb60-2121"><a href="#cb60-2121" aria-hidden="true" tabindex="-1"></a>viewof diagnostico_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb60-2122"><a href="#cb60-2122" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"Compatible"</span><span class="op">,</span> <span class="st">"Varianzas desiguales"</span><span class="op">,</span> <span class="st">"Otros patrones"</span>]<span class="op">,</span></span>
-<span id="cb60-2123"><a href="#cb60-2123" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"3. ¿Qué muestran los diagnósticos del modelo ajustado al diseño?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
-<span id="cb60-2124"><a href="#cb60-2124" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb60-2125"><a href="#cb60-2125" aria-hidden="true" tabindex="-1"></a>viewof resultado_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
-<span id="cb60-2126"><a href="#cb60-2126" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"p &lt; α"</span><span class="op">,</span> <span class="st">"p ≥ α"</span>]<span class="op">,</span></span>
-<span id="cb60-2127"><a href="#cb60-2127" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"4. ¿Cuál es el resultado de la prueba global?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
-<span id="cb60-2128"><a href="#cb60-2128" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb60" data-startfrom="2107" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2106;"><span id="cb60-2107"><a href="#cb60-2107" aria-hidden="true" tabindex="-1"></a>viewof diseno_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb60-2108"><a href="#cb60-2108" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"DCA de un factor"</span><span class="op">,</span> <span class="st">"DBCA de un factor"</span><span class="op">,</span> <span class="st">"Factorial, parcelas divididas u otro"</span>]<span class="op">,</span></span>
+<span id="cb60-2109"><a href="#cb60-2109" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"1. ¿Cuál es el diseño?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"DCA de un factor"</span>}</span>
+<span id="cb60-2110"><a href="#cb60-2110" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb60-2111"><a href="#cb60-2111" aria-hidden="true" tabindex="-1"></a>viewof unidad_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb60-2112"><a href="#cb60-2112" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"Sí"</span>]<span class="op">,</span></span>
+<span id="cb60-2113"><a href="#cb60-2113" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"2. ¿Identificaste la unidad experimental y cómo se asignó el tratamiento?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
+<span id="cb60-2114"><a href="#cb60-2114" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb60-2115"><a href="#cb60-2115" aria-hidden="true" tabindex="-1"></a>viewof diagnostico_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb60-2116"><a href="#cb60-2116" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"Compatible"</span><span class="op">,</span> <span class="st">"Varianzas desiguales"</span><span class="op">,</span> <span class="st">"Otros patrones"</span>]<span class="op">,</span></span>
+<span id="cb60-2117"><a href="#cb60-2117" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"3. ¿Qué muestran los diagnósticos del modelo ajustado al diseño?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
+<span id="cb60-2118"><a href="#cb60-2118" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb60-2119"><a href="#cb60-2119" aria-hidden="true" tabindex="-1"></a>viewof resultado_decision <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb60-2120"><a href="#cb60-2120" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Pendiente"</span><span class="op">,</span> <span class="st">"p &lt; α"</span><span class="op">,</span> <span class="st">"p ≥ α"</span>]<span class="op">,</span></span>
+<span id="cb60-2121"><a href="#cb60-2121" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"4. ¿Cuál es el resultado de la prueba global?"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Pendiente"</span>}</span>
+<span id="cb60-2122"><a href="#cb60-2122" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-11-1" data-nodetype="declaration">
@@ -3762,30 +3762,30 @@ Tabla&nbsp;9.8: Comparación de los principales diseños experimentales
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb61" data-startfrom="2132" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2131;"><span id="cb61-2132"><a href="#cb61-2132" aria-hidden="true" tabindex="-1"></a>orientar_decision <span class="op">=</span> (diseno<span class="op">,</span> unidad<span class="op">,</span> diagnostico<span class="op">,</span> resultado) <span class="kw">=&gt;</span> {</span>
-<span id="cb61-2133"><a href="#cb61-2133" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (unidad <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
-<span id="cb61-2134"><a href="#cb61-2134" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Identifica la unidad a la que se asignó el tratamiento. Revisa los bloques y distingue las submuestras y las mediciones repetidas."</span><span class="op">;</span></span>
-<span id="cb61-2135"><a href="#cb61-2135" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb61-2136"><a href="#cb61-2136" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
-<span id="cb61-2137"><a href="#cb61-2137" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Ajusta el modelo del diseño y examina residuos y observaciones influyentes. Justifica la independencia a partir de la asignación."</span><span class="op">;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb61" data-startfrom="2126" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2125;"><span id="cb61-2126"><a href="#cb61-2126" aria-hidden="true" tabindex="-1"></a>orientar_decision <span class="op">=</span> (diseno<span class="op">,</span> unidad<span class="op">,</span> diagnostico<span class="op">,</span> resultado) <span class="kw">=&gt;</span> {</span>
+<span id="cb61-2127"><a href="#cb61-2127" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (unidad <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
+<span id="cb61-2128"><a href="#cb61-2128" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Identifica la unidad a la que se asignó el tratamiento. Revisa los bloques y distingue las submuestras y las mediciones repetidas."</span><span class="op">;</span></span>
+<span id="cb61-2129"><a href="#cb61-2129" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb61-2130"><a href="#cb61-2130" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
+<span id="cb61-2131"><a href="#cb61-2131" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Ajusta el modelo del diseño y examina residuos y observaciones influyentes. Justifica la independencia a partir de la asignación."</span><span class="op">;</span></span>
+<span id="cb61-2132"><a href="#cb61-2132" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb61-2133"><a href="#cb61-2133" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Varianzas desiguales"</span>) {</span>
+<span id="cb61-2134"><a href="#cb61-2134" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (diseno <span class="op">===</span> <span class="st">"DCA de un factor"</span>) {</span>
+<span id="cb61-2135"><a href="#cb61-2135" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="st">"Con grupos independientes y una pregunta sobre medias, considera el ANOVA de Welch mediante oneway.test(). Revisa la dispersión y el tamaño de cada grupo."</span><span class="op">;</span></span>
+<span id="cb61-2136"><a href="#cb61-2136" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb61-2137"><a href="#cb61-2137" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Considera un modelo con varianzas distintas que conserve el bloqueo o la estructura del diseño."</span><span class="op">;</span></span>
 <span id="cb61-2138"><a href="#cb61-2138" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb61-2139"><a href="#cb61-2139" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Varianzas desiguales"</span>) {</span>
-<span id="cb61-2140"><a href="#cb61-2140" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (diseno <span class="op">===</span> <span class="st">"DCA de un factor"</span>) {</span>
-<span id="cb61-2141"><a href="#cb61-2141" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="st">"Con grupos independientes y una pregunta sobre medias, considera el ANOVA de Welch mediante oneway.test(). Revisa la dispersión y el tamaño de cada grupo."</span><span class="op">;</span></span>
-<span id="cb61-2142"><a href="#cb61-2142" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb61-2143"><a href="#cb61-2143" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Considera un modelo con varianzas distintas que conserve el bloqueo o la estructura del diseño."</span><span class="op">;</span></span>
+<span id="cb61-2139"><a href="#cb61-2139" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Otros patrones"</span>) {</span>
+<span id="cb61-2140"><a href="#cb61-2140" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Revisa la forma del modelo, las observaciones influyentes y la variable respuesta. Si consideras una transformación o una prueba por rangos, justifica qué hipótesis responde y respeta el diseño."</span><span class="op">;</span></span>
+<span id="cb61-2141"><a href="#cb61-2141" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb61-2142"><a href="#cb61-2142" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (resultado <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
+<span id="cb61-2143"><a href="#cb61-2143" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Evalúa la prueba global del término pertinente. En un factorial, examina la interacción. En parcelas divididas, identifica el estrato de error de cada efecto."</span><span class="op">;</span></span>
 <span id="cb61-2144"><a href="#cb61-2144" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb61-2145"><a href="#cb61-2145" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (diagnostico <span class="op">===</span> <span class="st">"Otros patrones"</span>) {</span>
-<span id="cb61-2146"><a href="#cb61-2146" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Revisa la forma del modelo, las observaciones influyentes y la variable respuesta. Si consideras una transformación o una prueba por rangos, justifica qué hipótesis responde y respeta el diseño."</span><span class="op">;</span></span>
+<span id="cb61-2145"><a href="#cb61-2145" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (resultado <span class="op">===</span> <span class="st">"p &lt; α"</span>) {</span>
+<span id="cb61-2146"><a href="#cb61-2146" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Hay evidencia contra la hipótesis global del efecto evaluado. Usa las comparaciones que respondan a la pregunta y ajusta por multiplicidad cuando corresponda."</span><span class="op">;</span></span>
 <span id="cb61-2147"><a href="#cb61-2147" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb61-2148"><a href="#cb61-2148" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (resultado <span class="op">===</span> <span class="st">"Pendiente"</span>) {</span>
-<span id="cb61-2149"><a href="#cb61-2149" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Evalúa la prueba global del término pertinente. En un factorial, examina la interacción. En parcelas divididas, identifica el estrato de error de cada efecto."</span><span class="op">;</span></span>
-<span id="cb61-2150"><a href="#cb61-2150" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb61-2151"><a href="#cb61-2151" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (resultado <span class="op">===</span> <span class="st">"p &lt; α"</span>) {</span>
-<span id="cb61-2152"><a href="#cb61-2152" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Hay evidencia contra la hipótesis global del efecto evaluado. Usa las comparaciones que respondan a la pregunta y ajusta por multiplicidad cuando corresponda."</span><span class="op">;</span></span>
-<span id="cb61-2153"><a href="#cb61-2153" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb61-2154"><a href="#cb61-2154" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">"La prueba global aporta evidencia insuficiente para rechazar la hipótesis evaluada. Examina la magnitud y la precisión de las estimaciones. Los contrastes planificados siguen su propio plan de análisis."</span><span class="op">;</span></span>
-<span id="cb61-2155"><a href="#cb61-2155" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb61-2148"><a href="#cb61-2148" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">"La prueba global aporta evidencia insuficiente para rechazar la hipótesis evaluada. Examina la magnitud y la precisión de las estimaciones. Los contrastes planificados siguen su propio plan de análisis."</span><span class="op">;</span></span>
+<span id="cb61-2149"><a href="#cb61-2149" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-12" data-nodetype="declaration">
 
@@ -3793,9 +3793,9 @@ Tabla&nbsp;9.8: Comparación de los principales diseños experimentales
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb62" data-startfrom="2160" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2159;"><span id="cb62-2160"><a href="#cb62-2160" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;aside aria-live="polite"&gt;&lt;p&gt;</span><span class="sc">${</span><span class="fu">orientar_decision</span>(</span>
-<span id="cb62-2161"><a href="#cb62-2161" aria-hidden="true" tabindex="-1"></a>  diseno_decision<span class="op">,</span> unidad_decision<span class="op">,</span> diagnostico_decision<span class="op">,</span> resultado_decision</span>
-<span id="cb62-2162"><a href="#cb62-2162" aria-hidden="true" tabindex="-1"></a>)<span class="sc">}</span><span class="vs">&lt;/p&gt;&lt;/aside&gt;`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb62" data-startfrom="2154" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 2153;"><span id="cb62-2154"><a href="#cb62-2154" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;aside aria-live="polite"&gt;&lt;p&gt;</span><span class="sc">${</span><span class="fu">orientar_decision</span>(</span>
+<span id="cb62-2155"><a href="#cb62-2155" aria-hidden="true" tabindex="-1"></a>  diseno_decision<span class="op">,</span> unidad_decision<span class="op">,</span> diagnostico_decision<span class="op">,</span> resultado_decision</span>
+<span id="cb62-2156"><a href="#cb62-2156" aria-hidden="true" tabindex="-1"></a>)<span class="sc">}</span><span class="vs">&lt;/p&gt;&lt;/aside&gt;`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-13" data-nodetype="expression">
 

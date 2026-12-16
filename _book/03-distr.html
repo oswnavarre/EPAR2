@@ -61,27 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-  margin-bottom: 0em;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -378,7 +358,7 @@ window.Quarto = {
 <p><span class="theorem-title"><strong>Definición 4.1</strong></span> Un <strong>experimento</strong> es un procedimiento o proceso cuyos resultados son conocidos pero no predecibles.</p>
 </div>
 <div id="def-espmue" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 4.2</strong></span> El <strong>espacio muestral</strong> es el conjunto de todos los posibles resultados de un experimento. Se representa con la letra griega <span class="math inline">\(\Omega\)</span> <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definición 4.2</strong></span> El <strong>espacio muestral</strong> es el conjunto de todos los posibles resultados de un experimento. Se representa con la letra griega <span class="math inline">\(\Omega\)</span>.</p>
 </div>
 <div id="def-event" class="theorem definition">
 <p><span class="theorem-title"><strong>Definición 4.3</strong></span> Cualquier subconjunto del espacio muestral se denomina <strong>evento</strong>.</p>
@@ -529,7 +509,7 @@ window.Quarto = {
 <section id="definición-de-probabilidad" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="definición-de-probabilidad"><span class="header-section-number">4.4</span> Definición de probabilidad</h2>
 <div id="def-prob" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 4.10</strong></span> Si un experimento tiene <span class="math inline">\(n(\Omega)\)</span> resultados posibles igualmente probables y un evento <span class="math inline">\(E\)</span> tiene <span class="math inline">\(n(E)\)</span> resultados, la probabilidad de <span class="math inline">\(E\)</span>, denotada <span class="math inline">\(P(E)\)</span>, se define como <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>:</p>
+<p><span class="theorem-title"><strong>Definición 4.10</strong></span> Si un experimento tiene <span class="math inline">\(n(\Omega)\)</span> resultados posibles y un evento <span class="math inline">\(E\)</span> tiene <span class="math inline">\(n(E)\)</span> resultados, la probabilidad de <span class="math inline">\(E\)</span>, denotada <span class="math inline">\(P(E)\)</span>, se define como:</p>
 <p><span class="math display">\[P(E) = \dfrac{n(E)}{n(\Omega)} = \dfrac{\text{número de resultados en } E}{\text{número de resultados en } \Omega}\]</span></p>
 </div>
 <div class="callout callout-style-default callout-important callout-titled" title="Axiomas de la Probabilidad">
@@ -602,7 +582,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBDYWxjdWxlIGxhIHByb2Jh
 <section id="variable-aleatoria" class="level3" data-number="4.5.1">
 <h3 data-number="4.5.1" class="anchored" data-anchor-id="variable-aleatoria"><span class="header-section-number">4.5.1</span> Variable aleatoria</h3>
 <div id="def-var-aleatoria" class="theorem definition">
-<p><span class="theorem-title"><strong>Definición 4.11</strong></span> Una <strong>variable aleatoria</strong> es una función que asigna un número a cada resultado de un experimento <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definición 4.11</strong></span> Una <strong>variable aleatoria</strong> es una función que asigna un número a cada resultado de un experimento.</p>
 </div>
 <p>Existen dos tipos:</p>
 <ul>
@@ -688,7 +668,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBEaXN0cmlidWNpw7NuIGRl
 </section>
 <section id="funciones-de-densidad-de-probabilidad" class="level3" data-number="4.5.2">
 <h3 data-number="4.5.2" class="anchored" data-anchor-id="funciones-de-densidad-de-probabilidad"><span class="header-section-number">4.5.2</span> Funciones de Densidad de Probabilidad</h3>
-<p>Para variables continuas, la distribución de probabilidad se describe mediante una <strong>función de densidad de probabilidad</strong> <span class="math inline">\(f(x)\)</span>. Las propiedades de estas funciones son <span class="citation" data-cites="nist-distributions">(<a href="references.html#ref-nist-distributions" role="doc-biblioref">National Institute of Standards and Technology, s.&nbsp;f.</a>)</span>:</p>
+<p>Para variables continuas, la distribución de probabilidad se describe mediante una <strong>función de densidad de probabilidad</strong> <span class="math inline">\(f(x)\)</span>. Las propiedades de estas funciones son:</p>
 <ul>
 <li>El área bajo la curva es igual a <span class="math inline">\(1\)</span>: <span class="math inline">\(\int_{-\infty}^{\infty} f(x)\,dx = 1\)</span></li>
 <li>La probabilidad de que <span class="math inline">\(X\)</span> se encuentre en el intervalo <span class="math inline">\((a, b)\)</span> es el área bajo la curva entre <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>: <span class="math inline">\(P(a &lt; X &lt; b) = \int_a^b f(x)\,dx\)</span></li>
@@ -780,7 +760,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBEaXN0cmlidWNpw7NuIGRl
 </section>
 <section id="sec-binomial" class="level2" data-number="4.6">
 <h2 data-number="4.6" class="anchored" data-anchor-id="sec-binomial"><span class="header-section-number">4.6</span> Distribución binomial</h2>
-<p>La binomial modela el <strong>número de éxitos</strong> en un número fijo de ensayos. Se necesita un resultado binario por ensayo, independencia entre ensayos y una probabilidad de éxito <span class="math inline">\(p\)</span> común. Si <span class="math inline">\(X\)</span> cuenta los éxitos en <span class="math inline">\(n\)</span> ensayos, escribimos <span class="math inline">\(X\sim\operatorname{Binomial}(n,p)\)</span> <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>.</p>
+<p>La binomial modela el <strong>número de éxitos</strong> en un número fijo de ensayos. Se necesita un resultado binario por ensayo, independencia entre ensayos y una probabilidad de éxito <span class="math inline">\(p\)</span> común. Si <span class="math inline">\(X\)</span> cuenta los éxitos en <span class="math inline">\(n\)</span> ensayos, escribimos <span class="math inline">\(X\sim\operatorname{Binomial}(n,p)\)</span>.</p>
 <p><span id="eq-prob-binomial"><span class="math display">\[
 P(X=x)=\binom{n}{x}p^x(1-p)^{n-x}, \qquad x=0,1,\ldots,n.
 \tag{4.1}\]</span></span></p>
@@ -803,7 +783,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibiA8LSAyMFxucCA8LSAwLjgw
 </section>
 <section id="sec-normal" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="sec-normal"><span class="header-section-number">4.7</span> Distribución Normal</h2>
-<p>La distribución de probabilidad más usada para describir variables aleatorias continuas es la <strong>distribución Normal</strong>. Se encuentra en variables como altura de plantas, peso de frutos, rendimiento de cultivos, mediciones de laboratorio, entre otras <span class="citation" data-cites="nist-distributions">(<a href="references.html#ref-nist-distributions" role="doc-biblioref">National Institute of Standards and Technology, s.&nbsp;f.</a>)</span>.</p>
+<p>La distribución de probabilidad más usada para describir variables aleatorias continuas es la <strong>distribución Normal</strong>. Se encuentra en variables como altura de plantas, peso de frutos, rendimiento de cultivos, mediciones de laboratorio, entre otras.</p>
 <section id="función-de-densidad-y-parámetros" class="level3" data-number="4.7.1">
 <h3 data-number="4.7.1" class="anchored" data-anchor-id="función-de-densidad-y-parámetros"><span class="header-section-number">4.7.1</span> Función de densidad y parámetros</h3>
 <p>La función de densidad de la distribución Normal es:</p>
@@ -904,7 +884,7 @@ f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-\dfrac{(x-\mu)^2}{2\sigma^2}}
 </section>
 <section id="regla-empírica-68-95-99.7" class="level3" data-number="4.7.3">
 <h3 data-number="4.7.3" class="anchored" data-anchor-id="regla-empírica-68-95-99.7"><span class="header-section-number">4.7.3</span> Regla empírica (68-95-99.7)</h3>
-<p>Una propiedad práctica muy importante de la distribución Normal es la <strong>regla empírica</strong> <span class="citation" data-cites="illowsky2023statistics">(<a href="references.html#ref-illowsky2023statistics" role="doc-biblioref">Illowsky y Dean, 2023</a>)</span>:</p>
+<p>Una propiedad práctica muy importante de la distribución Normal es la <strong>regla empírica</strong>:</p>
 <div class="callout callout-style-default callout-important callout-titled" title="Regla empírica">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1163,7 +1143,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBQcnVlYmEgbGEgY2FsY3Vs
 </section>
 <section id="sec-student" class="level2" data-number="4.8">
 <h2 data-number="4.8" class="anchored" data-anchor-id="sec-student"><span class="header-section-number">4.8</span> Distribución <span class="math inline">\(t\)</span> de Student</h2>
-<p>La distribución <span class="math inline">\(t\)</span> de Student fue obtenida por William S. Gosset en 1908, quien publicó sus hallazgos bajo el seudónimo <em>Student</em>. La distribución <span class="math inline">\(t\)</span> es fundamental en inferencia estadística, especialmente cuando la desviación de la población es desconocida y el tamaño muestral es pequeño <span class="citation" data-cites="student1908probable">(<a href="references.html#ref-student1908probable" role="doc-biblioref">Student, 1908</a>)</span>.</p>
+<p>La distribución <span class="math inline">\(t\)</span> de Student fue obtenida por William S. Gosset en 1908, quien publicó sus hallazgos bajo el seudónimo <em>Student</em>. La distribución <span class="math inline">\(t\)</span> es fundamental en inferencia estadística, especialmente cuando la desviación de la población es desconocida y el tamaño muestral es pequeño.</p>
 <section id="función-de-densidad-y-grados-de-libertad" class="level3" data-number="4.8.1">
 <h3 data-number="4.8.1" class="anchored" data-anchor-id="función-de-densidad-y-grados-de-libertad"><span class="header-section-number">4.8.1</span> Función de densidad y grados de libertad</h3>
 <p><span id="eq-studentpdf"><span class="math display">\[
@@ -1465,17 +1445,6 @@ eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC02IiwiaW5saW5lIjpmYWxzZSwibWV0
 <script type="vfs-file">
 W10=
 </script>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
-<div id="ref-illowsky2023statistics" class="csl-entry" role="listitem">
-Illowsky, B., y Dean, S. (2023). <em>Introductory statistics 2e</em>. OpenStax. <a href="https://openstax.org/details/books/introductory-statistics-2e">https://openstax.org/details/books/introductory-statistics-2e</a>
-</div>
-<div id="ref-nist-distributions" class="csl-entry" role="listitem">
-National Institute of Standards and Technology. (s.&nbsp;f.). <em>Gallery of distributions</em>. Recuperado 14 de diciembre de 2026, de <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda366.htm">https://www.itl.nist.gov/div898/handbook/eda/section3/eda366.htm</a>
-</div>
-<div id="ref-student1908probable" class="csl-entry" role="listitem">
-Student. (1908). The probable error of a mean. <em>Biometrika</em>, <em>6</em>(1), 1-25. <a href="https://doi.org/10.1093/biomet/6.1.1">https://doi.org/10.1093/biomet/6.1.1</a>
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->

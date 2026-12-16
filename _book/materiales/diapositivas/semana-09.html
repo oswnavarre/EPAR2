@@ -1086,47 +1086,60 @@ display:block!important;
 <section id="plan-de-la-sesión" class="slide level2">
 <h2>Plan de la sesión</h2>
 <table class="caption-top">
-
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th style="text-align: left;">Bloque</th>
 <th style="text-align: left;">Actividad</th>
 <th style="text-align: right;">Min</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">Identificar dos gradientes y generar un cuadrado latino</td>
 <td style="text-align: right;">50</td>
 </tr>
-<tr>
+<tr class="even">
 <td style="text-align: left;">2</td>
 <td style="text-align: left;">Reconocer un factorial 2 × 2 e interpretar la interacción</td>
 <td style="text-align: right;">50</td>
 </tr>
-<tr>
+<tr class="odd">
 <td style="text-align: left;">3</td>
 <td style="text-align: left;">Verificar las combinaciones de riego y cobertura. Graficar las medias</td>
 <td style="text-align: right;">50</td>
 </tr>
-<tr>
+<tr class="even">
 <td style="text-align: left;">4</td>
 <td style="text-align: left;">Ajustar el modelo y estimar el contraste de interacción</td>
 <td style="text-align: right;">50</td>
 </tr>
-<tr>
+<tr class="odd">
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Discutir el resultado en t/ha y comenzar la tarea</td>
+<td style="text-align: left;">Interpretar la interacción, revisar el caso de fruta pan y comenzar la tarea</td>
 <td style="text-align: right;">50</td>
 </tr>
 </tbody>
 </table>
 <aside class="notes">
-Los cinco bloques suman 250 minutos efectivos. Deje 10 minutos de descanso por hora. En el primer bloque, trate el cuadrado latino como un problema de diseño. Use los bloques 3 y 4 para el mismo conjunto factorial y reserve parte del último bloque para escribir la interpretación del contraste.
-</aside>
+<p>Los cinco bloques suman 250 minutos efectivos. Deje 10 minutos de descanso por hora. En el primer bloque, trate el cuadrado latino como un problema de diseño. Use los bloques 3 y 4 para el factorial de maíz. En el último bloque, dedique 20 minutos a interpretar su contraste, 10 a la demostración de fruta pan y 20 a comenzar la tarea.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
 </section>
-
 <section id="dos-gradientes-o-dos-factores-de-interés" class="slide level2">
 <h2>¿Dos gradientes o dos factores de interés?</h2>
 <table class="caption-top">
@@ -1381,6 +1394,35 @@ display:block!important;
 <p>Reporta cuánto cambia el efecto de la cobertura y expresa el resultado en <strong>t/ha</strong>.</p>
 <aside class="notes">
 <p>Compruebe los niveles de referencia del bloque del libro. La interacción contesta una pregunta sobre diferencias de efectos. El valor p de la interacción y el intervalo se interpretan junto con el gráfico y los diagnósticos.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="demo-fruta-pan" class="slide level2">
+<h2>La fibra de la fruta pan por madurez</h2>
+<p>Compara la media de fibra detergente neutra (FDN, %) en dos componentes del fruto.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb5-2"><a href aria-label="2"></a>fruta <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">&quot;datos/nutricional_24017.xlsx&quot;</span>, <span class="at">sheet =</span> <span class="st">&quot;nutricional&quot;</span>)</span>
+<span id="cb5-3"><a href aria-label="3"></a></span>
+<span id="cb5-4"><a href aria-label="4"></a>fruta <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href aria-label="5"></a>  <span class="fu">filter</span>(Componente <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Endocarpio&quot;</span>, <span class="st">&quot;Mesocarpio&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href aria-label="6"></a>  <span class="fu">group_by</span>(Componente, Madurez) <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a href aria-label="7"></a>  <span class="fu">summarise</span>(<span class="at">registros =</span> <span class="fu">n</span>(), <span class="at">FDN_media =</span> <span class="fu">round</span>(<span class="fu">mean</span>(FDN), <span class="dv">1</span>),</span>
+<span id="cb5-8"><a href aria-label="8"></a>            <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Comprobación.</strong> ¿En cuál componente es mayor la diferencia entre las dos medias?</p>
+<div class="fuente">
+<p><a href="https://oswnavarre.github.io/EPAR_PUB/DATOS_EPAR/nutricional_24017.xlsx">Excel de fruta pan</a> · <a href="https://oswnavarre.github.io/EPAR_PUB/07-DOE.html#exr-doe6">Ejercicio del libro</a> · <a href="https://doi.org/10.53588/alpa.340106">Marzall Amaral et al. (2026)</a></p>
+</div>
+<aside class="notes">
+<p>Bloque 5. Guarde el Excel en datos. Use 10 minutos para leer las cuatro medias y comparar las diferencias observadas. La caída es mayor en el mesocarpio, de 72,8 % a 32,2 %. Para una prueba de interacción, primero habría que saber si componentes de un mismo fruto o muestra quedaron vinculados. El Excel identifica la repetición por combinación. Use la Tabla 4 y la sección de métodos para ampliar el contexto si surge la pregunta.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;

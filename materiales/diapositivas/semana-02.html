@@ -1120,13 +1120,13 @@ display:block!important;
 </tr>
 <tr class="odd">
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Interpretar el análisis y comenzar el ejercicio de maíz</td>
+<td style="text-align: left;">Interpretar el vivero, comparar porcentajes de tomate y comenzar la tarea</td>
 <td style="text-align: right;">50</td>
 </tr>
 </tbody>
 </table>
 <aside class="notes">
-<p>Los cinco bloques suman 250 minutos efectivos. Deje 10 minutos de descanso por hora. Tome el ejemplo del vivero como puente con la semana 1. En el quinto bloque, use 25 minutos para que el grupo interprete su resumen y 25 para orientar la tarea de maíz.</p>
+<p>Los cinco bloques suman 250 minutos efectivos. Deje 10 minutos de descanso por hora. Tome el ejemplo del vivero como puente con la semana 1. En el quinto bloque, dedique 15 minutos a interpretar el vivero, 10 a la demostración de tomate y 25 a orientar la tarea de maíz.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1736,13 +1736,43 @@ display:block!important;
 }</style></aside>
 </div>
 </section>
+<section id="demo-tomate" class="slide level2">
+<h2>Consumo diario de tomate en dos ciudades</h2>
+<p>¿Cuántas personas encuestadas dijeron consumir tomate a diario en Danlí y Tegucigalpa?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb6-2"><a href aria-label="2"></a>tomate <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">&quot;datos/tomate_consumo_ciudad.csv&quot;</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-3"><a href aria-label="3"></a></span>
+<span id="cb6-4"><a href aria-label="4"></a>tomate <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href aria-label="5"></a>  <span class="fu">filter</span>(Ciudad <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Danli&quot;</span>, <span class="st">&quot;Tegucigalpa&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href aria-label="6"></a>  <span class="fu">group_by</span>(Ciudad) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href aria-label="7"></a>  <span class="fu">summarise</span>(<span class="at">diario =</span> <span class="fu">sum</span>(Frecuenciadeconsumodetomate <span class="sc">==</span> <span class="st">&quot;Diario&quot;</span>),</span>
+<span id="cb6-8"><a href aria-label="8"></a>            <span class="at">total =</span> <span class="fu">n</span>(), <span class="at">porcentaje =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> diario <span class="sc">/</span> total, <span class="dv">1</span>),</span>
+<span id="cb6-9"><a href aria-label="9"></a>            <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Comprobación.</strong> ¿Qué total usaste para calcular el porcentaje de cada ciudad?</p>
+<div class="fuente">
+<p><a href="https://oswnavarre.github.io/EPAR_PUB/datos/tomate_consumo_ciudad.csv">CSV de la encuesta</a> · <a href="https://oswnavarre.github.io/EPAR_PUB/02-estdesc.html#exr-tomate-ciudad">Ejercicio del libro</a> · <a href="https://doi.org/10.1016/j.foohum.2026.101184">Inestroza-Lizardo et al. (2026)</a></p>
+</div>
+<aside class="notes">
+<p>Bloque 5. Guarde el CSV en datos. Dedique 10 minutos a pasar del conteo de vigor a un porcentaje por ciudad. Danlí tiene 267 de 366 (73,0 %) y Tegucigalpa, 121 de 370 (32,7 %). Pida describir el resultado usando como alcance a las personas encuestadas. El artículo presenta la encuesta en siete ciudades. Consulte la sección de métodos del artículo para describir el alcance de la muestra.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
 <section id="del-vivero-al-ensayo-de-maíz" class="slide level2">
 <h2>Del vivero al ensayo de maíz</h2>
 <p>En <strong>Maíz con enmienda agrícola</strong>, cada fila identifica una planta en una fecha de medición. El Excel tiene una hoja de datos y un diccionario.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href aria-label="1"></a><span class="fu">library</span>(readxl)</span>
-<span id="cb6-2"><a href aria-label="2"></a></span>
-<span id="cb6-3"><a href aria-label="3"></a>maiz <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">&quot;datos/datos_ng_mg.xlsx&quot;</span>, <span class="at">sheet =</span> <span class="st">&quot;Base&quot;</span>)</span>
-<span id="cb6-4"><a href aria-label="4"></a><span class="fu">glimpse</span>(maiz)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href aria-label="1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb7-2"><a href aria-label="2"></a></span>
+<span id="cb7-3"><a href aria-label="3"></a>maiz <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">&quot;datos/datos_ng_mg.xlsx&quot;</span>, <span class="at">sheet =</span> <span class="st">&quot;Base&quot;</span>)</span>
+<span id="cb7-4"><a href aria-label="4"></a><span class="fu">glimpse</span>(maiz)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Lee el diccionario y verifica las unidades antes de resumir las alturas.</p>
 <aside class="notes">
 <p>El diccionario confirma que Altura está en centímetros. Fecha_med y Fecha_semb permiten calcular los días después de la siembra. Si una misma planta aparece en varias fechas, cada fila sigue siendo una medición y no una planta distinta.</p>
