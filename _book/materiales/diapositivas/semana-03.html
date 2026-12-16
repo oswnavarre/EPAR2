@@ -1122,7 +1122,7 @@ display:block!important;
 </tbody>
 </table>
 <aside class="notes">
-<p>Los cinco bloques suman 250 minutos efectivos. Deje 10 minutos de descanso por hora. En el bloque 3, dé 30 minutos para la simulación y 20 para discutir el error estándar. En el último bloque, haga que cada grupo justifique su selección antes de iniciar la tarea.</p>
+<p>Los cinco bloques suman 250 minutos efectivos. Deje 10 minutos de descanso por hora. En el bloque 3, use 8 minutos para anticipar y explorar el efecto del tamaño de muestra, 22 para reproducir la simulación en RStudio y 20 para discutir el error estándar. En el último bloque, haga que cada grupo justifique su selección antes de iniciar la tarea.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1382,6 +1382,36 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+</section>
+<section id="explorar-tamano-muestral" class="slide level2">
+<h2>¿Qué cambia al aumentar el tamaño de muestra?</h2>
+<p>Antes de mover el control, predice qué pasará con la dispersión de las medias si pasamos de 10 a 40 frutos por muestra.</p>
+<div class="fragment">
+<div id="muestreo-comparar">
+<label for="muestreo-n">Frutos por muestra</label> <input id="muestreo-n" type="range" min="10" max="80" step="10" value="40">
+<output id="muestreo-valor" for="muestreo-n">
+40
+</output>
+<canvas id="muestreo-grafico" width="900" height="342" role="img" aria-label="Dos histogramas en la misma escala comparan la variación de 1 000 medias muestrales en cada caso. La línea punteada marca la media de 200 gramos.">
+</canvas>
+<p id="muestreo-resumen" aria-live="polite">
+La simulación compara 1 000 medias muestrales en cada caso.
+</p>
+</div>
+<aside class="notes">
+<p>Pida al grupo que se comprometa con una predicción antes de mostrar el control. Compare 10 con 40 y luego con otro valor elegido por el grupo. Cada media se obtiene de una muestra aleatoria de una población exponencial simulada con media 200 g. Los histogramas mantienen intervalos y escalas comunes. La línea punteada marca la media poblacional. Pregunte qué pasa con el centro y qué pasa con la dispersión.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</div>
 </section>
 <section id="simula-una-distribución-muestral" class="slide level2">
 <h2>Simula una distribución muestral</h2>
@@ -2682,6 +2712,114 @@ window.QuartoSupport = function () {
           RevealZoom
         ]
       });
+    </script>
+    <style>
+#muestreo-comparar label { display: inline-block; }
+#muestreo-comparar input { width: 15rem; vertical-align: middle; margin: 0 0.45em; }
+#muestreo-comparar output { font-weight: 700; font-variant-numeric: tabular-nums; }
+#muestreo-comparar canvas { width: 100%; max-width: 780px; height: auto; display: block; margin: 0.3em auto 0; }
+#muestreo-resumen { font-size: 0.78em; margin-top: 0.35em; }
+@media print { #muestreo-comparar input { display: none; } }
+</style>
+    <script>
+    (() => {
+      const sizeControl = document.getElementById("muestreo-n");
+      const sizeOutput = document.getElementById("muestreo-valor");
+      const summary = document.getElementById("muestreo-resumen");
+      const canvas = document.getElementById("muestreo-grafico");
+      if (!sizeControl || !canvas) return;
+      const chart = canvas.getContext("2d");
+      if (!chart) return;
+
+      const samples = 1000;
+      const populationMean = 200;
+      const binWidth = 20;
+      const maxWeight = 600;
+      const maxCount = 400;
+      const label = new Intl.NumberFormat("es-CR", { maximumFractionDigits: 1 });
+
+      function distribution(size) {
+        let state = 201;
+        const means = Array.from({ length: samples }, () => {
+          let total = 0;
+          for (let i = 0; i < size; i += 1) {
+            state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+            const uniform = (state + 0.5) / 4294967296;
+            total -= populationMean * Math.log(uniform);
+          }
+          return total / size;
+        });
+        const mean = means.reduce((sum, value) => sum + value, 0) / samples;
+        const variance = means.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (samples - 1);
+        const bins = Array(maxWeight / binWidth).fill(0);
+        for (const value of means) {
+          const bin = Math.min(bins.length - 1, Math.floor(value / binWidth));
+          bins[bin] += 1;
+        }
+        return { bins, error: Math.sqrt(variance) };
+      }
+
+      function histogram(bins, top, name, color) {
+        const left = 68;
+        const right = canvas.width - 24;
+        const base = top + 104;
+        const dx = (right - left) / bins.length;
+        chart.fillStyle = "#233235";
+        chart.font = "20px Arial, sans-serif";
+        chart.textAlign = "left";
+        chart.fillText(name, left, top - 12);
+        chart.font = "16px Arial, sans-serif";
+        chart.textAlign = "right";
+        for (const tick of [0, 150, 300]) {
+          const y = base - tick / maxCount * 104;
+          chart.fillStyle = "#495e61";
+          chart.fillText(String(tick), left - 8, y + 5);
+          chart.strokeStyle = "#bed0ce";
+          chart.beginPath();
+          chart.moveTo(left, y);
+          chart.lineTo(right, y);
+          chart.stroke();
+        }
+        chart.fillStyle = color;
+        bins.forEach((count, i) => {
+          const height = count / maxCount * 104;
+          chart.fillRect(left + i * dx + 1, base - height, dx - 2, height);
+        });
+        const reference = left + populationMean / maxWeight * (right - left);
+        chart.setLineDash([6, 5]);
+        chart.strokeStyle = "#113e42";
+        chart.beginPath();
+        chart.moveTo(reference, top);
+        chart.lineTo(reference, base);
+        chart.stroke();
+        chart.setLineDash([]);
+        return { left, right, base };
+      }
+
+      const baseline = distribution(10);
+
+      function draw() {
+        const size = Number(sizeControl.value);
+        const selected = distribution(size);
+        sizeOutput.value = size;
+        chart.clearRect(0, 0, canvas.width, canvas.height);
+        histogram(baseline.bins, 31, "Muestras de tamaño 10", "#54878a");
+        const { left, right, base } = histogram(selected.bins, 187, "Muestras de tamaño " + size, "#007b83");
+        chart.textAlign = "center";
+        chart.fillStyle = "#233235";
+        for (let value = 0; value <= maxWeight; value += 100) {
+          const x = left + value / maxWeight * (right - left);
+          chart.fillText(String(value), x, base + 20);
+        }
+        chart.fillText("Peso medio de la muestra (g)", (left + right) / 2, base + 42);
+        summary.textContent =
+          "Error estándar simulado para n = 10: " + label.format(baseline.error) +
+          " g. Para n = " + size + ": " + label.format(selected.error) + " g.";
+      }
+
+      sizeControl.addEventListener("input", draw);
+      draw();
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

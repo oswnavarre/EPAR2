@@ -1447,6 +1447,54 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
+<section id="welch-peceras-05" class="slide level2">
+<h2>Compara las dietas en la última medición</h2>
+<p>Usa las medias por pecera que guardaste en <code>final</code>. El orden de los argumentos da la diferencia <strong>T2 menos T1</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href aria-label="1"></a>peso_t2 <span class="ot">&lt;-</span> final<span class="sc">$</span>peso_g[final<span class="sc">$</span>Tratamiento <span class="sc">==</span> <span class="st">&quot;T2&quot;</span>]</span>
+<span id="cb6-2"><a href aria-label="2"></a>peso_t1 <span class="ot">&lt;-</span> final<span class="sc">$</span>peso_g[final<span class="sc">$</span>Tratamiento <span class="sc">==</span> <span class="st">&quot;T1&quot;</span>]</span>
+<span id="cb6-3"><a href aria-label="3"></a></span>
+<span id="cb6-4"><a href aria-label="4"></a>comparacion <span class="ot">&lt;-</span> <span class="fu">t.test</span>(peso_t2, peso_t1)</span>
+<span id="cb6-5"><a href aria-label="5"></a><span class="fu">mean</span>(peso_t2) <span class="sc">-</span> <span class="fu">mean</span>(peso_t1)</span>
+<span id="cb6-6"><a href aria-label="6"></a>comparacion<span class="sc">$</span>conf.int</span>
+<span id="cb6-7"><a href aria-label="7"></a>comparacion<span class="sc">$</span>p.value</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Discusión.</strong> ¿Qué magnitudes admite el intervalo con tan pocas peceras por dieta?</p>
+<aside class="notes">
+<p>Antes de ejecutar, compruebe cuántas peceras aporta cada dieta. Para la última fecha hay tres por dieta. Pida leer la diferencia y los límites en gramos. Conecte la estimación con la pregunta que se va a responder en el informe.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="primer-quarto-05" class="slide level2">
+<h2>Renderiza el primer informe en RStudio</h2>
+<ol type="1">
+<li>Abre tu proyecto de RStudio y guarda el Excel en <code>datos/baseCB.xlsx</code>.</li>
+<li>Crea un <strong>Quarto Document</strong>, elige <strong>HTML</strong> y guárdalo como <code>langostinos.qmd</code> en la carpeta principal del proyecto.</li>
+<li>Escribe la pregunta y agrega bloques de R para importar, resumir y comparar. Incluye una interpretación breve de la diferencia y su intervalo.</li>
+<li>Pulsa <strong>Render</strong>. Abre <code>langostinos.html</code> y verifica la pregunta, el resultado y su interpretación.</li>
+</ol>
+<p><a href="https://oswnavarre.github.io/EPAR_PUB/quarto-informes.html">Guía para escribir y renderizar un informe</a></p>
+<aside class="notes">
+<p>Proyecte el proceso completo. Dedique unos minutos a mostrar dónde va el archivo y cómo se añade un bloque de R. Si el renderizado falla, revise primero la ruta del Excel, la carga de paquetes y el orden de los bloques. El informe ejecuta su propio código al renderizar.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
 <section id="tarea-de-la-semana" class="slide level2">
 <h2>Tarea de la semana</h2>
 <p>Completa el <strong>ejercicio de langostinos del libro</strong>.</p>

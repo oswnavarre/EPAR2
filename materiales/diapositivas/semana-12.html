@@ -1177,7 +1177,7 @@ display:block!important;
 </section>
 <section id="pearson-resume-la-relación-lineal" class="slide level2">
 <h2>Pearson resume la relación lineal</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href aria-label="1"></a>cacao <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;cacao-regresion.csv&quot;</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href aria-label="1"></a>cacao <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;datos/cacao-regresion.csv&quot;</span>)</span>
 <span id="cb1-2"><a href aria-label="2"></a><span class="fu">with</span>(cacao, <span class="fu">cor.test</span>(fertilizacion, rendimiento))</span>
 <span id="cb1-3"><a href aria-label="3"></a></span>
 <span id="cb1-4"><a href aria-label="4"></a>variables <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;fertilizacion&quot;</span>, <span class="st">&quot;precipitacion&quot;</span>, <span class="st">&quot;rendimiento&quot;</span>)</span>
@@ -1322,7 +1322,7 @@ display:block!important;
 </section>
 <section id="demo-mombasa-preparar" class="slide level2">
 <h2>Un promedio SPAD por muestra</h2>
-<p>En el primer periodo, cada muestra de pasto Mombasa tiene cinco lecturas SPAD y un valor de nitrógeno (%).</p>
+<p>Abre tu proyecto en RStudio. Guarda el CSV en <code>datos/</code> y crea el script <code>mombasa-spad.R</code> en <code>scripts/</code>. Cada muestra del primer periodo tiene cinco lecturas SPAD y un valor de nitrógeno (%).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb6-2"><a href aria-label="2"></a>mombasa <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">&quot;datos/mombasa_spad.csv&quot;</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb6-3"><a href aria-label="3"></a></span>
@@ -1337,7 +1337,7 @@ display:block!important;
 <p><a href="https://oswnavarre.github.io/EPAR_PUB/datos/mombasa_spad.csv">CSV de pasto Mombasa</a> · <a href="https://oswnavarre.github.io/EPAR_PUB/06-regresion.html#practica-mombasa-regresion">Ejercicio del libro</a> · <a href="https://doi.org/10.3390/nitrogen7010015">Amaral et al. (2026)</a></p>
 </div>
 <aside class="notes">
-<p>Guarde el CSV en datos. Use 7 de los 15 minutos para explicar la agrupación. El estudio reporta un error de digitación en el valor de nitrógeno de una muestra. En el CSV corresponde a T1, repetición 9 del primer periodo. Tras excluirla quedan 59 muestras. En una misma muestra, N es constante entre lecturas. Consulte las secciones 2.2.3 y 2.4 del artículo.</p>
+<p>Use 7 de los 15 minutos para abrir el proyecto, ejecutar la importación y explicar la agrupación. El estudio reporta un error de digitación en el valor de nitrógeno de una muestra. En el CSV corresponde a T1, repetición 9 del primer periodo. Tras excluirla quedan 59 muestras. En una misma muestra, N es constante entre lecturas. Consulte las secciones 2.2.3 y 2.4 del artículo.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1361,7 +1361,7 @@ display:block!important;
 <span id="cb7-5"><a href aria-label="5"></a>     <span class="at">xlab =</span> <span class="st">&quot;SPAD promedio&quot;</span>,</span>
 <span id="cb7-6"><a href aria-label="6"></a>     <span class="at">ylab =</span> <span class="st">&quot;Nitrógeno (%)&quot;</span>)</span>
 <span id="cb7-7"><a href aria-label="7"></a><span class="fu">abline</span>(modelo_spad, <span class="at">col =</span> <span class="st">&quot;#008c99&quot;</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>En las 59 muestras, la pendiente es <strong>0,069 puntos porcentuales de nitrógeno por unidad SPAD</strong>.</p>
+<p>En las 59 muestras, la pendiente es <strong>0,069 puntos porcentuales de nitrógeno por unidad SPAD</strong>. Guarda el script con tu interpretación como comentario.</p>
 </div>
 <div class="columna">
 <div class="quarto-figure quarto-figure-center">
